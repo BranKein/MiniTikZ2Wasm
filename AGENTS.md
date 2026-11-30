@@ -84,7 +84,7 @@ Layout sketch for the presentation demo (input box, example buttons, canvas, per
 
 ## Compiler step docs
 
-Each compiler step has its own folder under [docs/compiler-steps/](docs/compiler-steps/README.md). A step folder holds a `README.md` (what the step does, input, output, errors, API) and a `cases/` folder of example/test cases, one folder per case with `input.*` and `expected.json` (plus optional `case.md`). The compiler-steps README holds the common rules, the case structure and the step list; start a new step by copying [docs/compiler-steps/_template/](docs/compiler-steps/_template/). The set of steps is not decided yet.
+Each compiler step has its own folder under [docs/compiler-steps/](docs/compiler-steps/README.md). A step folder holds a `README.md` (what the step does, input, output, errors, API) and a `cases/` folder of example/test cases, one folder per case with `input.txt` (always the raw MiniTikZ source) and `expected.json` (`ok` plus expected error codes, not the step's actual output), plus optional `case.md`. The compiler-steps README holds the common rules, the case structure and the step list; start a new step by copying [docs/compiler-steps/_template/](docs/compiler-steps/_template/). The set of steps is not decided yet.
 
 ## Notes
 

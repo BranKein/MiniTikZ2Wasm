@@ -85,11 +85,11 @@ Runtime guards and source-position mapping are still open. Wasm `f64` division b
 
 ## 6. Examples and test cases
 
-The files in [cases/](cases/) are empty placeholders. The table describes a candidate case for that folder.
+The cases in [cases/](cases/) take the raw MiniTikZ source as input and check only whether it compiles through this step (valid case) or which error codes this step reports (error case). The step's actual output is not compared. See "Case structure" in [../README.md](../README.md).
 
 | Case | Kind | Description |
 |---|---|---|
-| [`cases/_example/`](cases/_example/) | Valid | Run a module that draws a line on the Canvas. |
+| [`cases/_example/`](cases/_example/) | Valid | The reference program's Wasm runs and draws on the Canvas without error. |
 
 ## 7. Undecided / notes
 

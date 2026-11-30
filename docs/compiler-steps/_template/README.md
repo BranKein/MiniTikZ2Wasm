@@ -50,7 +50,7 @@ Write in one or two paragraphs what this step processes. Also say why it is need
 
 ## 6. Examples and test cases
 
-Examples and test cases for this step live in [cases/](cases/). One case is one folder, a pair of input and expected output. Structure and rules follow "Case structure" in [../README.md](../README.md).
+Examples and test cases for this step live in [cases/](cases/). One case is one folder: the raw MiniTikZ source as input, and whether it compiles through this step or which error codes this step reports. Structure and rules follow "Case structure" in [../README.md](../README.md).
 
 | Case | Kind | Description |
 |---|---|---|

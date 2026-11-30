@@ -58,7 +58,7 @@ The compiler produces bytes. `wasmBase64` is the field used to carry those bytes
 
 #### API response keys
 
-The common README proposes `output` and `errors` as the response fields. The JSON example shows only the value inside `output`.
+The API response has the fields `output` and `errors`. The JSON example shows only the value inside `output`.
 
 | Key | Type | Contents |
 |---|---|---|
@@ -93,17 +93,17 @@ These failures can occur after successful semantic analysis. Compiler errors fro
 
 ## 5. API
 
-- Endpoint: `POST /api/codegen` (proposed)
-- Request body: Takes the data described in the Input section. JSON field names remain open.
-- Response body: Returns the stage output and diagnostics. The common README describes `output` and `errors` as the draft response shape.
+- Endpoint: `POST /api/codegen`
+- Request body: `{ "input": ... }`, where `input` is the semantic analysis `output` (the validated AST and symbols).
+- Response body: `{ "output": ..., "errors": [...] }`, with `output` and `errors` as described in "API response keys" and "Errors". The `output` is `{ "wasmBase64": ... }`, the base64 of the Wasm bytes. If the step is not implemented yet, the server answers HTTP 501 with `{ "error": "..." }`.
 
 ## 6. Examples and test cases
 
-The files in [cases/](cases/) are empty placeholders. The table describes a candidate case for that folder.
+The cases in [cases/](cases/) take the raw MiniTikZ source as input and check only whether it compiles through this step (valid case) or which error codes this step reports (error case). The step's actual output is not compared. See "Case structure" in [../README.md](../README.md).
 
 | Case | Kind | Description |
 |---|---|---|
-| [`cases/_example/`](cases/_example/) | Valid | Generate a module that exports `draw()`. |
+| [`cases/_example/`](cases/_example/) | Valid | The reference program compiles into a Wasm module. |
 
 ## 7. Undecided / notes
 

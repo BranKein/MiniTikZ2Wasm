@@ -35,15 +35,16 @@ A case is both an example and a test case for the step. One case is a folder `ca
 
 | File | Required | Content |
 |---|---|---|
-| `input.txt` or `input.json` | yes | Input of this step. The first step takes MiniTikZ source, so `input.txt`; later steps take the previous step's output, so `input.json` |
-| `expected.json` | yes | Expected output of this step. Shaped as `{ "output": ..., "errors": [...] }`; `errors` is an empty array when there are none |
+| `input.txt` | yes | The raw MiniTikZ source. Every step uses the raw source as its input, never the previous step's output |
+| `expected.json` | yes | Expected result of this step. A valid case is `{ "ok": true, "errors": [] }` (the source compiles through this step). An error case is `{ "ok": false, "errors": [{ "code": "..." }] }` (the step reports these error codes) |
 | `case.md` | no | Kind of case (valid, syntax error, semantic error, ...), what it checks, whether to use it as a demo example button |
 
 Rules:
 
 - Case names are lowercase with `-`. E.g. `basic`, `missing-brace`, `divide-by-zero`.
-- Write the expected output in the same format as the step's API response, so it can be used directly in automated tests.
-- A case's `expected.json` can be reused as the next step's case `input.json`.
+- A case does not compare the step's actual output (tokens, trees, Wasm bytes). A valid case only checks that the source compiles through the step. An error case only checks that the step reports the expected error codes, not the messages or positions.
+- A test runs the earlier steps on the raw source first, then checks this step. An error case belongs to the step that reports the error.
+- Error codes are uppercase snake case, such as `UNDEFINED_NODE`. The final list of codes, and adding a `code` field to the API's `errors[]` objects, are not decided yet.
 - Keep cases readable as data, so the demo's example input buttons can be built from them.
 
 ## Doc rules
@@ -53,7 +54,7 @@ Rules:
 
 ## Common principles
 
-- The five compiler stages each have a separate backend API in the draft design and exchange data as JSON. Browser execution runs the generated Wasm locally.
+- The five compiler stages each have a separate backend API and exchange data as JSON. Browser execution runs the generated Wasm locally.
 - Each step's output must be showable as is in the per-step result box on the page.
 - Even with syntax errors, skip only the offending part (record the error) and keep processing. Each step collects errors with line/column and returns them.
 - If there are errors, show the error log; otherwise draw the graph.

@@ -33,11 +33,11 @@ There is no separate `ast` phase; the AST is built inside `sema`.
 | Exit code | Meaning | Output |
 |---|---|---|
 | `0` | The program is valid | the result |
-| `2` | The program is invalid (a step reported `errors`), or the input file cannot be read or decoded as UTF-8, or bad usage | one line per error on stderr: `line:column: kind: message` |
-| `1` | The compiler itself failed (unexpected exception, or a step not implemented yet) | one `internal error: ...` line on stderr, never a traceback |
+| `2` | A step reported errors, the source file could not be read, or the command was used incorrectly. | Compiler and input-file errors go to stderr. Invalid arguments show usage. |
+| `1` | The compiler failed internally or the output file could not be written. | An internal or file error goes to stderr. |
 
-The first step that reports errors stops the run. The exact exit codes and the error format are still to be aligned with the compiler package's response format.
+The first step that reports errors stops the run. The CLI prints one line per diagnostic in the form `myfile.src:7:13: error[SEM003]: undefined node 'b'`. File errors omit the source position. [Compiler diagnostics](errors.md)
 
 ## How it runs
 
-`run.sh` calls `cli/main.py` through `uv run --package mini-tikz-2-wasm`. `cli/main.py` only imports `STEPS` from the package and holds no compiler logic. Tests: `uv run --package mini-tikz-2-wasm pytest cli/tests`.
+`run.sh` calls `cli/main.py` through `uv run --package mini-tikz-2-wasm`. The CLI runs the package's compiler stages and formats their diagnostics. Run the CLI tests with `uv run --package mini-tikz-2-wasm pytest cli/tests`.

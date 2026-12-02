@@ -10,9 +10,29 @@ class Diagnostic:
     message: str
     line: Optional[int] = None
     column: Optional[int] = None
+    code: Optional[str] = None
+
+    @classmethod
+    def at(cls, kind, message, source, *, code=None):
+        if isinstance(source, dict):
+            line, column = source.get("line"), source.get("column")
+            if type(line) is int and type(column) is int:
+                return cls(kind, message, line, column, code=code)
+        return cls(kind, message, code=code)
 
     def to_dict(self):
-        return {"kind": self.kind, "message": self.message, "line": self.line, "column": self.column}
+        data = {"kind": self.kind, "message": self.message, "line": self.line, "column": self.column}
+        if self.code is not None:
+            data["code"] = self.code
+        return data
+
+    def format(self, filename: Optional[str] = None) -> str:
+        path = f"{filename}:" if filename else ""
+        if self.line is not None and self.column is not None:
+            path += f"{self.line}:{self.column}:"
+        location = f"{path} " if path else ""
+        label = f"error[{self.code}]" if self.code else "error"
+        return f"{location}{label}: {self.message}"
 
 
 class CompileError(Exception):

@@ -26,7 +26,7 @@
 [
   {
     "kind": "DRAW",
-    "lexeme": "\\draw",
+    "text": "\\draw",
     "line": 1,
     "column": 1
   }
@@ -67,7 +67,7 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
   "children": [
     {
       "kind": "DRAW",
-      "lexeme": "\\draw",
+      "text": "\\draw",
       "line": 1,
       "column": 1
     }

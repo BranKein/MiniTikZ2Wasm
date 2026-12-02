@@ -28,7 +28,7 @@
   "children": [
     {
       "kind": "DRAW",
-      "lexeme": "\\draw",
+      "text": "\\draw",
       "line": 1,
       "column": 1
     }

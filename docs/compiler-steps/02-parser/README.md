@@ -26,7 +26,7 @@ The JSON below illustrates the data shape. Token lists and trees may be excerpts
 [
   {
     "kind": "DRAW",
-    "lexeme": "\\draw",
+    "text": "\\draw",
     "line": 1,
     "column": 1
   }
@@ -67,7 +67,7 @@ The common README proposes `output` and `errors` as the response fields. The JSO
   "children": [
     {
       "kind": "DRAW",
-      "lexeme": "\\draw",
+      "text": "\\draw",
       "line": 1,
       "column": 1
     }

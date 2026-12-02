@@ -28,7 +28,7 @@ The JSON below illustrates the data shape. Token lists and trees may be excerpts
   "children": [
     {
       "kind": "DRAW",
-      "lexeme": "\\draw",
+      "text": "\\draw",
       "line": 1,
       "column": 1
     }

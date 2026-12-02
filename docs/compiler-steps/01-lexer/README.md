@@ -40,7 +40,7 @@ The stage output is a token array in source order. The following keys appear on 
 | Key | Type | Contents |
 |---|---|---|
 | `kind` | string | Token kind selected by the lexer, such as `DRAW`, `NUMBER`, or the end-of-input marker. |
-| `lexeme` | string | Exact text matched in the source, such as `\draw`. The end-of-input marker has an empty lexeme. |
+| `text` | string | Exact text matched in the source, such as `\draw`. The end-of-input marker uses an empty string. |
 | `line` | integer | 1-based source line of the token’s first character. |
 | `column` | integer | 1-based source column of the token’s first character. |
 
@@ -60,7 +60,7 @@ The common README proposes `output` and `errors` as the response fields. The JSO
 [
   {
     "kind": "DRAW",
-    "lexeme": "\\draw",
+    "text": "\\draw",
     "line": 1,
     "column": 1
   }

@@ -11,6 +11,14 @@ class Diagnostic:
     line: Optional[int] = None
     column: Optional[int] = None
 
+    @classmethod
+    def at(cls, kind, message, source):
+        if isinstance(source, dict):
+            line, column = source.get("line"), source.get("column")
+            if type(line) is int and type(column) is int:
+                return cls(kind, message, line, column)
+        return cls(kind, message)
+
     def to_dict(self):
         return {"kind": self.kind, "message": self.message, "line": self.line, "column": self.column}
 

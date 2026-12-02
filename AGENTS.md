@@ -58,7 +58,7 @@ Details and open questions: [docs/folder-structure.md](docs/folder-structure.md)
 - Ownership: compiler logic (`mini-tikz-2-wasm/src/`) is [@6QB6](https://github.com/6QB6)'s; web (`web-fe/`), backend (`web-be/`) and test code are [@BranKein](https://github.com/BranKein)'s. Package-specific rules (including "run the tests before every push"): [mini-tikz-2-wasm/AGENTS.md](mini-tikz-2-wasm/AGENTS.md).
 - Dependency direction: `web-fe` → HTTP → `web-be` → import → `mini-tikz-2-wasm`. Keep compiler logic out of `web-be` and `web-fe`.
 - Tooling: `uv` workspace at the repo root (`pyproject.toml`, members `mini-tikz-2-wasm` and `web-be`), Python 3.11+. Setup: `uv sync --all-packages`; tests: `uv run --package <name> pytest`. Docker: `docker compose up --build` (`web-be/Dockerfile`, build context = repo root).
-- Adding a compiler step: add the module/function in the package, register it in `STEPS`, add an entry to `web-fe/js/steps.js` (`name`, `url`, `visualizer`), and add its folder under `docs/compiler-steps/`.
+- Adding a compiler step: add the module/function in the package, register it in `STEPS`, add an entry to `web-fe/js/steps.js` (`name`, `url`, `visualizer`), add its doc `docs/compiler-steps/<number>-<name>.md`, and add its cases under `docs/test-cases/<number>-<name>/cases/`.
 
 ## Reference test program
 
@@ -85,7 +85,9 @@ Layout sketch for the presentation demo (input box, example buttons, canvas, per
 
 ## Compiler step docs
 
-Each compiler step has its own folder under [docs/compiler-steps/](docs/compiler-steps/README.md). A step folder holds a `README.md` (what the step does, input, output, errors, API) and a `cases/` folder of example/test cases, one folder per case with `input.*` and `expected.json` (plus optional `case.md`). The compiler-steps README holds the common rules, the case structure and the step list; start a new step by copying [docs/compiler-steps/_template/](docs/compiler-steps/_template/). The set of steps is not decided yet.
+Each compiler step has its own doc `docs/compiler-steps/<number>-<name>.md` (what the step does, input, output, errors, API); the common rules and the step list are in [docs/compiler-steps/README.md](docs/compiler-steps/README.md). Start a new step by copying [docs/compiler-steps/_template.md](docs/compiler-steps/_template.md). The set of steps is not decided yet.
+
+Example/test cases live in [docs/test-cases/](docs/test-cases/README.md), one folder per step with the same name (`docs/test-cases/<number>-<name>/cases/<case>/`). A case has `input.txt` (always the raw MiniTikZ source) and `expected.json` (`ok` plus expected error codes, not the step's actual output), plus optional `case.md`. A step's `cases/` holds only that step's error cases; valid cases and errors before lexing go in `docs/test-cases/00-global/`. Start a new step's cases by copying `docs/test-cases/_template/`.
 
 ## Notes
 

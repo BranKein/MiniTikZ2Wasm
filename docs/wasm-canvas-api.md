@@ -1,6 +1,6 @@
 # Wasm ↔ Canvas API (the host contract)
 
-> Status: the four drawing imports and `draw` are **agreed**; the two math imports (`sin`, `cos`) are a proposal added after, to be confirmed with the compiler owner. Open items are at the end. Korean version: [_ko/wasm-canvas-api.md](_ko/wasm-canvas-api.md). The code that implements this contract is [`web-fe/js/canvas.js`](../web-fe/js/canvas.js). This is the document step 5 ([Wasm code generation](compiler-steps/05-codegen/README.md)) must generate against, and step 6 ([Browser execution](compiler-steps/06-browser-execution/README.md)) must provide.
+> Status: the four drawing imports and `draw` are **agreed**; the two math imports (`sin`, `cos`) are a proposal added after, to be confirmed with the compiler owner. Open items are at the end. Korean version: [_ko/wasm-canvas-api.md](_ko/wasm-canvas-api.md). The code that implements this contract is [`web-fe/js/canvas.js`](../web-fe/js/canvas.js). This is the document step 5 ([Wasm code generation](compiler-steps/05-codegen.md)) must generate against, and step 6 ([Browser execution](compiler-steps/06-browser-execution.md)) must provide.
 
 ## Overview
 
@@ -89,7 +89,7 @@ These follow from how the Canvas 2D path works, and they matter for the code gen
 3. **`fillCircle` resets the current path.** The host runs `beginPath()` + `arc` + `fill` for each dot, so any segments added but not yet stroked are **lost**. Call `stroke()` for a pending path **before** calling `fillCircle`.
 4. **A path `A -- B -- C`** is `moveTo(A)`, `lineTo(B)`, `lineTo(C)`, `stroke()`. Separate `\draw` commands are separate `moveTo … stroke` groups.
 5. **Rounding.** `sin`/`cos` are `Math.sin/cos` on the angle converted to radians, so exact values are not guaranteed: `cos(90)` is about `6e-17`, not `0`. This is invisible when drawing; do not compare results with `==`.
-6. **Bad numbers.** The Canvas ignores `moveTo`/`lineTo` with `NaN` or ±∞ (the segment is skipped, no error). `fillCircle` with a **negative** `r` throws in the host (`IndexSizeError`), which surfaces as a drawing/runtime error. Wasm `f64` division by zero gives ±∞ or NaN silently; see "Division by zero" in [compiler-steps/04-semantic](compiler-steps/04-semantic/README.md) and [06-browser-execution](compiler-steps/06-browser-execution/README.md).
+6. **Bad numbers.** The Canvas ignores `moveTo`/`lineTo` with `NaN` or ±∞ (the segment is skipped, no error). `fillCircle` with a **negative** `r` throws in the host (`IndexSizeError`), which surfaces as a drawing/runtime error. Wasm `f64` division by zero gives ±∞ or NaN silently; see "Division by zero" in [compiler-steps/04-semantic](compiler-steps/04-semantic.md) and [06-browser-execution](compiler-steps/06-browser-execution.md).
 7. **Draw order = call order.** Later calls paint over earlier ones.
 
 ## Example
@@ -156,4 +156,4 @@ Adding or changing an import touches three places; do them together:
 1. **Confirm `sin`/`cos`.** They are a proposal: degrees (the reference program's `1 + cos(60) = 1.5` needs degrees) and host-provided. The alternative is generating an approximation inside Wasm, which would remove the two imports but adds code-generation work. If the owner wants radians, change `DEG` in `canvas.js` and the table above together.
 2. **Style (out of scope).** MiniTikZ has no style options, so there are no color, line width, or dot-radius imports; the host uses Canvas defaults. Adding style to the language means changing this contract. The dot radius is not a host default: the generator passes it to `fillCircle`, so agree a constant with the codegen owner (3 px in the example).
 3. **Node text.** Node labels (`{text}`) are not part of the language and no text-drawing import exists. If labels are added, a `fillText`-style import is needed.
-4. **Runtime guards.** Whether the generated code checks for division by zero or negative `sqrt` at run time (values that depend on a loop variable) is open; see [06-browser-execution](compiler-steps/06-browser-execution/README.md).
+4. **Runtime guards.** Whether the generated code checks for division by zero or negative `sqrt` at run time (values that depend on a loop variable) is open; see [06-browser-execution](compiler-steps/06-browser-execution.md).

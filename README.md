@@ -34,6 +34,7 @@ Expected render: four vertical lines at x = 0, 1, 2, 3, with black dots at both 
 | [`mini-tikz-2-wasm/`](mini-tikz-2-wasm/README.md) | The compiler as a pure-Python package |
 | [`web-be/`](web-be/README.md) | FastAPI backend: one API per compiler step; also serves the front end |
 | [`web-fe/`](web-fe/README.md) | Plain HTML/CSS/JS front end (no framework, no bundler) |
+| [`cli/`](docs/cli.md) | `./run.sh` command line: run the compiler from a shell (`--phase lex/parse/sema/ir`) |
 | [`docs/`](docs/) | Proposal, notes, demo design, compiler step docs |
 
 Details and open questions: [docs/folder-structure.md](docs/folder-structure.md).
@@ -65,6 +66,7 @@ uv run --package web-be pytest
 - [Project notes (course constraints)](docs/project-notes.md)
 - [Demo web design](docs/demo-web-design.md)
 - [Folder structure](docs/folder-structure.md)
+- [Command line](docs/cli.md)
 - [Compiler steps](docs/compiler-steps/README.md) and [step proposal](docs/compiler-steps/proposal.md)
 
 ## Contributing

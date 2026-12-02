@@ -6,54 +6,24 @@ The table below lists the current draft pipeline. Steps must be easy to add or c
 
 ## Folder structure
 
-Make one folder per step, as `docs/compiler-steps/<number>-<name>/`. Example: `01-lexer/`. The number is the execution order; renumber when a step is inserted.
+Make one document per step, as `docs/compiler-steps/<number>-<name>.md`. Example: `01-lexer.md`. The number is the execution order; renumber when a step is inserted. The example and test cases of each step are in [../test-cases/](../test-cases/README.md), in a folder with the same name.
 
 ```
 docs/compiler-steps/
 ├── README.md                 # this document (common rules, step list)
-├── _template/                # source for new step folders. Copy it
-│   ├── README.md             # format of a step description doc
-│   └── cases/
-│       └── _example/         # format of one case
-│           ├── input.txt
-│           ├── expected.json
-│           └── case.md
-└── 01-lexer/                 # a step folder (example)
-    ├── README.md             # this step: what it does, input, output, errors, API
-    └── cases/
-        ├── basic/            # one case = one folder
-        │   ├── input.txt
-        │   ├── expected.json
-        │   └── case.md
-        └── unknown-char/
-            └── ...
+├── _template.md              # format of a step description doc. Copy it
+├── 01-lexer.md               # a step doc: what it does, input, output, errors, API
+└── ...
 ```
-
-## Case structure
-
-A case is both an example and a test case for the step. One case is a folder `cases/<case name>/` holding these files.
-
-| File | Required | Content |
-|---|---|---|
-| `input.txt` or `input.json` | yes | Input of this step. The first step takes MiniTikZ source, so `input.txt`; later steps take the previous step's output, so `input.json` |
-| `expected.json` | yes | Expected output of this step. Shaped as `{ "output": ..., "errors": [...] }`; `errors` is an empty array when there are none |
-| `case.md` | no | Kind of case (valid, syntax error, semantic error, ...), what it checks, whether to use it as a demo example button |
-
-Rules:
-
-- Case names are lowercase with `-`. E.g. `basic`, `missing-brace`, `divide-by-zero`.
-- Write the expected output in the same format as the step's API response, so it can be used directly in automated tests.
-- A case's `expected.json` can be reused as the next step's case `input.json`.
-- Keep cases readable as data, so the demo's example input buttons can be built from them.
 
 ## Doc rules
 
-- Start a new step by copying the whole [_template/](_template/) folder.
-- When a step folder is added, removed or renamed, also update the "Step list" table below.
+- Start a new step by copying [_template.md](_template.md). Copy its cases from [../test-cases/_template/](../test-cases/_template/) too.
+- When a step doc is added, removed or renamed, also update the "Step list" table below and rename its folder in [../test-cases/](../test-cases/README.md).
 
 ## Common principles
 
-- The five compiler stages each have a separate backend API in the draft design and exchange data as JSON. Browser execution runs the generated Wasm locally.
+- The five compiler stages each have a separate backend API and exchange data as JSON. Browser execution runs the generated Wasm locally.
 - Each step's output must be showable as is in the per-step result box on the page.
 - Even with syntax errors, skip only the offending part (record the error) and keep processing. Each step collects errors with line/column and returns them.
 - If there are errors, show the error log; otherwise draw the graph.
@@ -61,11 +31,11 @@ Rules:
 
 ## Step list
 
-| No. | Step | Folder | Status |
-|---|---|---|---|
-| 1 | Lexer | [`01-lexer/`](01-lexer/README.md) | Draft |
-| 2 | Parser | [`02-parser/`](02-parser/README.md) | Draft |
-| 3 | AST conversion | [`03-ast/`](03-ast/README.md) | Draft |
-| 4 | Semantic analysis | [`04-semantic/`](04-semantic/README.md) | Draft |
-| 5 | Wasm code generation | [`05-codegen/`](05-codegen/README.md) | Draft |
-| 6 | Browser execution | [`06-browser-execution/`](06-browser-execution/README.md) | Draft |
+| No. | Step | Doc | Cases | Status |
+|---|---|---|---|---|
+| 1 | Lexer | [`01-lexer.md`](01-lexer.md) | [`01-lexer/`](../test-cases/01-lexer/cases/) | Draft |
+| 2 | Parser | [`02-parser.md`](02-parser.md) | [`02-parser/`](../test-cases/02-parser/cases/) | Draft |
+| 3 | AST conversion | [`03-ast.md`](03-ast.md) | [`03-ast/`](../test-cases/03-ast/cases/) | Draft |
+| 4 | Semantic analysis | [`04-semantic.md`](04-semantic.md) | [`04-semantic/`](../test-cases/04-semantic/cases/) | Draft |
+| 5 | Wasm code generation | [`05-codegen.md`](05-codegen.md) | [`05-codegen/`](../test-cases/05-codegen/cases/) | Draft |
+| 6 | Browser execution | [`06-browser-execution.md`](06-browser-execution.md) | [`06-browser-execution/`](../test-cases/06-browser-execution/cases/) | Draft |

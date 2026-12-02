@@ -19,7 +19,9 @@ _END = b"\x0b"
 
 
 class _CodegenError(Exception):
-    pass
+    def __init__(self, message, source, *, code="GEN001"):
+        super().__init__(message, source)
+        self.code = code
 
 
 def _unsigned(value):
@@ -81,7 +83,7 @@ class _Emitter:
         binding = scope.lookup((kind, name))
         if binding is None:
             label = "node" if kind == "node" else "loop variable"
-            raise _CodegenError(f"missing binding for {label} {name!r}", source)
+            raise _CodegenError(f"missing binding for {label} {name!r}", source, code="GEN002")
         return binding
 
     def expression(self, expr, scope):
@@ -98,11 +100,11 @@ class _Emitter:
                 if expr["operator"] == "-":
                     self.emit(_NEG)
                 elif expr["operator"] != "+":
-                    raise _CodegenError("no Wasm translation for unary operator", expr)
+                    raise _CodegenError("no Wasm translation for unary operator", expr, code="GEN003")
             case "Binary":
                 instruction = _BINARY.get(expr["operator"])
                 if instruction is None:
-                    raise _CodegenError("no Wasm translation for binary operator", expr)
+                    raise _CodegenError("no Wasm translation for binary operator", expr, code="GEN003")
                 self.expression(expr["left"], scope)
                 self.expression(expr["right"], scope)
                 self.emit(instruction)
@@ -114,9 +116,9 @@ class _Emitter:
                 elif function in {"sin", "cos"}:
                     self.call(function)
                 else:
-                    raise _CodegenError(f"no Wasm translation for function {function!r}", expr)
+                    raise _CodegenError(f"no Wasm translation for function {function!r}", expr, code="GEN003")
             case kind:
-                raise _CodegenError(f"no Wasm translation for expression {kind!r}", expr)
+                raise _CodegenError(f"no Wasm translation for expression {kind!r}", expr, code="GEN003")
 
     def point(self, point, scope):
         if point.get("kind") == "NodeRef":
@@ -151,7 +153,7 @@ class _Emitter:
             case "Foreach":
                 self.foreach(statement, scope)
             case kind:
-                raise _CodegenError(f"no Wasm translation for statement {kind!r}", statement)
+                raise _CodegenError(f"no Wasm translation for statement {kind!r}", statement, code="GEN003")
 
     def declare_node(self, statement, scope):
         self.point(statement["position"], scope)
@@ -160,7 +162,7 @@ class _Emitter:
         self.set(x)
         name = statement["name"]
         if not scope.define(("node", name), (x, y)):
-            raise _CodegenError(f"duplicate binding for node {name!r}", statement)
+            raise _CodegenError(f"duplicate binding for node {name!r}", statement, code="GEN002")
         self.get(x)
         self.get(y)
         self.const(3)
@@ -233,13 +235,13 @@ def codegen(analyzed: dict) -> StepResult:
     """Generate a Wasm binary from the successful semantic stage's output."""
     ast = analyzed.get("ast") if isinstance(analyzed, dict) else None
     if not isinstance(ast, dict) or ast.get("kind") != "Program" or not isinstance(ast.get("body"), list):
-        return StepResult(errors=[Diagnostic.at("codegen", "expected an analyzed Program AST", ast)])
+        return StepResult(errors=[Diagnostic.at("codegen", "expected an analyzed Program AST", ast, code="GEN001")])
 
     emitter = _Emitter()
     try:
         emitter.statements(ast["body"], SymbolTable())
         return StepResult(emitter.module())
     except _CodegenError as error:
-        return StepResult(errors=[Diagnostic.at("codegen", *error.args)])
+        return StepResult(errors=[Diagnostic.at("codegen", *error.args, code=error.code)])
     except RecursionError:
-        return StepResult(errors=[Diagnostic.at("codegen", "AST is nested too deeply", ast)])
+        return StepResult(errors=[Diagnostic.at("codegen", "AST is nested too deeply", ast, code="GEN004")])

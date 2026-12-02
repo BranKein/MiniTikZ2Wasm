@@ -33,11 +33,11 @@ phase는 마지막 step까지 모든 step을 순서대로 실행한다. 각 step
 | 종료 코드 | 의미 | 출력 |
 |---|---|---|
 | `0` | 프로그램이 올바름 | 결과 |
-| `2` | 프로그램이 잘못됨(step이 `errors`를 보고), 입력 파일을 읽거나 UTF-8로 해석할 수 없음, 또는 잘못된 사용법 | stderr에 오류당 한 줄: `line:column: kind: message` |
-| `1` | 컴파일러 자체 실패(예상 못 한 예외, 아직 구현되지 않은 step) | stderr에 `internal error: ...` 한 줄, traceback은 절대 출력하지 않음 |
+| `2` | 단계에서 오류가 발생했거나, 소스 파일을 읽을 수 없거나, 명령 인수가 잘못되었다. | 컴파일 오류와 입력 파일 오류는 표준 오류에 출력한다. 인수가 잘못되면 사용법을 표시한다. |
+| `1` | 컴파일러 내부 오류가 발생했거나 출력 파일을 쓸 수 없다. | 내부 오류 또는 파일 오류를 표준 오류에 출력한다. |
 
-오류를 보고한 첫 step에서 실행을 멈춘다. 정확한 종료 코드와 오류 형식은 컴파일러 패키지의 응답 형식과 아직 맞춰야 한다.
+오류를 보고한 첫 단계에서 실행을 멈춘다. CLI는 진단마다 `myfile.src:7:13: error[SEM003]: undefined node 'b'` 형식으로 한 줄을 출력한다. 파일 오류는 소스 위치를 생략한다. [컴파일러 진단](errors.md)
 
 ## 실행 방식
 
-`run.sh`는 `uv run --package mini-tikz-2-wasm`으로 `cli/main.py`를 호출한다. `cli/main.py`는 패키지에서 `STEPS`만 import하며 컴파일러 로직은 없다. 테스트: `uv run --package mini-tikz-2-wasm pytest cli/tests`.
+`run.sh`는 `uv run --package mini-tikz-2-wasm`으로 `cli/main.py`를 호출한다. CLI는 패키지의 컴파일러 단계를 실행하고 진단 형식을 맞춰 출력한다. CLI 테스트는 `uv run --package mini-tikz-2-wasm pytest cli/tests`로 실행한다.

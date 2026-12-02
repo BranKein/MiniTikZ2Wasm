@@ -46,7 +46,7 @@ class _Parser:
 
     def record(self, error):
         message, token = error.args
-        self.errors.append(Diagnostic("syntax", message, token["line"], token["column"]))
+        self.errors.append(Diagnostic.at("syntax", message, token, code="SYN001"))
 
     def wrapper(self, command):
         children = [self.take(), self.expect("LBRACE", "expected '{' before picture name")]
@@ -176,9 +176,8 @@ class _Parser:
         if self.kind == "RBRACE":
             body.append(self.take())
         else:
-            self.errors.append(Diagnostic(
-                "syntax", "expected '}' to close foreach body",
-                self.token["line"], self.token["column"],
+            self.errors.append(Diagnostic.at(
+                "syntax", "expected '}' to close foreach body", self.token, code="SYN001",
             ))
         children.append(_rule("block", body))
         return _rule("foreach", children)
@@ -245,10 +244,10 @@ def parse(tokens: list[dict]) -> StepResult:
         or type(token.get("column")) is not int
         for token in tokens
     ):
-        return StepResult(errors=[Diagnostic("syntax", "expected a token list")])
+        return StepResult(errors=[Diagnostic("syntax", "expected a token list", code="SYN002")])
 
     if any(token["kind"] == "EOF" for token in tokens[:-1]):
-        return StepResult(errors=[Diagnostic("syntax", "unexpected tokens after EOF")])
+        return StepResult(errors=[Diagnostic("syntax", "unexpected tokens after EOF", code="SYN003")])
     if not tokens:
         tokens = [{"kind": "EOF", "text": "", "line": 1, "column": 1}]
     elif tokens[-1]["kind"] != "EOF":
@@ -263,6 +262,6 @@ def parse(tokens: list[dict]) -> StepResult:
         output = parser.program()
     except RecursionError:
         token = parser.token
-        parser.errors.append(Diagnostic("syntax", "syntax is nested too deeply", token["line"], token["column"]))
+        parser.errors.append(Diagnostic.at("syntax", "syntax is nested too deeply", token, code="SYN004"))
         output = None
     return StepResult(output, parser.errors)

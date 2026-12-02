@@ -16,22 +16,22 @@ class _Analyzer:
         self.symbols = []
         self.errors = []
 
-    def error(self, message, source):
-        self.errors.append(Diagnostic.at("semantic", message, source))
+    def error(self, code, message, source):
+        self.errors.append(Diagnostic.at("semantic", message, source, code=code))
 
     def declare(self, scope, kind, name, source):
         entry = {"kind": kind, "name": name, "line": source["line"], "column": source["column"]}
         if scope.define((kind, name), entry):
             self.symbols.append(entry)
         else:
-            self.error(f"duplicate node {name!r}", source)
+            self.error("SEM001", f"duplicate node {name!r}", source)
 
     def statements(self, body, scope):
         for statement in body:
             try:
                 self.statement(statement, scope)
             except (KeyError, TypeError, ValueError, OverflowError):
-                self.error("malformed AST statement", statement)
+                self.error("SEM008", "malformed AST statement", statement)
 
     def statement(self, statement, scope):
         match statement["kind"]:
@@ -48,16 +48,16 @@ class _Analyzer:
                 self.declare(inner, "loopVariable", statement["variable"], statement)
                 self.statements(statement["body"], inner)
             case kind:
-                self.error(f"unknown AST statement {kind!r}", statement)
+                self.error("SEM008", f"unknown AST statement {kind!r}", statement)
 
     def point(self, point, scope, source):
         if not isinstance(point, dict):
-            self.error("malformed AST point", source)
+            self.error("SEM008", "malformed AST point", source)
             return
         if point.get("kind") == "NodeRef":
             name = point["name"]
             if scope.lookup(("node", name)) is None:
-                self.error(f"undefined node {name!r}", point)
+                self.error("SEM003", f"undefined node {name!r}", point)
         else:
             location = point if "line" in point else source
             self.expression(point["x"], scope, location)
@@ -68,10 +68,10 @@ class _Analyzer:
         try:
             value = self.constant(expr, scope, source)
         except (KeyError, TypeError, ValueError, OverflowError):
-            self.error("malformed AST expression", source)
+            self.error("SEM008", "malformed AST expression", source)
             return None
         if value is not None and not math.isfinite(value):
-            self.error("expression must be finite", source)
+            self.error("SEM006", "expression must be finite", source)
             return None
         return value
 
@@ -85,7 +85,7 @@ class _Analyzer:
             case "Variable":
                 name = expr["name"]
                 if scope.lookup(("loopVariable", name)) is None:
-                    self.error(f"undefined loop variable {name!r}", expr)
+                    self.error("SEM002", f"undefined loop variable {name!r}", expr)
                 return None
             case "Unary":
                 operand = self.expression(expr["operand"], scope, source)
@@ -96,25 +96,25 @@ class _Analyzer:
                 right = self.expression(expr["right"], scope, source)
                 operation = _BINARY[expr["operator"]]
                 if operation is operator.truediv and right == 0:
-                    self.error("division by zero", _location(expr["right"], source))
+                    self.error("SEM004", "division by zero", _location(expr["right"], source))
                     return None
                 return operation(left, right) if left is not None and right is not None else None
             case "Call":
                 argument = self.expression(expr["argument"], scope, source)
                 function = expr["function"]
                 if function not in {"sqrt", "sin", "cos"}:
-                    self.error(f"unknown function {function!r}", expr)
+                    self.error("SEM007", f"unknown function {function!r}", expr)
                     return None
                 if argument is None:
                     return None
                 if function == "sqrt":
                     if argument < 0:
-                        self.error("sqrt requires a nonnegative argument", _location(expr["argument"], source))
+                        self.error("SEM005", "sqrt requires a nonnegative argument", _location(expr["argument"], source))
                         return None
                     return math.sqrt(argument)
                 return (math.sin if function == "sin" else math.cos)(argument * _DEGREES)
             case kind:
-                self.error(f"unknown AST expression {kind!r}", expr)
+                self.error("SEM008", f"unknown AST expression {kind!r}", expr)
                 return None
 
 
@@ -125,11 +125,11 @@ def _location(expression, parent):
 def analyze(ast: dict) -> StepResult:
     """Return the analyzed AST, collected declarations, and diagnostics."""
     if not isinstance(ast, dict) or ast.get("kind") != "Program" or not isinstance(ast.get("body"), list):
-        return StepResult(errors=[Diagnostic.at("semantic", "expected a Program AST", ast)])
+        return StepResult(errors=[Diagnostic.at("semantic", "expected a Program AST", ast, code="SEM008")])
 
     analyzer = _Analyzer()
     try:
         analyzer.statements(ast["body"], SymbolTable())
     except RecursionError:
-        analyzer.error("AST is nested too deeply", ast)
+        analyzer.error("SEM009", "AST is nested too deeply", ast)
     return StepResult({"ast": ast, "symbols": analyzer.symbols}, analyzer.errors)

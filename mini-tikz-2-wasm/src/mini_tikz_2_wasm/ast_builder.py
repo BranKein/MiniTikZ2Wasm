@@ -7,7 +7,9 @@ from .errors import Diagnostic, StepResult
 
 
 class _ConversionError(Exception):
-    pass
+    def __init__(self, message, source, *, code="AST001"):
+        super().__init__(message, source)
+        self.code = code
 
 
 _EXPRESSION_RULES = {"expression", "product", "group", "number", "variable", "unary", "call"}
@@ -55,7 +57,7 @@ class _Builder:
                     raise _ConversionError("expected a statement parse rule", child)
                 body.append(statement)
             except _ConversionError as error:
-                self.errors.append(Diagnostic.at("ast", *error.args))
+                self.errors.append(Diagnostic.at("ast", *error.args, code=error.code))
         return body
 
     def build(self, tree):
@@ -114,9 +116,9 @@ class _Builder:
                 try:
                     value = float(_token_text(token, {"NUMBER"}))
                 except ValueError:
-                    raise _ConversionError("cannot convert numeric token to AST value", token) from None
+                    raise _ConversionError("cannot convert numeric token to AST value", token, code="AST003") from None
                 if not math.isfinite(value):
-                    raise _ConversionError("number literal must be finite", token)
+                    raise _ConversionError("number literal must be finite", token, code="AST004")
                 return node("Number", tree, value=value)
             case "variable":
                 token, = children
@@ -131,21 +133,21 @@ class _Builder:
                 name, _, argument, _ = children
                 return node("Call", tree, function=_token_text(name, {"FUNCTION"}), argument=self.expression(argument))
             case _:
-                raise _ConversionError(f"no AST mapping for parse rule {rule!r}", tree)
+                raise _ConversionError(f"no AST mapping for parse rule {rule!r}", tree, code="AST002")
 
 
 def build_ast(parse_tree: dict) -> StepResult:
     """Return the AST for all statements the parser recovered."""
     if not isinstance(parse_tree, dict) or parse_tree.get("rule") != "program":
-        return StepResult(errors=[Diagnostic.at("ast", "expected a program parse tree", parse_tree)])
+        return StepResult(errors=[Diagnostic.at("ast", "expected a program parse tree", parse_tree, code="AST001")])
 
     builder = _Builder()
     try:
         output = builder.convert(parse_tree)
     except _ConversionError as error:
-        builder.errors.append(Diagnostic.at("ast", *error.args))
+        builder.errors.append(Diagnostic.at("ast", *error.args, code=error.code))
         output = None
     except RecursionError:
-        builder.errors.append(Diagnostic.at("ast", "parse tree is nested too deeply", parse_tree))
+        builder.errors.append(Diagnostic.at("ast", "parse tree is nested too deeply", parse_tree, code="AST005"))
         output = None
     return StepResult(output, builder.errors)

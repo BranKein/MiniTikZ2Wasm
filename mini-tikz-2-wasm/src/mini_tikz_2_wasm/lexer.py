@@ -33,7 +33,7 @@ _PUNCTUATION = {
 def lex(source: str) -> StepResult:
     """Return the recognized tokens and all lexical errors."""
     if not isinstance(source, str):
-        return StepResult(errors=[Diagnostic("lexical", "expected MiniTikZ source text")])
+        return StepResult(errors=[Diagnostic("lexical", "expected MiniTikZ source text", code="LEX001")])
 
     tokens = []
     errors = []
@@ -57,16 +57,16 @@ def lex(source: str) -> StepResult:
         elif kind == "PUNCTUATION":
             kind = _PUNCTUATION[text]
         elif kind == "NUMBER" and not _NUMBER.fullmatch(text):
-            errors.append(Diagnostic("lexical", f"invalid number literal {text!r}", line, start))
+            errors.append(Diagnostic("lexical", f"invalid number literal {text!r}", line, start, code="LEX002"))
             continue
         elif kind == "INVALID":
             if text == "\\":
-                message = "expected a name after the backslash"
+                code, message = "LEX003", "expected a name after the backslash"
             elif ord(text) < 32 or 127 <= ord(text) <= 159:
-                message = f"invalid control character U+{ord(text):04X}"
+                code, message = "LEX004", f"invalid control character U+{ord(text):04X}"
             else:
-                message = f"unexpected character {text!r}"
-            errors.append(Diagnostic("lexical", message, line, start))
+                code, message = "LEX005", f"unexpected character {text!r}"
+            errors.append(Diagnostic("lexical", message, line, start, code=code))
             continue
         tokens.append({"kind": kind, "text": text, "line": line, "column": start})
 

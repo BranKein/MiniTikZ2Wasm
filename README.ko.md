@@ -34,6 +34,7 @@ English: [README.md](README.md)
 | [`mini-tikz-2-wasm/`](mini-tikz-2-wasm/README.ko.md) | 순수 Python 패키지로 만든 컴파일러 |
 | [`web-be/`](web-be/README.ko.md) | FastAPI 백엔드: 컴파일러 단계마다 API 하나, 프런트도 같이 서빙 |
 | [`web-fe/`](web-fe/README.ko.md) | 순수 HTML/CSS/JS 프런트엔드 (프레임워크·번들러 없음) |
+| [`cli/`](docs/_ko/cli.md) | `./run.sh` 커맨드라인: 쉘에서 컴파일러 실행 (`--phase lex/parse/sema/ir`) |
 | [`docs/`](docs/_ko/) | 제안서, 노트, 데모 설계, 컴파일러 단계 문서 |
 
 자세한 내용과 열린 질문: [docs/_ko/folder-structure.md](docs/_ko/folder-structure.md).
@@ -65,6 +66,7 @@ uv run --package web-be pytest
 - [프로젝트 노트 (수업 제약)](docs/_ko/project-notes.md)
 - [데모 웹 구상](docs/_ko/demo-web-design.md)
 - [폴더 구조](docs/_ko/folder-structure.md)
+- [커맨드라인](docs/_ko/cli.md)
 - [컴파일러 단계](docs/_ko/compiler-steps/README.md), [단계 제안](docs/_ko/compiler-steps/proposal.md)
 
 ## 기여

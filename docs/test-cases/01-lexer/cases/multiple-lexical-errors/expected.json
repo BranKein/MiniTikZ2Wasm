@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "UNEXPECTED_CHARACTER"
+    },
+    {
+      "code": "UNEXPECTED_CHARACTER"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+\begin{tikzpicture}
+  \draw (12.3.4, 0) -- (1,0);
+\end{tikzpicture}

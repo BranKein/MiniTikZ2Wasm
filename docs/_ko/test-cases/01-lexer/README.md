@@ -1,0 +1,42 @@
+# 1. 렉서
+
+> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/01-lexer.md](../../compiler-steps/01-lexer.md)에 있다.
+
+- 상태: 초안
+- 이전 단계: 없음 (원본 소스)
+- 다음 단계: 파서
+
+## 1. 다루는 것
+
+렉서가 내는 에러 케이스: 어떤 토큰에도 속하지 않는 문자, 이름 없는 백슬래시, 잘못된 숫자, 제어 문자. 렉싱은 되지만 문법을 어기는 입력(`\circle`, `---`, `- ` 등)은 파서 케이스다.
+
+## 2. 케이스
+
+케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. 링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다.
+
+| 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
+|---|---|---|---|
+| [`unexpected-character`](cases/unexpected-character/) | `\draw (0,0) -- (1,0) @;` | `LEX005` | 경로 뒤의 인식할 수 없는 ASCII 문자. |
+| [`unexpected-char-in-coordinate`](cases/unexpected-char-in-coordinate/) | `\draw (0,0) -- (1,#);` | `LEX005` | 좌표 안의 인식할 수 없는 문자. |
+| [`unexpected-char-in-foreach`](cases/unexpected-char-in-foreach/) | `\foreach` 본문 안의 `@` | `LEX005` | 중첩 블록 안의 인식할 수 없는 문자. |
+| [`non-ascii-letter`](cases/non-ascii-letter/) | `\node (가) at (0,0) {};` | `LEX005` | 노드 이름의 비ASCII 문자. |
+| [`emoji`](cases/emoji/) | `\draw (0,0) -- (1,1); 🙂` | `LEX005` | 멀티바이트 문자. 열 번호를 문자 단위로 세는지 확인한다. |
+| [`missing-command-name`](cases/missing-command-name/) | `\ draw (0,0) -- (1,0);` | `LEX003` | 백슬래시 뒤 공백. |
+| [`backslash-digit`](cases/backslash-digit/) | `\draw (\1, 0) -- (1,0);` | `LEX003` | 백슬래시 뒤 숫자. |
+| `backslash-at-end` | 소스가 `\`로 끝남 | `LEX003` | 입력 끝의 백슬래시. |
+| [`invalid-number-two-dots`](cases/invalid-number-two-dots/) | `\draw (12.3.4, 0) -- (1,0);` | `LEX002` | 소수점이 둘인 숫자. |
+| [`range-two-dots`](cases/range-two-dots/) | `\foreach \i in {1,..,3}` | `LEX005` | `..`는 토큰이 아니다. 범위 토큰은 `...`뿐이다. |
+| [`control-char-nul`](cases/control-char-nul/) | 문장 안의 NUL 바이트(U+0000) | `LEX004` | NUL 문자. |
+| [`control-char-escape`](cases/control-char-escape/) | 문장 안의 ESC 바이트(U+001B) | `LEX004` | 다른 제어 문자. 탭, `\n`, `\r`은 정상이다. |
+| [`multiple-lexical-errors`](cases/multiple-lexical-errors/) | 2번째 줄의 `@`, 4번째 줄의 `#` | `LEX005` ×2 | 복구: 첫 에러만이 아니라 둘 다 보고한다. |
+| [`mixed-lexical-errors`](cases/mixed-lexical-errors/) | 한 소스 안의 `@`와 `12.3.4` | `LEX005`, `LEX002` | 한 소스 안의 서로 다른 어휘 에러. |
+
+## 3. 구현을 보고 정한 것
+
+- `1.`과 `.5`는 정상 숫자이고, `%`는 줄 끝까지 가는 주석을 시작한다. 이 케이스들(`number-trailing-dot`, `number-leading-dot`, `percent-comment`)은 [00-global](../00-global/README.md)의 정상 케이스다.
+- 백슬래시 뒤 숫자는 백슬래시 뒤 공백처럼 `LEX003`이다(`backslash-digit`).
+
+## 4. 메모
+
+- 렉싱은 되지만 문법을 어기는 입력(`\circle`, `---`, `- ` 등)은 [02-parser](../02-parser/README.md) 케이스다.
+- UTF-8 파일에서 주석 밖의 비ASCII 문자(`non-ascii-letter` 등)는 렉서 에러다. UTF-8이 아닌 파일(CP949 포함, `cp949-non-ascii`)은 [00-global](../00-global/README.md)의 렉싱 전 에러다.

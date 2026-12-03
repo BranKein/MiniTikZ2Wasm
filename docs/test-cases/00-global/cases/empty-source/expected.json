@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "EMPTY_SOURCE"
+      "code": "IO004"
     }
   ]
 }

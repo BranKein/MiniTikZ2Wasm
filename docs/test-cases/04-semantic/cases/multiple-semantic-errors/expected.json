@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "SEM003"
+    },
+    {
+      "code": "SEM004"
+    }
+  ]
+}

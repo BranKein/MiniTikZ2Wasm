@@ -9,6 +9,8 @@ Besides the web backend, the compiler can be run from a shell. This is the inter
 ./run.sh --phase ir    myfile.src --output out.wasm
 ```
 
+To run the example cases under [docs/test-cases/](test-cases/README.md) instead, see [Running the test cases](#running-the-test-cases).
+
 ## Phases
 
 A phase runs every step up to its last step, each step taking the previous step's `output` (the source text for the first), and shows the last step's result.
@@ -37,6 +39,20 @@ There is no separate `ast` phase; the AST is built inside `sema`.
 | `1` | The compiler failed internally or the output file could not be written. | An internal or file error goes to stderr. |
 
 The first step that reports errors stops the run. The CLI prints one line per diagnostic in the form `myfile.src:7:13: error[SEM003]: undefined node 'b'`. File errors omit the source position. [Compiler diagnostics](errors.md)
+
+## Running the test cases
+
+```sh
+./run.sh --test            # every step folder
+./run.sh --test global     # one step folder: 00-global
+./run.sh --test 04-semantic
+```
+
+`--test` runs the cases under [docs/test-cases/](test-cases/README.md). It takes a step folder name, with or without its number (`global` or `00-global`, `lexer`, `semantic`, ...); without a name it runs every step folder. Folders and cases whose name starts with `_` (such as `_template`) are skipped.
+
+For each case it reads `input.txt` the same way as `--phase`, runs every step up to `codegen` (stopping at the first step with errors), and compares the result with `expected.json`: `ok` must match, and the error codes must match as a list (order ignored). Messages and positions are not compared, and the Wasm is not run.
+
+It prints `PASS` or `FAIL` per case, with the expected and actual codes and the diagnostics for a failure, then a summary line. Exit code: `0` if every case passes, `1` if any case fails, `2` for an unknown step name.
 
 ## How it runs
 

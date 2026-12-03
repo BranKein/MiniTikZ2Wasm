@@ -1,0 +1,4 @@
+\begin{tikzpicture}
+  \node (A) at (0,0) {};
+  \node (A) at (0,1) {};
+\end{tikzpicture}

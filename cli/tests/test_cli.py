@@ -81,3 +81,45 @@ def test_read_failures_exit_2(tmp_path, capsys):
         locked.chmod(0o644)
     assert cli.main(["--phase", "lex", "bad\0path"]) == 2
     assert "Traceback" not in capsys.readouterr().err
+
+
+def make_case(root, step, name, source, expected):
+    case = root / step / "cases" / name
+    case.mkdir(parents=True)
+    (case / "input.txt").write_text(source, encoding="utf-8")
+    (case / "expected.json").write_text(json.dumps(expected), encoding="utf-8")
+
+
+@pytest.fixture
+def cases(monkeypatch, tmp_path):
+    monkeypatch.setattr(cli, "CASES_DIR", tmp_path)
+    monkeypatch.setattr(cli, "STEPS", [("lex", lambda s: StepResult(
+        errors=[Diagnostic("syntax", "bad", 1, 1, code="SYN001")] if "bad" in s else []))])
+    make_case(tmp_path, "00-global", "ok", "fine", {"ok": True, "errors": []})
+    make_case(tmp_path, "01-lexer", "bad", "bad", {"ok": False, "errors": [{"code": "SYN001"}]})
+    make_case(tmp_path, "_template", "_example", "bad", {"ok": True, "errors": []})
+    return tmp_path
+
+
+def test_test_runs_all_steps(cases, capsys):
+    assert cli.main(["--test"]) == 0
+    out = capsys.readouterr().out
+    assert "PASS 00-global/ok" in out and "PASS 01-lexer/bad" in out and "_template" not in out
+
+
+def test_test_selects_step_by_short_or_full_name(cases, capsys):
+    assert cli.main(["--test", "global"]) == 0
+    assert cli.main(["--test", "01-lexer"]) == 0
+    out = capsys.readouterr().out
+    assert "00-global/ok" in out and "01-lexer/bad" in out
+
+
+def test_test_mismatch_exit_1(cases, capsys):
+    make_case(cases, "01-lexer", "wrong", "bad", {"ok": False, "errors": [{"code": "OTHER"}]})
+    assert cli.main(["--test", "lexer"]) == 1
+    assert "FAIL 01-lexer/wrong" in capsys.readouterr().out
+
+
+def test_test_unknown_step_exit_2(cases, capsys):
+    assert cli.main(["--test", "nope"]) == 2
+    assert "global" in capsys.readouterr().err

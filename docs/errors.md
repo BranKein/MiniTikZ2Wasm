@@ -17,7 +17,7 @@ Diagnostics without a source position omit the line and column. The step APIs re
 | Code | When it is reported |
 |---|---|
 | `IO001` | The CLI cannot read the source file. |
-| `IO002` | The source file is not valid UTF-8. |
+| `IO002` | The source file is not valid UTF-8 (only UTF-8 is accepted; a leading UTF-8 BOM is dropped). |
 | `IO003` | The CLI cannot write the output file. |
 | `LEX001` | The lexer receives a value other than source text. |
 | `LEX002` | A numeric literal is malformed. |
@@ -46,3 +46,13 @@ Diagnostics without a source position omit the line and column. The step APIs re
 | `GEN002` | Code generation encounters a missing or duplicate binding. |
 | `GEN003` | An AST node, operator, or function has no WebAssembly translation. |
 | `GEN004` | The AST is nested too deeply to generate WebAssembly. |
+
+## Planned codes
+
+The [test cases](test-cases/README.md) use these codes for errors the implementation does not report yet. They follow the same format (step prefix plus a number). Until a code is implemented, its cases fail in `./run.sh --test`.
+
+| Code | When it is reported | Cases | Status |
+|---|---|---|---|
+| `IO004` | The source is empty or contains only whitespace (checked before lexing, in the CLI and `web-be`). | `empty-source`, `whitespace-only-source`, `newline-only-source` | Not reported; an empty source compiles. |
+| `RUN001` | A denominator becomes zero while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |
+| `RUN002` | A `sqrt` argument becomes negative while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |

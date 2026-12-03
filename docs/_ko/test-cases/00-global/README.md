@@ -26,35 +26,35 @@
 | 케이스 | 핵심 입력 | 확인하는 것 |
 |---|---|---|
 | [`reference`](cases/reference/) | 기준 프로그램 | 노드, 노드 사이 선, `cos`를 쓰는 `\foreach`가 함께 동작한다. |
-| `single-line` | `\draw (0,0) -- (1,1);` | 가장 작은 그림: 직선 하나. |
-| `polyline` | `\draw (0,0) -- (1,0) -- (1,1) -- (0,0);` | 점이 둘보다 많은 경로. |
-| `nodes-only` | `\node` 선언 둘, `\draw` 없음 | 노드만으로 점이 그려진다. |
-| `node-and-coordinate` | `\draw (A) -- (2,1);` | 노드 이름과 좌표를 섞은 경로. |
-| `negative-coordinates` | `\draw (-1,-2) -- (-3,0);` | 좌표의 단항 마이너스. |
-| `decimal-numbers` | `\draw (0.5,1.25) -- (2.75,0);` | 소수 리터럴. |
-| `operator-precedence` | `({1+2*3}, {(4-1)/2})` | `*`, `/`가 `+`, `-`보다 먼저 묶이고, 괄호가 묶음을 바꾼다. |
-| `functions` | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | 좌표 안의 세 함수 모두. |
-| `nested-function-calls` | `{sqrt(1 + sin(30))}` | 함수 인자 안의 함수 호출. |
-| `nonzero-division` | `({1/2}, {3/(2-1)})` | 0이 아닌 상수로 나누기는 0 나누기로 보고하지 않는다. |
-| `sqrt-zero` | `{sqrt(0)}` | `sqrt`의 경계값 0을 받아들인다. |
-| `foreach-expressions` | `\draw (\i, 0) -- ({\i*2}, {sin(\i*30)});` | 산술식과 함수 인자 안의 루프 변수. |
-| `foreach-single-iteration` | `\foreach \i in {2,...,2}` | 양 끝이 같은 범위는 한 번 돈다. |
-| `foreach-empty-body` | `\foreach \i in {1,...,3} { }` | 문장 없는 루프 본문은 정상이고 아무것도 그리지 않는다. |
-| `foreach-negative-range` | `\foreach \i in {-2,...,2}` | 음수로 시작하는 범위. |
-| `nested-foreach` | `\foreach \i` 안에 `\foreach \j` | 중첩 스코프의 루프 변수 둘. |
-| `foreach-with-node` | 루프 안의 `\draw (A) -- (\i, 1);` | 루프 밖에서 선언한 노드가 루프 안에서 보인다. |
-| `one-line-program` | 기준 프로그램을 한 줄로 | 문장 사이에 줄바꿈이 없어도 된다. |
-| `extra-whitespace` | 모든 토큰 주변의 탭, 빈 줄, 공백 | 토큰 사이 공백은 무시한다. |
-| `crlf-line-endings` | `\r\n` 줄끝을 쓴 기준 프로그램 | Windows 줄끝을 `\n`처럼 렉싱한다. |
-| `cr-line-endings` | `\r` 줄끝만 쓴 기준 프로그램 | 옛 Mac 줄끝을 `\n`처럼 렉싱하고, 줄 번호도 늘어난다. |
-| `mixed-line-endings` | 한 소스 안의 `\n`, `\r\n`, `\r` | 줄끝 종류마다 한 줄로 센다. |
-| `cr-inside-statement` | `\draw (0,0)\r-- (1,1);` | 토큰 사이의 `\r`은 공백이다. |
-| `no-trailing-newline` | 마지막 줄이 줄끝 없이 끝남 | 입력 끝에 줄끝이 없어도 된다. |
-| `utf8-bom` | BOM(`EF BB BF`)이 붙은 UTF-8 기준 프로그램 | BOM을 떼고, 문자로 렉싱하지 않는다. |
-| `utf16le-bom` | BOM(`FF FE`)이 붙은 UTF-16 LE 기준 프로그램 | BOM으로 UTF-16을 알아낸다(Windows 메모장의 "유니코드" 형식). |
-| `utf16be-bom` | BOM(`FE FF`)이 붙은 UTF-16 BE 기준 프로그램 | BOM으로 UTF-16 BE를 알아낸다. |
-| `empty-picture` | `\begin{tikzpicture}\end{tikzpicture}` | 문장 없는 그림이 정상이고 아무것도 그리지 않는다. |
-| `empty-picture-multiline` | `\begin{tikzpicture}`, 빈 줄, `\end{tikzpicture}` | 빈 그림 안에 공백이 있어도 정상이다. |
+| [`single-line`](cases/single-line/) | `\draw (0,0) -- (1,1);` | 가장 작은 그림: 직선 하나. |
+| [`polyline`](cases/polyline/) | `\draw (0,0) -- (1,0) -- (1,1) -- (0,0);` | 점이 둘보다 많은 경로. |
+| [`nodes-only`](cases/nodes-only/) | `\node` 선언 둘, `\draw` 없음 | 노드만으로 점이 그려진다. |
+| [`node-and-coordinate`](cases/node-and-coordinate/) | `\draw (A) -- (2,1);` | 노드 이름과 좌표를 섞은 경로. |
+| [`negative-coordinates`](cases/negative-coordinates/) | `\draw (-1,-2) -- (-3,0);` | 좌표의 단항 마이너스. |
+| [`decimal-numbers`](cases/decimal-numbers/) | `\draw (0.5,1.25) -- (2.75,0);` | 소수 리터럴. |
+| [`operator-precedence`](cases/operator-precedence/) | `({1+2*3}, {(4-1)/2})` | `*`, `/`가 `+`, `-`보다 먼저 묶이고, 괄호가 묶음을 바꾼다. |
+| [`functions`](cases/functions/) | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | 좌표 안의 세 함수 모두. |
+| [`nested-function-calls`](cases/nested-function-calls/) | `{sqrt(1 + sin(30))}` | 함수 인자 안의 함수 호출. |
+| [`nonzero-division`](cases/nonzero-division/) | `({1/2}, {3/(2-1)})` | 0이 아닌 상수로 나누기는 0 나누기로 보고하지 않는다. |
+| [`sqrt-zero`](cases/sqrt-zero/) | `{sqrt(0)}` | `sqrt`의 경계값 0을 받아들인다. |
+| [`foreach-expressions`](cases/foreach-expressions/) | `\draw (\i, 0) -- ({\i*2}, {sin(\i*30)});` | 산술식과 함수 인자 안의 루프 변수. |
+| [`foreach-single-iteration`](cases/foreach-single-iteration/) | `\foreach \i in {2,...,2}` | 양 끝이 같은 범위는 한 번 돈다. |
+| [`foreach-empty-body`](cases/foreach-empty-body/) | `\foreach \i in {1,...,3} { }` | 문장 없는 루프 본문은 정상이고 아무것도 그리지 않는다. |
+| [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | 음수로 시작하는 범위. |
+| [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` 안에 `\foreach \j` | 중첩 스코프의 루프 변수 둘. |
+| [`foreach-with-node`](cases/foreach-with-node/) | 루프 안의 `\draw (A) -- (\i, 1);` | 루프 밖에서 선언한 노드가 루프 안에서 보인다. |
+| [`one-line-program`](cases/one-line-program/) | 기준 프로그램을 한 줄로 | 문장 사이에 줄바꿈이 없어도 된다. |
+| [`extra-whitespace`](cases/extra-whitespace/) | 모든 토큰 주변의 탭, 빈 줄, 공백 | 토큰 사이 공백은 무시한다. |
+| [`crlf-line-endings`](cases/crlf-line-endings/) | `\r\n` 줄끝을 쓴 기준 프로그램 | Windows 줄끝을 `\n`처럼 렉싱한다. |
+| [`cr-line-endings`](cases/cr-line-endings/) | `\r` 줄끝만 쓴 기준 프로그램 | 옛 Mac 줄끝을 `\n`처럼 렉싱하고, 줄 번호도 늘어난다. |
+| [`mixed-line-endings`](cases/mixed-line-endings/) | 한 소스 안의 `\n`, `\r\n`, `\r` | 줄끝 종류마다 한 줄로 센다. |
+| [`cr-inside-statement`](cases/cr-inside-statement/) | `\draw (0,0)\r-- (1,1);` | 토큰 사이의 `\r`은 공백이다. |
+| [`no-trailing-newline`](cases/no-trailing-newline/) | 마지막 줄이 줄끝 없이 끝남 | 입력 끝에 줄끝이 없어도 된다. |
+| [`utf8-bom`](cases/utf8-bom/) | BOM(`EF BB BF`)이 붙은 UTF-8 기준 프로그램 | BOM을 떼고, 문자로 렉싱하지 않는다. |
+| [`utf16le-bom`](cases/utf16le-bom/) | BOM(`FF FE`)이 붙은 UTF-16 LE 기준 프로그램 | BOM으로 UTF-16을 알아낸다(Windows 메모장의 "유니코드" 형식). |
+| [`utf16be-bom`](cases/utf16be-bom/) | BOM(`FE FF`)이 붙은 UTF-16 BE 기준 프로그램 | BOM으로 UTF-16 BE를 알아낸다. |
+| [`empty-picture`](cases/empty-picture/) | `\begin{tikzpicture}\end{tikzpicture}` | 문장 없는 그림이 정상이고 아무것도 그리지 않는다. |
+| [`empty-picture-multiline`](cases/empty-picture-multiline/) | `\begin{tikzpicture}`, 빈 줄, `\end{tikzpicture}` | 빈 그림 안에 공백이 있어도 정상이다. |
 
 ### 렉싱 전 에러
 
@@ -62,8 +62,8 @@
 |---|---|---|---|
 | [`empty-source`](cases/empty-source/) | 빈 파일 | `EMPTY_SOURCE` | 빈 소스를 렉싱 전에 거부한다. |
 | [`whitespace-only-source`](cases/whitespace-only-source/) | 공백, 탭, 줄바꿈만 | `EMPTY_SOURCE` | 공백만 있으면 빈 소스로 본다. |
-| `newline-only-source` | `\n` 하나 | `EMPTY_SOURCE` | 줄바꿈 하나만 있으면 빈 소스로 본다. |
-| `undecodable-bytes` | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `INVALID_ENCODING` | 지원하는 어떤 인코딩(UTF-8, BOM 있는 UTF-16, CP949)으로도 디코딩할 수 없는 바이트. |
+| [`newline-only-source`](cases/newline-only-source/) | `\n` 하나 | `EMPTY_SOURCE` | 줄바꿈 하나만 있으면 빈 소스로 본다. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `INVALID_ENCODING` | 지원하는 어떤 인코딩(UTF-8, BOM 있는 UTF-16, CP949)으로도 디코딩할 수 없는 바이트. |
 
 ## 3. 미정 / 메모
 

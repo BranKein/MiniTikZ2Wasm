@@ -8,13 +8,22 @@
 
 ## 1. What it covers
 
-The errors the browser reports while running the module. They are all internal (decode, link, missing export), so a source cannot cause them, and this step has no case.
+The errors the browser reports while running the module. Most of them (decode, link, missing export) are internal and a source cannot cause them. The runtime errors below can be caused by a source, but they are **not tested**: this step has no case folders, and `./run.sh --test` checks only up to compilation.
 
-## 2. Cases
+## 2. Runtime errors (not tested)
 
-None.
+A division by zero or a negative `sqrt` argument whose value depends on a loop variable is a runtime error. Semantic analysis checks only constant expressions (`SEM004`, `SEM005`), so these sources compile. Their codes are in [docs/errors.md](../../errors.md).
 
-## 3. Notes
+| Example | Key input | Code | What happens |
+|---|---|---|---|
+| `loop-divide-by-zero` | `\foreach \i in {1,...,3}` with `{1/(\i-2)}` | `RUN001` | A denominator that becomes zero only at `\i = 2`. |
+| `loop-sqrt-negative` | `\foreach \i in {1,...,3}` with `{sqrt(\i-2)}` | `RUN002` | A `sqrt` argument that becomes negative only at `\i = 1`. |
+| `loop-divide-by-zero-in-range` | Nested loops with `\foreach \j in {1,...,{6/(\i-1)}}` | `RUN001` | A zero denominator in an inner range bound. |
 
-- A division by zero or a negative `sqrt` argument that depends on a loop variable is not a runtime error. `\foreach` bounds are integer constants, so semantic analysis checks every iteration at compile time and reports `SEM004` or `SEM005`. Those cases (`loop-divide-by-zero`, `loop-sqrt-negative`, `loop-divide-by-zero-in-range`) are in [04-semantic](../04-semantic/README.md).
-- Valid programs, which must run without errors, are in [00-global](../00-global/README.md).
+## 3. Undecided
+
+- How the generated code reports a runtime error. Without a guard, Wasm `f64` division by zero gives infinity or NaN, and the Canvas skips that segment.
+
+## 4. Notes
+
+- The other errors of this step (decode, link, missing export) are internal and have no case.

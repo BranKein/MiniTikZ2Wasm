@@ -57,5 +57,5 @@ The [test cases](test-cases/README.md) use these codes for errors the implementa
 | `IO004` | The source is empty or contains only whitespace (checked before lexing, in the CLI and `web-be`). | `empty-source`, `whitespace-only-source`, `newline-only-source` | Not reported; an empty source compiles. |
 | `SEM010` | A loop variable is declared again in a nested `\foreach` (shadowing). | `shadowed-loop-variable` | Not reported; shadowing is accepted. |
 | `SEM011` | A `\foreach` range bound is not an integer. | `foreach-decimal-bound` | Not reported; decimal bounds are accepted. |
-| `SEM004` (changed) | A denominator is zero at compile time, also in any iteration of a `\foreach` (loop variables take each value of their constant range). Reported once per expression. | `loop-divide-by-zero`, `loop-divide-by-zero-in-range` | Today only constant expressions without loop variables are checked. |
-| `SEM005` (changed) | A `sqrt` argument is negative at compile time, also in any iteration of a `\foreach`. Reported once per expression. | `loop-sqrt-negative` | Today only constant expressions without loop variables are checked. |
+| `RUN001` | A denominator becomes zero while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |
+| `RUN002` | A `sqrt` argument becomes negative while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |

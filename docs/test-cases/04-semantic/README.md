@@ -8,7 +8,7 @@
 
 ## 1. What it covers
 
-The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument (also one that a loop variable makes zero or negative in some iteration), duplicate names, values that overflow `f64`, and non-integer `\foreach` bounds.
+The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate names, values that overflow `f64`, and non-integer `\foreach` bounds.
 
 ## 2. Cases
 
@@ -42,11 +42,8 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`divide-by-zero-in-foreach`](cases/divide-by-zero-in-foreach/) | `{1/(3-3)}` inside a loop body | `SEM004` | A constant zero denominator inside a loop body. |
 | [`divide-by-zero-in-range`](cases/divide-by-zero-in-range/) | `\foreach \i in {1,...,{4/(1-1)}}` | `SEM004` | A constant zero denominator in a range bound. |
 | [`divide-by-zero-in-node`](cases/divide-by-zero-in-node/) | `\node (A) at ({1/0}, 0) {};` | `SEM004` | A constant zero denominator in a node position. |
-| [`loop-divide-by-zero`](cases/loop-divide-by-zero/) | `\foreach \i in {1,...,3}` with `{1/(\i-2)}` | `SEM004` | A denominator that becomes zero only at `\i = 2`. |
-| [`loop-divide-by-zero-in-range`](cases/loop-divide-by-zero-in-range/) | Nested loops with `\foreach \j in {1,...,{6/(\i-1)}}` | `SEM004` | A zero denominator in an inner range bound, only at `\i = 1`. |
 | [`sqrt-negative-literal`](cases/sqrt-negative-literal/) | `{sqrt(-1)}` | `SEM005` | A negative literal argument. |
 | [`sqrt-negative-expression`](cases/sqrt-negative-expression/) | `{sqrt(1-2)}` | `SEM005` | A negative constant expression argument. |
-| [`loop-sqrt-negative`](cases/loop-sqrt-negative/) | `\foreach \i in {1,...,3}` with `{sqrt(\i-2)}` | `SEM005` | A `sqrt` argument that becomes negative only at `\i = 1`. |
 | `huge-literal` | A literal with 400 digits | `SEM006` | A literal larger than the `f64` maximum (about `1.8e308`). |
 | [`constant-overflow`](cases/constant-overflow/) | `{N*10}` where `N` is a 308-digit literal | `SEM006` | A constant expression whose result overflows `f64`. |
 
@@ -71,5 +68,5 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 ## 4. Notes
 
 - Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names and shadowed loop variables are not allowed, `\foreach` bounds are integers, every value fits a finite `f64`, and every reference to an undefined name is reported.
-- `\foreach` bounds are integer constants, so every value is known at compile time. Semantic analysis evaluates an expression that depends on a loop variable (such as `{1/(\i-2)}`) for each iteration and reports `SEM004` or `SEM005` once per expression, not once per iteration. This is a check only: the generated code is not changed. The implementation does not do this yet (*planned* in [docs/errors.md](../../errors.md)).
+- A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error (`RUN001`, `RUN002`) and is not tested; see [06-browser-execution](../06-browser-execution/README.md).
 - Floating-point results that are close to but not exactly zero, such as `cos(90)`, are not division by zero. Do not use them as zero cases.

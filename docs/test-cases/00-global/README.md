@@ -17,14 +17,60 @@ This folder is not a compiler step. It has no API of its own. It holds the cases
 
 Cases follow "Case structure" in [../README.md](../README.md): `input.txt` is the raw source, and `expected.json` is `ok` plus the expected error codes.
 
-| Case | Kind | Description |
+A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are provisional. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
+
+### Valid cases
+
+Each valid case expects `{ "ok": true, "errors": [] }`.
+
+| Case | Key input | What it checks |
 |---|---|---|
-| [`cases/reference/`](cases/reference/) | Valid | The reference program passes the whole pipeline and draws on the Canvas. |
-| [`cases/empty-source/`](cases/empty-source/) | Error before lexing | An empty source. |
-| [`cases/whitespace-only-source/`](cases/whitespace-only-source/) | Error before lexing | A source with only whitespace. |
+| [`reference`](cases/reference/) | The reference program | Nodes, a node-to-node line, and `\foreach` with `cos` work together. |
+| `single-line` | `\draw (0,0) -- (1,1);` | The smallest drawing: one straight line. |
+| `polyline` | `\draw (0,0) -- (1,0) -- (1,1) -- (0,0);` | A path with more than two points. |
+| `nodes-only` | Two `\node` declarations, no `\draw` | Nodes alone draw their dots. |
+| `node-and-coordinate` | `\draw (A) -- (2,1);` | A path that mixes a node name and a coordinate. |
+| `negative-coordinates` | `\draw (-1,-2) -- (-3,0);` | Unary minus in coordinates. |
+| `decimal-numbers` | `\draw (0.5,1.25) -- (2.75,0);` | Decimal number literals. |
+| `operator-precedence` | `({1+2*3}, {(4-1)/2})` | `*` and `/` bind tighter than `+` and `-`; parentheses change grouping. |
+| `functions` | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | All three functions in coordinates. |
+| `nested-function-calls` | `{sqrt(1 + sin(30))}` | A function call inside another function's argument. |
+| `nonzero-division` | `({1/2}, {3/(2-1)})` | Division by a nonzero constant is not reported as division by zero. |
+| `sqrt-zero` | `{sqrt(0)}` | The boundary value 0 for `sqrt` is accepted. |
+| `foreach-expressions` | `\draw (\i, 0) -- ({\i*2}, {sin(\i*30)});` | The loop variable inside arithmetic and function arguments. |
+| `foreach-single-iteration` | `\foreach \i in {2,...,2}` | A range with equal endpoints runs once. |
+| `foreach-empty-body` | `\foreach \i in {1,...,3} { }` | A loop body with no statements is valid and draws nothing. |
+| `foreach-negative-range` | `\foreach \i in {-2,...,2}` | A range with a negative start. |
+| `nested-foreach` | `\foreach \i` with `\foreach \j` inside | Two loop variables in nested scopes. |
+| `foreach-with-node` | `\draw (A) -- (\i, 1);` in a loop | A node declared outside the loop is visible inside it. |
+| `one-line-program` | The reference program on one line | Line breaks are not needed between statements. |
+| `extra-whitespace` | Tabs, blank lines, and spaces around every token | Whitespace between tokens is ignored. |
+| `crlf-line-endings` | The reference program with `\r\n` line endings | Windows line endings lex like `\n`. |
+| `cr-line-endings` | The reference program with `\r` line endings only | Old Mac line endings lex like `\n`, and line numbers still count up. |
+| `mixed-line-endings` | `\n`, `\r\n` and `\r` in one source | Each kind of line ending counts as one line. |
+| `cr-inside-statement` | `\draw (0,0)\r-- (1,1);` | A `\r` between tokens is whitespace. |
+| `no-trailing-newline` | The last line ends without a line ending | The end of input does not need a line ending. |
+| `utf8-bom` | The reference program in UTF-8 with a BOM (`EF BB BF`) | The BOM is dropped and is not lexed as a character. |
+| `utf16le-bom` | The reference program in UTF-16 LE with a BOM (`FF FE`) | UTF-16 is detected from its BOM (the Windows Notepad "Unicode" format). |
+| `utf16be-bom` | The reference program in UTF-16 BE with a BOM (`FE FF`) | UTF-16 BE is detected from its BOM. |
+| `empty-picture` | `\begin{tikzpicture}\end{tikzpicture}` | A picture with no statements is valid and draws nothing. |
+| `empty-picture-multiline` | `\begin{tikzpicture}`, a blank line, `\end{tikzpicture}` | Whitespace inside an empty picture is also valid. |
+
+### Errors before lexing
+
+| Case | Key input | Expected code | What it checks |
+|---|---|---|---|
+| [`empty-source`](cases/empty-source/) | An empty file | `EMPTY_SOURCE` | An empty source is rejected before lexing. |
+| [`whitespace-only-source`](cases/whitespace-only-source/) | Spaces, tabs, and newlines only | `EMPTY_SOURCE` | Whitespace only is treated as empty. |
+| `newline-only-source` | A single `\n` | `EMPTY_SOURCE` | A single line break is treated as empty. |
+| `undecodable-bytes` | The reference program with a `FF` byte in a statement | `INVALID_ENCODING` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
 
 ## 3. Undecided / notes
 
-- Where the checks before lexing run (backend request handling or the first step), and the final error codes.
-- Other possible cases: a source that is too large, bytes that are not valid UTF-8.
-- More valid programs (more `\foreach` ranges, node names, functions) can be added here.
+- The checks before lexing run in front of the Python package, separately in two places: in `web-be` when it handles a request, and in the CLI. The package itself does not run them. The final error codes are not decided yet.
+- An empty picture (the wrapper with nothing inside) is valid.
+- The `\begin{tikzpicture}` ... `\end{tikzpicture}` wrapper is required. A source without it is a parser case (`missing-begin` in [02-parser](../02-parser/README.md)).
+- There is no limit on the source size.
+- Source files are read with encoding detection: a UTF-8 or UTF-16 BOM first, then UTF-8, then CP949. Only bytes that none of them decode are an error before lexing. A file that decodes but has non-ASCII characters (for example Korean saved as CP949) is a lexer case (`cp949-non-ascii` in [01-lexer](../01-lexer/README.md)).
+- The CLI does the detection when it reads the file. The web page always sends a UTF-8 JSON string, so `web-be` only checks for an empty source. Because these checks are outside the package, the errors before lexing and the encoding cases are tested through the CLI (or `web-be`), not by calling the package directly.
+- UTF-16 without a BOM is not detected. It decodes as UTF-8 with NUL bytes, which the lexer reports as `INVALID_CONTROL_CHARACTER`.

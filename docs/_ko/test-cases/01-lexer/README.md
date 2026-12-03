@@ -16,24 +16,24 @@
 
 | 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
 |---|---|---|---|
-| `unexpected-character` | `\draw (0,0) -- (1,0) @;` | `UNEXPECTED_CHARACTER` | 경로 뒤의 인식할 수 없는 ASCII 문자. |
-| `unexpected-char-in-coordinate` | `\draw (0,0) -- (1,#);` | `UNEXPECTED_CHARACTER` | 좌표 안의 인식할 수 없는 문자. |
-| `unexpected-char-in-foreach` | `\foreach` 본문 안의 `@` | `UNEXPECTED_CHARACTER` | 중첩 블록 안의 인식할 수 없는 문자. |
-| `non-ascii-letter` | `\node (가) at (0,0) {};` | `UNEXPECTED_CHARACTER` | 노드 이름의 비ASCII 문자. |
-| `emoji` | `\draw (0,0) -- (1,1); 🙂` | `UNEXPECTED_CHARACTER` | 멀티바이트 문자. 열 번호를 문자 단위로 세는지 확인한다. |
-| `missing-command-name` | `\ draw (0,0) -- (1,0);` | `MISSING_COMMAND_NAME` | 백슬래시 뒤 공백. |
+| [`unexpected-character`](cases/unexpected-character/) | `\draw (0,0) -- (1,0) @;` | `UNEXPECTED_CHARACTER` | 경로 뒤의 인식할 수 없는 ASCII 문자. |
+| [`unexpected-char-in-coordinate`](cases/unexpected-char-in-coordinate/) | `\draw (0,0) -- (1,#);` | `UNEXPECTED_CHARACTER` | 좌표 안의 인식할 수 없는 문자. |
+| [`unexpected-char-in-foreach`](cases/unexpected-char-in-foreach/) | `\foreach` 본문 안의 `@` | `UNEXPECTED_CHARACTER` | 중첩 블록 안의 인식할 수 없는 문자. |
+| [`non-ascii-letter`](cases/non-ascii-letter/) | `\node (가) at (0,0) {};` | `UNEXPECTED_CHARACTER` | 노드 이름의 비ASCII 문자. |
+| [`emoji`](cases/emoji/) | `\draw (0,0) -- (1,1); 🙂` | `UNEXPECTED_CHARACTER` | 멀티바이트 문자. 열 번호를 문자 단위로 세는지 확인한다. |
+| [`missing-command-name`](cases/missing-command-name/) | `\ draw (0,0) -- (1,0);` | `MISSING_COMMAND_NAME` | 백슬래시 뒤 공백. |
 | `backslash-digit` | `\draw (\1, 0) -- (1,0);` | `MISSING_COMMAND_NAME` | 백슬래시 뒤 숫자. |
 | `backslash-at-end` | 소스가 `\`로 끝남 | `MISSING_COMMAND_NAME` | 입력 끝의 백슬래시. |
-| `invalid-number-two-dots` | `\draw (12.3.4, 0) -- (1,0);` | `INVALID_NUMBER` | 소수점이 둘인 숫자. |
+| [`invalid-number-two-dots`](cases/invalid-number-two-dots/) | `\draw (12.3.4, 0) -- (1,0);` | `INVALID_NUMBER` | 소수점이 둘인 숫자. |
 | `number-trailing-dot` (조건부) | `\draw (1., 0) -- (2,0);` | `INVALID_NUMBER` | `.`로 끝나는 숫자. 그 형태를 허용하지 않는다면. |
 | `number-leading-dot` (조건부) | `\draw (.5, 0) -- (1,0);` | `INVALID_NUMBER` | `.`로 시작하는 숫자. 그 형태를 허용하지 않는다면. |
-| `range-two-dots` | `\foreach \i in {1,..,3}` | `UNEXPECTED_CHARACTER` | `..`는 토큰이 아니다. 범위 토큰은 `...`뿐이다. |
+| [`range-two-dots`](cases/range-two-dots/) | `\foreach \i in {1,..,3}` | `UNEXPECTED_CHARACTER` | `..`는 토큰이 아니다. 범위 토큰은 `...`뿐이다. |
 | `percent-comment` (조건부) | 한 줄짜리 `% comment` | `UNEXPECTED_CHARACTER` | TikZ식 주석. 주석을 지원하지 않는다면. |
-| `cp949-non-ascii` | CP949로 저장한 `\node (가) at (0,0) {};` | `UNEXPECTED_CHARACTER` | CP949 파일이 디코딩되고, 렉서가 한글 문자를 맞는 열에서 보고한다. |
-| `control-char-nul` | 문장 안의 NUL 바이트(U+0000) | `INVALID_CONTROL_CHARACTER` | NUL 문자. |
-| `control-char-escape` | 문장 안의 ESC 바이트(U+001B) | `INVALID_CONTROL_CHARACTER` | 다른 제어 문자. 탭, `\n`, `\r`은 정상이다. |
-| `multiple-lexical-errors` | 2번째 줄의 `@`, 4번째 줄의 `#` | `UNEXPECTED_CHARACTER` ×2 | 복구: 첫 에러만이 아니라 둘 다 보고한다. |
-| `mixed-lexical-errors` | 한 소스 안의 `@`와 `12.3.4` | `UNEXPECTED_CHARACTER`, `INVALID_NUMBER` | 한 소스 안의 서로 다른 어휘 에러. |
+| [`cp949-non-ascii`](cases/cp949-non-ascii/) | CP949로 저장한 `\node (가) at (0,0) {};` | `UNEXPECTED_CHARACTER` | CP949 파일이 디코딩되고, 렉서가 한글 문자를 맞는 열에서 보고한다. |
+| [`control-char-nul`](cases/control-char-nul/) | 문장 안의 NUL 바이트(U+0000) | `INVALID_CONTROL_CHARACTER` | NUL 문자. |
+| [`control-char-escape`](cases/control-char-escape/) | 문장 안의 ESC 바이트(U+001B) | `INVALID_CONTROL_CHARACTER` | 다른 제어 문자. 탭, `\n`, `\r`은 정상이다. |
+| [`multiple-lexical-errors`](cases/multiple-lexical-errors/) | 2번째 줄의 `@`, 4번째 줄의 `#` | `UNEXPECTED_CHARACTER` ×2 | 복구: 첫 에러만이 아니라 둘 다 보고한다. |
+| [`mixed-lexical-errors`](cases/mixed-lexical-errors/) | 한 소스 안의 `@`와 `12.3.4` | `UNEXPECTED_CHARACTER`, `INVALID_NUMBER` | 한 소스 안의 서로 다른 어휘 에러. |
 
 ## 3. 미정
 

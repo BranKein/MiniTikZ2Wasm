@@ -17,7 +17,7 @@ This folder is not a compiler step. It has no API of its own. It holds the cases
 
 Cases follow "Case structure" in [../README.md](../README.md): `input.txt` is the raw source, and `expected.json` is `ok` plus the expected error codes.
 
-A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
+A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet.
 
 ### Valid cases
 
@@ -32,6 +32,8 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | [`node-and-coordinate`](cases/node-and-coordinate/) | `\draw (A) -- (2,1);` | A path that mixes a node name and a coordinate. |
 | [`negative-coordinates`](cases/negative-coordinates/) | `\draw (-1,-2) -- (-3,0);` | Unary minus in coordinates. |
 | [`decimal-numbers`](cases/decimal-numbers/) | `\draw (0.5,1.25) -- (2.75,0);` | Decimal number literals. |
+| [`number-trailing-dot`](cases/number-trailing-dot/) | `\draw (1., 0) -- (2,0);` | A number may end in `.` (`1.`). |
+| [`number-leading-dot`](cases/number-leading-dot/) | `\draw (.5, 0) -- (1,0);` | A number may start with `.` (`.5`). |
 | [`operator-precedence`](cases/operator-precedence/) | `({1+2*3}, {(4-1)/2})` | `*` and `/` bind tighter than `+` and `-`; parentheses change grouping. |
 | [`functions`](cases/functions/) | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | All three functions in coordinates. |
 | [`nested-function-calls`](cases/nested-function-calls/) | `{sqrt(1 + sin(30))}` | A function call inside another function's argument. |
@@ -41,10 +43,12 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | [`foreach-single-iteration`](cases/foreach-single-iteration/) | `\foreach \i in {2,...,2}` | A range with equal endpoints runs once. |
 | [`foreach-empty-body`](cases/foreach-empty-body/) | `\foreach \i in {1,...,3} { }` | A loop body with no statements is valid and draws nothing. |
 | [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | A range with a negative start. |
+| [`foreach-descending`](cases/foreach-descending/) | `\foreach \i in {3,...,1}` | A descending range is valid. |
 | [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` with `\foreach \j` inside | Two loop variables in nested scopes. |
 | [`foreach-with-node`](cases/foreach-with-node/) | `\draw (A) -- (\i, 1);` in a loop | A node declared outside the loop is visible inside it. |
 | [`one-line-program`](cases/one-line-program/) | The reference program on one line | Line breaks are not needed between statements. |
 | [`extra-whitespace`](cases/extra-whitespace/) | Tabs, blank lines, and spaces around every token | Whitespace between tokens is ignored. |
+| [`percent-comment`](cases/percent-comment/) | `%` comments on their own line, after a statement, and before the picture | `%` starts a comment that runs to the end of the line. |
 | [`crlf-line-endings`](cases/crlf-line-endings/) | The reference program with `\r\n` line endings | Windows line endings lex like `\n`. |
 | [`cr-line-endings`](cases/cr-line-endings/) | The reference program with `\r` line endings only | Old Mac line endings lex like `\n`, and line numbers still count up. |
 | [`mixed-line-endings`](cases/mixed-line-endings/) | `\n`, `\r\n` and `\r` in one source | Each kind of line ending counts as one line. |

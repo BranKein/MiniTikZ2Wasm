@@ -12,7 +12,7 @@ The error cases the parser reports. Every source here lexes without errors and b
 
 ## 2. Cases
 
-Cases follow "Case structure" in [../README.md](../README.md). A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
+Cases follow "Case structure" in [../README.md](../README.md). A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet.
 
 ### Statements
 
@@ -42,7 +42,7 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`path-single-dash`](cases/path-single-dash/) | `\draw (0,0) - (1,0);` | `SYN001` | `-` lexes as minus, not as a path separator. |
 | [`path-triple-dash`](cases/path-triple-dash/) | `\draw (0,0) --- (1,0);` | `SYN001` | `---` lexes as `--` plus `-`. |
 | [`draw-without-points`](cases/draw-without-points/) | `\draw ;` | `SYN001` | A draw statement with no path. |
-| `draw-single-point` (conditional) | `\draw (0,0);` | `SYN001` | A path with only one point, if a path needs two. |
+| [`draw-single-point`](cases/draw-single-point/) | `\draw (0,0);` | `SYN001` | A path with only one point. A path needs at least two. |
 
 ### Node declarations
 
@@ -65,7 +65,7 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`foreach-missing-range-braces`](cases/foreach-missing-range-braces/) | `\foreach \i in 1,...,3 { ... }` | `SYN001` | A range without `{ }`. |
 | [`foreach-missing-start`](cases/foreach-missing-start/) | `\foreach \i in {,...,3} { ... }` | `SYN001` | A range without a start. |
 | [`foreach-missing-end`](cases/foreach-missing-end/) | `\foreach \i in {1,...,} { ... }` | `SYN001` | A range without an end. |
-| `foreach-missing-ellipsis` (conditional) | `\foreach \i in {1,3} { ... }` | `SYN001` | A list without `...`, if only ranges are allowed. |
+| [`foreach-missing-ellipsis`](cases/foreach-missing-ellipsis/) | `\foreach \i in {1,3} { ... }` | `SYN001` | A list without `...`. Only ranges are allowed. |
 | [`foreach-missing-body-brace`](cases/foreach-missing-body-brace/) | `\foreach \i in {1,...,3} \draw (\i,0) -- (\i,1);` | `SYN001` | A body without `{`. |
 | [`foreach-unclosed-body`](cases/foreach-unclosed-body/) | A body without `}` before `\end{tikzpicture}` | `SYN001` | A body that is never closed. |
 
@@ -80,7 +80,8 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`unclosed-expression-brace`](cases/unclosed-expression-brace/) | `\draw ({1+2, 0) -- (1,0);` | `SYN001` | An unclosed `{` around an expression. |
 | [`function-missing-parens`](cases/function-missing-parens/) | `\draw ({sin 30}, 0) -- (1,0);` | `SYN001` | A function name without `(`. |
 | [`function-missing-argument`](cases/function-missing-argument/) | `\draw ({sin()}, 0) -- (1,0);` | `SYN001` | A call with no argument. |
-| `function-extra-argument` (conditional) | `\draw ({sqrt(1,2)}, 0) -- (1,0);` | `SYN001` | Every function takes exactly one argument. Reported here if the grammar takes exactly one. Otherwise it is `function-arity` in [04-semantic](../04-semantic/README.md). |
+| [`function-extra-argument`](cases/function-extra-argument/) | `\draw ({sqrt(1,2)}, 0) -- (1,0);` | `SYN001` | Every function takes exactly one argument. The grammar has no argument list, so the parser reports it. |
+| [`unknown-function`](cases/unknown-function/) | `\draw ({tan(30)}, 0) -- (1,0);` | `SYN001` | Only `sin`, `cos` and `sqrt` are function names in the grammar, so another name followed by `(` is a syntax error. |
 
 ### Picture wrapper
 
@@ -101,9 +102,10 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`multiple-syntax-errors`](cases/multiple-syntax-errors/) | Two broken statements around a valid one | `SYN001`, `SYN001` | The parser recovers and reports both errors. |
 | [`error-inside-foreach-recovers`](cases/error-inside-foreach-recovers/) | A broken statement in a `\foreach` body, a valid statement after the loop | `SYN001` | Recovery inside a block does not swallow the rest of the program. |
 
-## 3. Undecided
+## 3. Decided from the implementation
 
-- These rules are decided after reading the parser code: one-point paths (`draw-single-point`), `\foreach` lists without `...` (`foreach-missing-ellipsis`), and which step reports a wrong argument count (`function-extra-argument`).
+- A path needs at least two points (`draw-single-point`), and a `\foreach` range needs `...` (`foreach-missing-ellipsis`).
+- Function calls are checked by the grammar: a wrong argument count (`function-extra-argument`) and an unknown function name (`unknown-function`) are `SYN001`, not semantic errors. `SEM007` is not reachable from source.
 
 ## 4. Notes
 

@@ -57,7 +57,5 @@ myfile.src:7:13: error[SEM003]: undefined node 'b'
 | `IO004` | 소스가 비어 있거나 공백뿐이다(렉싱 전, CLI와 `web-be`에서 검사). | `empty-source`, `whitespace-only-source`, `newline-only-source` | 미구현. 빈 소스가 컴파일된다. |
 | `SEM010` | 중첩된 `\foreach`에서 루프 변수를 다시 선언한다(섀도잉). | `shadowed-loop-variable` | 미구현. 섀도잉이 허용된다. |
 | `SEM011` | `\foreach` 범위 경계가 정수가 아니다. | `foreach-decimal-bound` | 미구현. 소수 경계가 허용된다. |
-| `SEM012` | 함수 호출의 인자가 정확히 1개가 아니다. | `function-arity` (조건부) | 지금은 파서가 `SYN001`을 낸다. |
-| `SEM013` | `\foreach` 범위가 내림차순이다. | `foreach-descending` (조건부) | 미구현. 내림차순 범위가 허용된다. |
 | `RUN001` | 브라우저에서 Wasm을 실행하는 중에 분모가 0이 된다. | `loop-divide-by-zero`, `loop-divide-by-zero-in-range` (조건부) | 런타임 에러는 아직 설계하지 않았다. |
 | `RUN002` | 브라우저에서 Wasm을 실행하는 중에 `sqrt` 인자가 음수가 된다. | `loop-sqrt-negative` (조건부) | 런타임 에러는 아직 설계하지 않았다. |

@@ -12,7 +12,7 @@
 
 ## 2. 케이스
 
-케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. 링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다. "조건부"는 아직 정하지 않은 규칙에 따라 기대 결과가 달라지는 케이스다.
+케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. 링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다.
 
 ### 문장
 
@@ -42,7 +42,7 @@
 | [`path-single-dash`](cases/path-single-dash/) | `\draw (0,0) - (1,0);` | `SYN001` | `-`는 경로 구분자가 아니라 마이너스로 렉싱된다. |
 | [`path-triple-dash`](cases/path-triple-dash/) | `\draw (0,0) --- (1,0);` | `SYN001` | `---`는 `--`와 `-`로 렉싱된다. |
 | [`draw-without-points`](cases/draw-without-points/) | `\draw ;` | `SYN001` | 경로 없는 draw 문장. |
-| `draw-single-point` (조건부) | `\draw (0,0);` | `SYN001` | 점이 하나뿐인 경로. 경로에 점이 둘 필요하다면. |
+| [`draw-single-point`](cases/draw-single-point/) | `\draw (0,0);` | `SYN001` | 점이 하나뿐인 경로. 경로에는 점이 두 개 이상 필요하다. |
 
 ### 노드 선언
 
@@ -65,7 +65,7 @@
 | [`foreach-missing-range-braces`](cases/foreach-missing-range-braces/) | `\foreach \i in 1,...,3 { ... }` | `SYN001` | `{ }` 없는 범위. |
 | [`foreach-missing-start`](cases/foreach-missing-start/) | `\foreach \i in {,...,3} { ... }` | `SYN001` | 시작값 없는 범위. |
 | [`foreach-missing-end`](cases/foreach-missing-end/) | `\foreach \i in {1,...,} { ... }` | `SYN001` | 끝값 없는 범위. |
-| `foreach-missing-ellipsis` (조건부) | `\foreach \i in {1,3} { ... }` | `SYN001` | `...` 없는 목록. 범위만 허용한다면. |
+| [`foreach-missing-ellipsis`](cases/foreach-missing-ellipsis/) | `\foreach \i in {1,3} { ... }` | `SYN001` | `...` 없는 목록. 범위만 허용한다. |
 | [`foreach-missing-body-brace`](cases/foreach-missing-body-brace/) | `\foreach \i in {1,...,3} \draw (\i,0) -- (\i,1);` | `SYN001` | `{` 없는 본문. |
 | [`foreach-unclosed-body`](cases/foreach-unclosed-body/) | `\end{tikzpicture}` 전에 `}`가 없는 본문 | `SYN001` | 닫히지 않는 본문. |
 
@@ -80,7 +80,8 @@
 | [`unclosed-expression-brace`](cases/unclosed-expression-brace/) | `\draw ({1+2, 0) -- (1,0);` | `SYN001` | 식을 감싼 닫히지 않은 `{`. |
 | [`function-missing-parens`](cases/function-missing-parens/) | `\draw ({sin 30}, 0) -- (1,0);` | `SYN001` | `(` 없는 함수 이름. |
 | [`function-missing-argument`](cases/function-missing-argument/) | `\draw ({sin()}, 0) -- (1,0);` | `SYN001` | 인자 없는 호출. |
-| `function-extra-argument` (조건부) | `\draw ({sqrt(1,2)}, 0) -- (1,0);` | `SYN001` | 모든 함수는 인자를 정확히 하나 받는다. 문법이 인자를 하나만 받으면 여기서 보고한다. 아니면 [04-semantic](../04-semantic/README.md)의 `function-arity`다. |
+| [`function-extra-argument`](cases/function-extra-argument/) | `\draw ({sqrt(1,2)}, 0) -- (1,0);` | `SYN001` | 모든 함수는 인자를 정확히 하나 받는다. 문법에 인자 목록이 없으므로 파서가 보고한다. |
+| [`unknown-function`](cases/unknown-function/) | `\draw ({tan(30)}, 0) -- (1,0);` | `SYN001` | 문법의 함수 이름은 `sin`, `cos`, `sqrt`뿐이므로 다른 이름 뒤의 `(`는 문법 에러다. |
 
 ### 그림 래퍼
 
@@ -101,9 +102,10 @@
 | [`multiple-syntax-errors`](cases/multiple-syntax-errors/) | 정상 문장 하나를 사이에 둔 깨진 문장 둘 | `SYN001`, `SYN001` | 파서가 복구해서 두 에러를 모두 보고한다. |
 | [`error-inside-foreach-recovers`](cases/error-inside-foreach-recovers/) | `\foreach` 본문 안의 깨진 문장, 루프 뒤의 정상 문장 | `SYN001` | 블록 안의 복구가 프로그램 나머지를 삼키지 않는다. |
 
-## 3. 미정
+## 3. 구현을 보고 정한 것
 
-- 다음 규칙은 파서 코드를 보고 정한다: 점 하나짜리 경로(`draw-single-point`), `...` 없는 `\foreach` 목록(`foreach-missing-ellipsis`), 잘못된 인자 수를 어느 단계가 보고하는지(`function-extra-argument`).
+- 경로에는 점이 두 개 이상 필요하고(`draw-single-point`), `\foreach` 범위에는 `...`가 필요하다(`foreach-missing-ellipsis`).
+- 함수 호출은 문법이 검사한다: 잘못된 인자 수(`function-extra-argument`)와 모르는 함수 이름(`unknown-function`)은 의미 에러가 아니라 `SYN001`이다. `SEM007`은 소스로 일으킬 수 없다.
 
 ## 4. 메모
 

@@ -8,11 +8,11 @@
 
 ## 1. What it covers
 
-The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate names, values that overflow `f64`, function arity, `\foreach` bounds, and the conditional checks on unknown functions and descending ranges.
+The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate names, values that overflow `f64`, and non-integer `\foreach` bounds.
 
 ## 2. Cases
 
-Cases follow "Case structure" in [../README.md](../README.md). A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
+Cases follow "Case structure" in [../README.md](../README.md). A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet.
 
 ### Names and scopes
 
@@ -47,14 +47,11 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | `huge-literal` | A literal with 400 digits | `SEM006` | A literal larger than the `f64` maximum (about `1.8e308`). |
 | [`constant-overflow`](cases/constant-overflow/) | `{N*10}` where `N` is a 308-digit literal | `SEM006` | A constant expression whose result overflows `f64`. |
 
-### Functions and ranges
+### Ranges
 
 | Case | Key input | Expected code | What it checks |
 |---|---|---|---|
-| `unknown-function` (conditional) | `{tan(30)}` | `SEM007` | An unsupported function, if the grammar accepts any name as a call. Otherwise it is a parser case. |
-| `function-arity` (conditional) | `{sqrt(1,2)}` | `SEM012` | Every function takes exactly one argument. Reported here if the grammar accepts an argument list. Otherwise the parser reports it (`function-extra-argument` in [02-parser](../02-parser/README.md)). |
 | [`foreach-decimal-bound`](cases/foreach-decimal-bound/) | `\foreach \i in {0.5,...,3}` | `SEM011` | A non-integer bound. Bounds must be integers. |
-| `foreach-descending` (conditional) | `\foreach \i in {3,...,1}` | `SEM013` | A descending range, if only ascending ranges are allowed. |
 
 ### Recovery
 
@@ -63,12 +60,13 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`multiple-semantic-errors`](cases/multiple-semantic-errors/) | An undefined node and `{1/0}` in different statements | `SEM003`, `SEM004` | Analysis continues after the first error. |
 | [`repeated-undefined-node`](cases/repeated-undefined-node/) | `(A)` used in two statements, no node `A` | `SEM003` ×2 | Every reference to an undefined name is reported, not only the first. |
 
-## 3. Undecided
+## 3. Decided from the implementation
 
-- These are decided after reading the code: unknown function names (`unknown-function`), which step reports a wrong argument count (`function-arity`), and descending ranges (`foreach-descending`).
+- Unknown function names and wrong argument counts are parser errors (`unknown-function`, `function-extra-argument` in [02-parser](../02-parser/README.md)), so semantic analysis has no function cases. `SEM007` is not reachable from source.
+- A descending range is valid. Its case `foreach-descending` is in [00-global](../00-global/README.md).
 
 ## 4. Notes
 
-- Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names and shadowed loop variables are not allowed, every function takes exactly one argument, `\foreach` bounds are integers, every value fits a finite `f64`, and every reference to an undefined name is reported.
+- Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names and shadowed loop variables are not allowed, `\foreach` bounds are integers, every value fits a finite `f64`, and every reference to an undefined name is reported.
 - A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant. It belongs to [06-browser-execution](../06-browser-execution/README.md).
 - Floating-point results that are close to but not exactly zero, such as `cos(90)`, are not division by zero. Do not use them as zero cases.

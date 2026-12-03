@@ -17,7 +17,7 @@
 
 케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. `input.txt`는 원본 소스이고, `expected.json`은 `ok`와 기대 에러 코드다.
 
-링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다. "조건부"는 아직 정하지 않은 규칙에 따라 기대 결과가 달라지는 케이스다.
+링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다.
 
 ### 정상 케이스
 
@@ -32,6 +32,8 @@
 | [`node-and-coordinate`](cases/node-and-coordinate/) | `\draw (A) -- (2,1);` | 노드 이름과 좌표를 섞은 경로. |
 | [`negative-coordinates`](cases/negative-coordinates/) | `\draw (-1,-2) -- (-3,0);` | 좌표의 단항 마이너스. |
 | [`decimal-numbers`](cases/decimal-numbers/) | `\draw (0.5,1.25) -- (2.75,0);` | 소수 리터럴. |
+| [`number-trailing-dot`](cases/number-trailing-dot/) | `\draw (1., 0) -- (2,0);` | 숫자는 `.`로 끝나도 된다(`1.`). |
+| [`number-leading-dot`](cases/number-leading-dot/) | `\draw (.5, 0) -- (1,0);` | 숫자는 `.`로 시작해도 된다(`.5`). |
 | [`operator-precedence`](cases/operator-precedence/) | `({1+2*3}, {(4-1)/2})` | `*`, `/`가 `+`, `-`보다 먼저 묶이고, 괄호가 묶음을 바꾼다. |
 | [`functions`](cases/functions/) | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | 좌표 안의 세 함수 모두. |
 | [`nested-function-calls`](cases/nested-function-calls/) | `{sqrt(1 + sin(30))}` | 함수 인자 안의 함수 호출. |
@@ -41,10 +43,12 @@
 | [`foreach-single-iteration`](cases/foreach-single-iteration/) | `\foreach \i in {2,...,2}` | 양 끝이 같은 범위는 한 번 돈다. |
 | [`foreach-empty-body`](cases/foreach-empty-body/) | `\foreach \i in {1,...,3} { }` | 문장 없는 루프 본문은 정상이고 아무것도 그리지 않는다. |
 | [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | 음수로 시작하는 범위. |
+| [`foreach-descending`](cases/foreach-descending/) | `\foreach \i in {3,...,1}` | 내림차순 범위도 정상이다. |
 | [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` 안에 `\foreach \j` | 중첩 스코프의 루프 변수 둘. |
 | [`foreach-with-node`](cases/foreach-with-node/) | 루프 안의 `\draw (A) -- (\i, 1);` | 루프 밖에서 선언한 노드가 루프 안에서 보인다. |
 | [`one-line-program`](cases/one-line-program/) | 기준 프로그램을 한 줄로 | 문장 사이에 줄바꿈이 없어도 된다. |
 | [`extra-whitespace`](cases/extra-whitespace/) | 모든 토큰 주변의 탭, 빈 줄, 공백 | 토큰 사이 공백은 무시한다. |
+| [`percent-comment`](cases/percent-comment/) | 한 줄짜리, 문장 뒤, 그림 앞의 `%` 주석 | `%`는 줄 끝까지 가는 주석을 시작한다. |
 | [`crlf-line-endings`](cases/crlf-line-endings/) | `\r\n` 줄끝을 쓴 기준 프로그램 | Windows 줄끝을 `\n`처럼 렉싱한다. |
 | [`cr-line-endings`](cases/cr-line-endings/) | `\r` 줄끝만 쓴 기준 프로그램 | 옛 Mac 줄끝을 `\n`처럼 렉싱하고, 줄 번호도 늘어난다. |
 | [`mixed-line-endings`](cases/mixed-line-endings/) | 한 소스 안의 `\n`, `\r\n`, `\r` | 줄끝 종류마다 한 줄로 센다. |

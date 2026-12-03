@@ -1,0 +1,3 @@
+\begin{tikzpicture}
+  \draw (0,0) -- ({sqrt(1 + sin(30))}, 1);
+\end{tikzpicture}

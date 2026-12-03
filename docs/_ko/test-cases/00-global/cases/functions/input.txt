@@ -1,0 +1,3 @@
+\begin{tikzpicture}
+  \draw ({sin(30)}, {cos(60)}) -- ({sqrt(2)}, 0);
+\end{tikzpicture}

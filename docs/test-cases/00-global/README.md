@@ -26,35 +26,35 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | Case | Key input | What it checks |
 |---|---|---|
 | [`reference`](cases/reference/) | The reference program | Nodes, a node-to-node line, and `\foreach` with `cos` work together. |
-| `single-line` | `\draw (0,0) -- (1,1);` | The smallest drawing: one straight line. |
-| `polyline` | `\draw (0,0) -- (1,0) -- (1,1) -- (0,0);` | A path with more than two points. |
-| `nodes-only` | Two `\node` declarations, no `\draw` | Nodes alone draw their dots. |
-| `node-and-coordinate` | `\draw (A) -- (2,1);` | A path that mixes a node name and a coordinate. |
-| `negative-coordinates` | `\draw (-1,-2) -- (-3,0);` | Unary minus in coordinates. |
-| `decimal-numbers` | `\draw (0.5,1.25) -- (2.75,0);` | Decimal number literals. |
-| `operator-precedence` | `({1+2*3}, {(4-1)/2})` | `*` and `/` bind tighter than `+` and `-`; parentheses change grouping. |
-| `functions` | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | All three functions in coordinates. |
-| `nested-function-calls` | `{sqrt(1 + sin(30))}` | A function call inside another function's argument. |
-| `nonzero-division` | `({1/2}, {3/(2-1)})` | Division by a nonzero constant is not reported as division by zero. |
-| `sqrt-zero` | `{sqrt(0)}` | The boundary value 0 for `sqrt` is accepted. |
-| `foreach-expressions` | `\draw (\i, 0) -- ({\i*2}, {sin(\i*30)});` | The loop variable inside arithmetic and function arguments. |
-| `foreach-single-iteration` | `\foreach \i in {2,...,2}` | A range with equal endpoints runs once. |
-| `foreach-empty-body` | `\foreach \i in {1,...,3} { }` | A loop body with no statements is valid and draws nothing. |
-| `foreach-negative-range` | `\foreach \i in {-2,...,2}` | A range with a negative start. |
-| `nested-foreach` | `\foreach \i` with `\foreach \j` inside | Two loop variables in nested scopes. |
-| `foreach-with-node` | `\draw (A) -- (\i, 1);` in a loop | A node declared outside the loop is visible inside it. |
-| `one-line-program` | The reference program on one line | Line breaks are not needed between statements. |
-| `extra-whitespace` | Tabs, blank lines, and spaces around every token | Whitespace between tokens is ignored. |
-| `crlf-line-endings` | The reference program with `\r\n` line endings | Windows line endings lex like `\n`. |
-| `cr-line-endings` | The reference program with `\r` line endings only | Old Mac line endings lex like `\n`, and line numbers still count up. |
-| `mixed-line-endings` | `\n`, `\r\n` and `\r` in one source | Each kind of line ending counts as one line. |
-| `cr-inside-statement` | `\draw (0,0)\r-- (1,1);` | A `\r` between tokens is whitespace. |
-| `no-trailing-newline` | The last line ends without a line ending | The end of input does not need a line ending. |
-| `utf8-bom` | The reference program in UTF-8 with a BOM (`EF BB BF`) | The BOM is dropped and is not lexed as a character. |
-| `utf16le-bom` | The reference program in UTF-16 LE with a BOM (`FF FE`) | UTF-16 is detected from its BOM (the Windows Notepad "Unicode" format). |
-| `utf16be-bom` | The reference program in UTF-16 BE with a BOM (`FE FF`) | UTF-16 BE is detected from its BOM. |
-| `empty-picture` | `\begin{tikzpicture}\end{tikzpicture}` | A picture with no statements is valid and draws nothing. |
-| `empty-picture-multiline` | `\begin{tikzpicture}`, a blank line, `\end{tikzpicture}` | Whitespace inside an empty picture is also valid. |
+| [`single-line`](cases/single-line/) | `\draw (0,0) -- (1,1);` | The smallest drawing: one straight line. |
+| [`polyline`](cases/polyline/) | `\draw (0,0) -- (1,0) -- (1,1) -- (0,0);` | A path with more than two points. |
+| [`nodes-only`](cases/nodes-only/) | Two `\node` declarations, no `\draw` | Nodes alone draw their dots. |
+| [`node-and-coordinate`](cases/node-and-coordinate/) | `\draw (A) -- (2,1);` | A path that mixes a node name and a coordinate. |
+| [`negative-coordinates`](cases/negative-coordinates/) | `\draw (-1,-2) -- (-3,0);` | Unary minus in coordinates. |
+| [`decimal-numbers`](cases/decimal-numbers/) | `\draw (0.5,1.25) -- (2.75,0);` | Decimal number literals. |
+| [`operator-precedence`](cases/operator-precedence/) | `({1+2*3}, {(4-1)/2})` | `*` and `/` bind tighter than `+` and `-`; parentheses change grouping. |
+| [`functions`](cases/functions/) | `({sin(30)}, {cos(60)})`, `{sqrt(2)}` | All three functions in coordinates. |
+| [`nested-function-calls`](cases/nested-function-calls/) | `{sqrt(1 + sin(30))}` | A function call inside another function's argument. |
+| [`nonzero-division`](cases/nonzero-division/) | `({1/2}, {3/(2-1)})` | Division by a nonzero constant is not reported as division by zero. |
+| [`sqrt-zero`](cases/sqrt-zero/) | `{sqrt(0)}` | The boundary value 0 for `sqrt` is accepted. |
+| [`foreach-expressions`](cases/foreach-expressions/) | `\draw (\i, 0) -- ({\i*2}, {sin(\i*30)});` | The loop variable inside arithmetic and function arguments. |
+| [`foreach-single-iteration`](cases/foreach-single-iteration/) | `\foreach \i in {2,...,2}` | A range with equal endpoints runs once. |
+| [`foreach-empty-body`](cases/foreach-empty-body/) | `\foreach \i in {1,...,3} { }` | A loop body with no statements is valid and draws nothing. |
+| [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | A range with a negative start. |
+| [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` with `\foreach \j` inside | Two loop variables in nested scopes. |
+| [`foreach-with-node`](cases/foreach-with-node/) | `\draw (A) -- (\i, 1);` in a loop | A node declared outside the loop is visible inside it. |
+| [`one-line-program`](cases/one-line-program/) | The reference program on one line | Line breaks are not needed between statements. |
+| [`extra-whitespace`](cases/extra-whitespace/) | Tabs, blank lines, and spaces around every token | Whitespace between tokens is ignored. |
+| [`crlf-line-endings`](cases/crlf-line-endings/) | The reference program with `\r\n` line endings | Windows line endings lex like `\n`. |
+| [`cr-line-endings`](cases/cr-line-endings/) | The reference program with `\r` line endings only | Old Mac line endings lex like `\n`, and line numbers still count up. |
+| [`mixed-line-endings`](cases/mixed-line-endings/) | `\n`, `\r\n` and `\r` in one source | Each kind of line ending counts as one line. |
+| [`cr-inside-statement`](cases/cr-inside-statement/) | `\draw (0,0)\r-- (1,1);` | A `\r` between tokens is whitespace. |
+| [`no-trailing-newline`](cases/no-trailing-newline/) | The last line ends without a line ending | The end of input does not need a line ending. |
+| [`utf8-bom`](cases/utf8-bom/) | The reference program in UTF-8 with a BOM (`EF BB BF`) | The BOM is dropped and is not lexed as a character. |
+| [`utf16le-bom`](cases/utf16le-bom/) | The reference program in UTF-16 LE with a BOM (`FF FE`) | UTF-16 is detected from its BOM (the Windows Notepad "Unicode" format). |
+| [`utf16be-bom`](cases/utf16be-bom/) | The reference program in UTF-16 BE with a BOM (`FE FF`) | UTF-16 BE is detected from its BOM. |
+| [`empty-picture`](cases/empty-picture/) | `\begin{tikzpicture}\end{tikzpicture}` | A picture with no statements is valid and draws nothing. |
+| [`empty-picture-multiline`](cases/empty-picture-multiline/) | `\begin{tikzpicture}`, a blank line, `\end{tikzpicture}` | Whitespace inside an empty picture is also valid. |
 
 ### Errors before lexing
 
@@ -62,8 +62,8 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 |---|---|---|---|
 | [`empty-source`](cases/empty-source/) | An empty file | `EMPTY_SOURCE` | An empty source is rejected before lexing. |
 | [`whitespace-only-source`](cases/whitespace-only-source/) | Spaces, tabs, and newlines only | `EMPTY_SOURCE` | Whitespace only is treated as empty. |
-| `newline-only-source` | A single `\n` | `EMPTY_SOURCE` | A single line break is treated as empty. |
-| `undecodable-bytes` | The reference program with a `FF` byte in a statement | `INVALID_ENCODING` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
+| [`newline-only-source`](cases/newline-only-source/) | A single `\n` | `EMPTY_SOURCE` | A single line break is treated as empty. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | The reference program with a `FF` byte in a statement | `INVALID_ENCODING` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
 
 ## 3. Undecided / notes
 

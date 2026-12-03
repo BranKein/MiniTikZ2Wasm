@@ -39,6 +39,8 @@ A case is both an example and a test case. One case is a folder `cases/<case nam
 | `expected.json` | yes | Expected result of this step. A valid case is `{ "ok": true, "errors": [] }` (the whole pipeline passes). An error case is `{ "ok": false, "errors": [{ "code": "..." }] }` (the step reports these error codes) |
 | `case.md` | no | Kind of case (valid, syntax error, semantic error, ...), what it checks, whether to use it as a demo example button |
 
+The Korean copy under `docs/_ko/test-cases/` holds only the Korean `case.md` files. `input.txt` and `expected.json` do not depend on the language, so they live only in `docs/test-cases/`.
+
 Rules:
 
 - Case names are lowercase with `-`. E.g. `basic`, `missing-brace`, `divide-by-zero`.

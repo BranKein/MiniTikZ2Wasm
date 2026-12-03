@@ -1,3 +1,0 @@
-\begin{tikzpicture}
-  5;
-\end{tikzpicture}

@@ -1,5 +1,0 @@
-\begin{tikzpicture}
-  \foreach \i in {0.5,...,3} {
-    \draw (\i,0) -- (\i,1);
-  }
-\end{tikzpicture}

@@ -39,6 +39,8 @@ docs/test-cases/
 | `expected.json` | 필수 | 이 단계의 기대 결과. 정상 케이스는 `{ "ok": true, "errors": [] }`(전체 파이프라인을 통과함), 에러 케이스는 `{ "ok": false, "errors": [{ "code": "..." }] }`(이 단계가 해당 에러 코드를 냄) |
 | `case.md` | 선택 | 케이스 종류(정상, syntax error, semantic error 등), 확인하려는 것, 데모 예제 버튼으로 쓸지 |
 
+`docs/_ko/test-cases/` 아래에는 한국어 `case.md`만 둔다. `input.txt`와 `expected.json`은 언어와 상관없으므로 `docs/test-cases/`에만 있다.
+
 규칙:
 
 - 케이스 이름은 소문자와 `-`로 짓는다. 예: `basic`, `missing-brace`, `divide-by-zero`.

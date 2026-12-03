@@ -3,7 +3,7 @@
 ## Documentation language
 
 - All docs under `docs/` and all `README.md` files are written in **English by default** (the original).
-- Every English doc under `docs/` must have a Korean copy under `docs/_ko/` with the same relative path and file name (e.g. `docs/project-proposal.md` + `docs/_ko/project-proposal.md`, `docs/compiler-steps/README.md` + `docs/_ko/compiler-steps/README.md`).
+- Every English doc under `docs/` must have a Korean copy under `docs/_ko/` with the same relative path and file name (e.g. `docs/project-proposal.md` + `docs/_ko/project-proposal.md`, `docs/compiler-steps/README.md` + `docs/_ko/compiler-steps/README.md`). Test cases are the exception: `docs/_ko/test-cases/` holds only the Korean `.md` files, never `input.txt` or `expected.json`.
 - Every `README.md` outside `docs/` must have a Korean file `README.ko.md` next to it (e.g. `web-fe/README.md` + `web-fe/README.ko.md`).
 - When changing either file, update both in the same change. Relative links inside `docs/_ko/` stay within `docs/_ko/`.
 - This file (`AGENTS.md`) is English only.

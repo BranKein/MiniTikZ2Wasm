@@ -1,8 +1,0 @@
-{
-  "ok": false,
-  "errors": [
-    {
-      "code": "NON_INTEGER_BOUND"
-    }
-  ]
-}

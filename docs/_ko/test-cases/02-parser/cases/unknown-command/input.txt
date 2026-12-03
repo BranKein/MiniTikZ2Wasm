@@ -1,3 +1,0 @@
-\begin{tikzpicture}
-  \circle (0,0);
-\end{tikzpicture}

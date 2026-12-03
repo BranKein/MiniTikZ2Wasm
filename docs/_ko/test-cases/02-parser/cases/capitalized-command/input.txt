@@ -1,3 +1,0 @@
-\begin{tikzpicture}
-  \Draw (0,0) -- (1,0);
-\end{tikzpicture}

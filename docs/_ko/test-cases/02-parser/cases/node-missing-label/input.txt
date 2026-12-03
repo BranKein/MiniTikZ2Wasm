@@ -1,3 +1,0 @@
-\begin{tikzpicture}
-  \node (A) at (0,0);
-\end{tikzpicture}

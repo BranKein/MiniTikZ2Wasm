@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "MISSING_COMMAND_NAME"
+      "code": "LEX003"
     }
   ]
 }

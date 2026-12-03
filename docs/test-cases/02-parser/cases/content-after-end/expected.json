@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "UNEXPECTED_AFTER_END"
+      "code": "SYN001"
     }
   ]
 }

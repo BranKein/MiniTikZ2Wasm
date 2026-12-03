@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "EXPECTED_COORDINATE"
+      "code": "SYN001"
     }
   ]
 }

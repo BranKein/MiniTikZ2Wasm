@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: Coordinate components without a comma.
-- Expected error code: `EXPECTED_COMMA`
+- Expected error code: `SYN001`
 - Use as a demo example button: yes
-
-(The error code is provisional. The final error codes are not decided yet.)

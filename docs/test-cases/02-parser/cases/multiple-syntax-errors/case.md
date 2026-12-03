@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: The parser recovers and reports both errors.
-- Expected error code: `EXPECTED_SEMICOLON`, `EXPECTED_STATEMENT`
+- Expected error code: `SYN001`, `SYN001`
 - Use as a demo example button: no
-
-(The error code is provisional. The final error codes are not decided yet.)

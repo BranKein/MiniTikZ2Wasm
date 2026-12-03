@@ -2,7 +2,5 @@
 
 - Kind: semantic error
 - What it checks: A constant zero denominator in a node position.
-- Expected error code: `DIVISION_BY_ZERO`
+- Expected error code: `SEM004`
 - Use as a demo example button: no
-
-(The error code is provisional. The final error codes are not decided yet.)

@@ -2,10 +2,10 @@
   "ok": false,
   "errors": [
     {
-      "code": "EXPECTED_SEMICOLON"
+      "code": "SYN001"
     },
     {
-      "code": "EXPECTED_STATEMENT"
+      "code": "SYN001"
     }
   ]
 }

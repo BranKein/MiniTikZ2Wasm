@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "UNEXPECTED_CHARACTER"
+      "code": "LEX005"
     }
   ]
 }

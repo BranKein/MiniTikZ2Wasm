@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "INVALID_ENCODING"
+      "code": "IO002"
     }
   ]
 }

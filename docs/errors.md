@@ -46,3 +46,18 @@ Diagnostics without a source position omit the line and column. The step APIs re
 | `GEN002` | Code generation encounters a missing or duplicate binding. |
 | `GEN003` | An AST node, operator, or function has no WebAssembly translation. |
 | `GEN004` | The AST is nested too deeply to generate WebAssembly. |
+
+## Planned codes
+
+The [test cases](test-cases/README.md) use these codes for errors the implementation does not report yet. They follow the same format (step prefix plus a number). Until a code is implemented, its cases fail in `./run.sh --test`.
+
+| Code | When it is reported | Cases | Status |
+|---|---|---|---|
+| `IO002` (changed) | The source bytes cannot be decoded. Detection order: UTF-8 BOM, UTF-16 LE/BE BOM, UTF-8, CP949. | `undecodable-bytes` | Today `IO002` means "not valid UTF-8": UTF-16 and CP949 files fail, and a UTF-8 BOM is reported as `LEX005`. |
+| `IO004` | The source is empty or contains only whitespace (checked before lexing, in the CLI and `web-be`). | `empty-source`, `whitespace-only-source`, `newline-only-source` | Not reported; an empty source compiles. |
+| `SEM010` | A loop variable is declared again in a nested `\foreach` (shadowing). | `shadowed-loop-variable` | Not reported; shadowing is accepted. |
+| `SEM011` | A `\foreach` range bound is not an integer. | `foreach-decimal-bound` | Not reported; decimal bounds are accepted. |
+| `SEM012` | A function call does not have exactly one argument. | `function-arity` (conditional) | The parser reports `SYN001` today. |
+| `SEM013` | A `\foreach` range is descending. | `foreach-descending` (conditional) | Not reported; descending ranges are accepted. |
+| `RUN001` | A denominator becomes zero while the Wasm runs in the browser. | `loop-divide-by-zero`, `loop-divide-by-zero-in-range` (conditional) | Runtime errors are not designed yet. |
+| `RUN002` | A `sqrt` argument becomes negative while the Wasm runs in the browser. | `loop-sqrt-negative` (conditional) | Runtime errors are not designed yet. |

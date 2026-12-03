@@ -12,13 +12,13 @@ The errors the browser reports while running the module. Most of them (decode, l
 
 ## 2. Cases
 
-Cases follow "Case structure" in [../README.md](../README.md). A case name without a link is planned and has no folder yet. Error codes are provisional.
+Cases follow "Case structure" in [../README.md](../README.md). A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet.
 
 | Case | Key input | Expected code | What it checks |
 |---|---|---|---|
-| `loop-divide-by-zero` (conditional) | `\foreach \i in {1,...,3}` with `{1/(\i-2)}` | `RUNTIME_DIVISION_BY_ZERO` | A denominator that becomes zero only at `\i = 2`. |
-| `loop-sqrt-negative` (conditional) | `\foreach \i in {1,...,3}` with `{sqrt(\i-2)}` | `RUNTIME_NEGATIVE_SQRT` | A `sqrt` argument that becomes negative only at `\i = 1`. |
-| `loop-divide-by-zero-in-range` (conditional) | Nested loops with `\foreach \j in {1,...,{6/(\i-1)}}` | `RUNTIME_DIVISION_BY_ZERO` | A zero denominator in an inner range bound. |
+| `loop-divide-by-zero` (conditional) | `\foreach \i in {1,...,3}` with `{1/(\i-2)}` | `RUN001` | A denominator that becomes zero only at `\i = 2`. |
+| `loop-sqrt-negative` (conditional) | `\foreach \i in {1,...,3}` with `{sqrt(\i-2)}` | `RUN002` | A `sqrt` argument that becomes negative only at `\i = 1`. |
+| `loop-divide-by-zero-in-range` (conditional) | Nested loops with `\foreach \j in {1,...,{6/(\i-1)}}` | `RUN001` | A zero denominator in an inner range bound. |
 
 ## 3. Undecided
 

@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "EXPECTED_PATH_POINT"
+      "code": "SYN001"
     }
   ]
 }

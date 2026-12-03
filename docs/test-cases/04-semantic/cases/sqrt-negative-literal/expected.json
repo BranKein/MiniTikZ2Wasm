@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "NEGATIVE_SQRT"
+      "code": "SEM005"
     }
   ]
 }

@@ -2,10 +2,10 @@
   "ok": false,
   "errors": [
     {
-      "code": "UNDEFINED_VARIABLE"
+      "code": "SEM002"
     },
     {
-      "code": "UNDEFINED_VARIABLE"
+      "code": "SEM002"
     }
   ]
 }

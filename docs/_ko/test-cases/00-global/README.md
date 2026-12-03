@@ -17,7 +17,7 @@
 
 케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. `input.txt`는 원본 소스이고, `expected.json`은 `ok`와 기대 에러 코드다.
 
-링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 임시다. "조건부"는 아직 정하지 않은 규칙에 따라 기대 결과가 달라지는 케이스다.
+링크가 있는 케이스 이름은 폴더가 있다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다. "조건부"는 아직 정하지 않은 규칙에 따라 기대 결과가 달라지는 케이스다.
 
 ### 정상 케이스
 
@@ -60,17 +60,17 @@
 
 | 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
 |---|---|---|---|
-| [`empty-source`](cases/empty-source/) | 빈 파일 | `EMPTY_SOURCE` | 빈 소스를 렉싱 전에 거부한다. |
-| [`whitespace-only-source`](cases/whitespace-only-source/) | 공백, 탭, 줄바꿈만 | `EMPTY_SOURCE` | 공백만 있으면 빈 소스로 본다. |
-| [`newline-only-source`](cases/newline-only-source/) | `\n` 하나 | `EMPTY_SOURCE` | 줄바꿈 하나만 있으면 빈 소스로 본다. |
-| [`undecodable-bytes`](cases/undecodable-bytes/) | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `INVALID_ENCODING` | 지원하는 어떤 인코딩(UTF-8, BOM 있는 UTF-16, CP949)으로도 디코딩할 수 없는 바이트. |
+| [`empty-source`](cases/empty-source/) | 빈 파일 | `IO004` | 빈 소스를 렉싱 전에 거부한다. |
+| [`whitespace-only-source`](cases/whitespace-only-source/) | 공백, 탭, 줄바꿈만 | `IO004` | 공백만 있으면 빈 소스로 본다. |
+| [`newline-only-source`](cases/newline-only-source/) | `\n` 하나 | `IO004` | 줄바꿈 하나만 있으면 빈 소스로 본다. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `IO002` | 지원하는 어떤 인코딩(UTF-8, BOM 있는 UTF-16, CP949)으로도 디코딩할 수 없는 바이트. |
 
 ## 3. 미정 / 메모
 
-- 렉싱 전 검사는 Python 패키지 앞단에서, 두 곳에서 각각 돌린다: 요청을 처리하는 `web-be`와 CLI. 패키지 자체는 이 검사를 하지 않는다. 최종 에러 코드는 아직 미정이다.
+- 렉싱 전 검사는 Python 패키지 앞단에서, 두 곳에서 각각 돌린다: 요청을 처리하는 `web-be`와 CLI. 패키지 자체는 이 검사를 하지 않는다. 코드(`IO002`, `IO004`)는 [docs/errors.md](../../errors.md)에 있다.
 - 빈 그림(래퍼 안에 아무것도 없는 것)은 정상이다.
 - `\begin{tikzpicture}` ... `\end{tikzpicture}` 래퍼는 필수다. 래퍼 없는 소스는 파서 케이스다([02-parser](../02-parser/README.md)의 `missing-begin`).
 - 소스 크기 제한은 두지 않는다.
 - 소스 파일은 인코딩을 감지해서 읽는다: UTF-8 또는 UTF-16 BOM을 먼저 보고, 그다음 UTF-8, 그다음 CP949. 셋 다 디코딩하지 못하는 바이트만 렉싱 전 에러다. 디코딩은 되지만 비ASCII 문자가 있는 파일(CP949로 저장한 한글 등)은 렉서 케이스다([01-lexer](../01-lexer/README.md)의 `cp949-non-ascii`).
 - 감지는 CLI가 파일을 읽을 때 한다. 웹 페이지는 항상 UTF-8 JSON 문자열을 보내므로 `web-be`는 빈 소스만 검사한다. 이 검사들이 패키지 밖에 있으므로, 렉싱 전 에러와 인코딩 케이스는 패키지를 직접 부르지 않고 CLI(또는 `web-be`)를 거쳐 테스트한다.
-- BOM 없는 UTF-16은 감지하지 않는다. UTF-8로 디코딩되면서 NUL 바이트가 생기고, 렉서가 `INVALID_CONTROL_CHARACTER`로 보고한다.
+- BOM 없는 UTF-16은 감지하지 않는다. UTF-8로 디코딩되면서 NUL 바이트가 생기고, 렉서가 `LEX004`로 보고한다.

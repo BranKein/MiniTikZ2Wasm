@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "DUPLICATE_NODE"
+      "code": "SEM001"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "NON_FINITE_VALUE"
+      "code": "SEM006"
     }
   ]
 }

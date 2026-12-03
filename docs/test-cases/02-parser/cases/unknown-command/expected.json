@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "EXPECTED_STATEMENT"
+      "code": "SYN001"
     }
   ]
 }

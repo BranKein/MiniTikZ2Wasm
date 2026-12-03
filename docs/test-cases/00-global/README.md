@@ -17,7 +17,7 @@ This folder is not a compiler step. It has no API of its own. It holds the cases
 
 Cases follow "Case structure" in [../README.md](../README.md): `input.txt` is the raw source, and `expected.json` is `ok` plus the expected error codes.
 
-A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are provisional. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
+A linked case name has a folder. A case name without a link is planned and has no folder yet. Error codes are the ones in [docs/errors.md](../../errors.md); codes marked *planned* there are not reported by the implementation yet. "Conditional" marks a case whose expected result depends on a rule that is not decided yet.
 
 ### Valid cases
 
@@ -60,17 +60,17 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 
 | Case | Key input | Expected code | What it checks |
 |---|---|---|---|
-| [`empty-source`](cases/empty-source/) | An empty file | `EMPTY_SOURCE` | An empty source is rejected before lexing. |
-| [`whitespace-only-source`](cases/whitespace-only-source/) | Spaces, tabs, and newlines only | `EMPTY_SOURCE` | Whitespace only is treated as empty. |
-| [`newline-only-source`](cases/newline-only-source/) | A single `\n` | `EMPTY_SOURCE` | A single line break is treated as empty. |
-| [`undecodable-bytes`](cases/undecodable-bytes/) | The reference program with a `FF` byte in a statement | `INVALID_ENCODING` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
+| [`empty-source`](cases/empty-source/) | An empty file | `IO004` | An empty source is rejected before lexing. |
+| [`whitespace-only-source`](cases/whitespace-only-source/) | Spaces, tabs, and newlines only | `IO004` | Whitespace only is treated as empty. |
+| [`newline-only-source`](cases/newline-only-source/) | A single `\n` | `IO004` | A single line break is treated as empty. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | The reference program with a `FF` byte in a statement | `IO002` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
 
 ## 3. Undecided / notes
 
-- The checks before lexing run in front of the Python package, separately in two places: in `web-be` when it handles a request, and in the CLI. The package itself does not run them. The final error codes are not decided yet.
+- The checks before lexing run in front of the Python package, separately in two places: in `web-be` when it handles a request, and in the CLI. The package itself does not run them. Their codes (`IO002`, `IO004`) are in [docs/errors.md](../../errors.md).
 - An empty picture (the wrapper with nothing inside) is valid.
 - The `\begin{tikzpicture}` ... `\end{tikzpicture}` wrapper is required. A source without it is a parser case (`missing-begin` in [02-parser](../02-parser/README.md)).
 - There is no limit on the source size.
 - Source files are read with encoding detection: a UTF-8 or UTF-16 BOM first, then UTF-8, then CP949. Only bytes that none of them decode are an error before lexing. A file that decodes but has non-ASCII characters (for example Korean saved as CP949) is a lexer case (`cp949-non-ascii` in [01-lexer](../01-lexer/README.md)).
 - The CLI does the detection when it reads the file. The web page always sends a UTF-8 JSON string, so `web-be` only checks for an empty source. Because these checks are outside the package, the errors before lexing and the encoding cases are tested through the CLI (or `web-be`), not by calling the package directly.
-- UTF-16 without a BOM is not detected. It decodes as UTF-8 with NUL bytes, which the lexer reports as `INVALID_CONTROL_CHARACTER`.
+- UTF-16 without a BOM is not detected. It decodes as UTF-8 with NUL bytes, which the lexer reports as `LEX004`.

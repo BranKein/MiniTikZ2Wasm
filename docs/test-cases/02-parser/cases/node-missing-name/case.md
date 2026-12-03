@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: A node without `(name)`.
-- Expected error code: `EXPECTED_NODE_NAME`
+- Expected error code: `SYN001`
 - Use as a demo example button: no
-
-(The error code is provisional. The final error codes are not decided yet.)

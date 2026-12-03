@@ -63,7 +63,7 @@ uv run --package web-be pytest
 
 ## Command line (`run.sh`)
 
-`./run.sh` runs the compiler from a shell, through uv, from any directory. Details: [docs/cli.md](docs/cli.md).
+`./run.sh` runs the compiler from a shell through uv. Run it from the repository root (or a folder inside it). Details: [docs/cli.md](docs/cli.md).
 
 ```sh
 ./run.sh --phase lex   myfile.src                  # tokens (JSON)

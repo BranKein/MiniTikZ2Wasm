@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: A number with two decimal points.
-- Expected error code: `INVALID_NUMBER`
+- Expected error code: `LEX002`
 - Use as a demo example button: yes
-
-(The error code is provisional. The final error codes are not decided yet.)

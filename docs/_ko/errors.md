@@ -46,3 +46,18 @@ myfile.src:7:13: error[SEM003]: undefined node 'b'
 | `GEN002` | 코드 생성에 필요한 바인딩이 없거나 중복되었다. |
 | `GEN003` | AST 노드, 연산자 또는 함수에 해당하는 WebAssembly 변환 규칙이 없다. |
 | `GEN004` | AST가 너무 깊게 중첩되어 WebAssembly를 생성할 수 없다. |
+
+## 계획된 코드
+
+[테스트 케이스](test-cases/README.md)는 아직 구현이 내지 않는 에러에 아래 코드를 쓴다. 형식은 같다(단계 접두어와 번호). 구현되기 전까지 해당 케이스는 `./run.sh --test`에서 실패한다.
+
+| 코드 | 발생 조건 | 케이스 | 상태 |
+|---|---|---|---|
+| `IO002` (변경) | 소스 바이트를 디코딩할 수 없다. 감지 순서: UTF-8 BOM, UTF-16 LE/BE BOM, UTF-8, CP949. | `undecodable-bytes` | 지금 `IO002`는 "올바른 UTF-8이 아님"이라서 UTF-16, CP949 파일이 실패하고, UTF-8 BOM은 `LEX005`로 보고된다. |
+| `IO004` | 소스가 비어 있거나 공백뿐이다(렉싱 전, CLI와 `web-be`에서 검사). | `empty-source`, `whitespace-only-source`, `newline-only-source` | 미구현. 빈 소스가 컴파일된다. |
+| `SEM010` | 중첩된 `\foreach`에서 루프 변수를 다시 선언한다(섀도잉). | `shadowed-loop-variable` | 미구현. 섀도잉이 허용된다. |
+| `SEM011` | `\foreach` 범위 경계가 정수가 아니다. | `foreach-decimal-bound` | 미구현. 소수 경계가 허용된다. |
+| `SEM012` | 함수 호출의 인자가 정확히 1개가 아니다. | `function-arity` (조건부) | 지금은 파서가 `SYN001`을 낸다. |
+| `SEM013` | `\foreach` 범위가 내림차순이다. | `foreach-descending` (조건부) | 미구현. 내림차순 범위가 허용된다. |
+| `RUN001` | 브라우저에서 Wasm을 실행하는 중에 분모가 0이 된다. | `loop-divide-by-zero`, `loop-divide-by-zero-in-range` (조건부) | 런타임 에러는 아직 설계하지 않았다. |
+| `RUN002` | 브라우저에서 Wasm을 실행하는 중에 `sqrt` 인자가 음수가 된다. | `loop-sqrt-negative` (조건부) | 런타임 에러는 아직 설계하지 않았다. |

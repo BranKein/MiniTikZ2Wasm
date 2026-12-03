@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: Different lexical errors in one source.
-- Expected error code: `UNEXPECTED_CHARACTER`, `INVALID_NUMBER`
+- Expected error code: `LEX005`, `LEX002`
 - Use as a demo example button: no
-
-(The error code is provisional. The final error codes are not decided yet.)

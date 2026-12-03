@@ -63,7 +63,7 @@ uv run --package web-be pytest
 
 ## 커맨드라인 (`run.sh`)
 
-`./run.sh`는 쉘에서 uv를 통해 컴파일러를 실행한다. 어느 디렉터리에서 불러도 된다. 자세한 내용: [docs/_ko/cli.md](docs/_ko/cli.md).
+`./run.sh`는 쉘에서 uv를 통해 컴파일러를 실행한다. 레포 루트(또는 그 안의 폴더)에서 실행한다. 자세한 내용: [docs/_ko/cli.md](docs/_ko/cli.md).
 
 ```sh
 ./run.sh --phase lex   myfile.src                  # 토큰 (JSON)

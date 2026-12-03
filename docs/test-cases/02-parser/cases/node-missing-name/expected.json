@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "EXPECTED_NODE_NAME"
+      "code": "SYN001"
     }
   ]
 }

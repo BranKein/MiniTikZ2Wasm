@@ -12,13 +12,13 @@
 
 ## 2. 케이스
 
-케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 임시다.
+케이스는 [../README.md](../README.md)의 "케이스 구조"를 따른다. 링크가 없는 케이스 이름은 계획만 있고 아직 폴더가 없다. 에러 코드는 [docs/errors.md](../../errors.md)의 코드다. 거기서 *계획*으로 표시한 코드는 아직 구현이 내지 않는다.
 
 | 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
 |---|---|---|---|
-| `loop-divide-by-zero` (조건부) | `\foreach \i in {1,...,3}` 안의 `{1/(\i-2)}` | `RUNTIME_DIVISION_BY_ZERO` | `\i = 2`일 때만 0이 되는 분모. |
-| `loop-sqrt-negative` (조건부) | `\foreach \i in {1,...,3}` 안의 `{sqrt(\i-2)}` | `RUNTIME_NEGATIVE_SQRT` | `\i = 1`일 때만 음수가 되는 `sqrt` 인자. |
-| `loop-divide-by-zero-in-range` (조건부) | 중첩 루프의 `\foreach \j in {1,...,{6/(\i-1)}}` | `RUNTIME_DIVISION_BY_ZERO` | 안쪽 범위 경계의 0 분모. |
+| `loop-divide-by-zero` (조건부) | `\foreach \i in {1,...,3}` 안의 `{1/(\i-2)}` | `RUN001` | `\i = 2`일 때만 0이 되는 분모. |
+| `loop-sqrt-negative` (조건부) | `\foreach \i in {1,...,3}` 안의 `{sqrt(\i-2)}` | `RUN002` | `\i = 1`일 때만 음수가 되는 `sqrt` 인자. |
+| `loop-divide-by-zero-in-range` (조건부) | 중첩 루프의 `\foreach \j in {1,...,{6/(\i-1)}}` | `RUN001` | 안쪽 범위 경계의 0 분모. |
 
 ## 3. 미정
 

@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "DIVISION_BY_ZERO"
+      "code": "SEM004"
     }
   ]
 }

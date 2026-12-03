@@ -2,7 +2,5 @@
 
 - Kind: syntax error
 - What it checks: A range without a start.
-- Expected error code: `EXPECTED_EXPRESSION`
+- Expected error code: `SYN001`
 - Use as a demo example button: no
-
-(The error code is provisional. The final error codes are not decided yet.)

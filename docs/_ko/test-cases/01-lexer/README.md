@@ -26,7 +26,6 @@
 | `backslash-at-end` | 소스가 `\`로 끝남 | `LEX003` | 입력 끝의 백슬래시. |
 | [`invalid-number-two-dots`](cases/invalid-number-two-dots/) | `\draw (12.3.4, 0) -- (1,0);` | `LEX002` | 소수점이 둘인 숫자. |
 | [`range-two-dots`](cases/range-two-dots/) | `\foreach \i in {1,..,3}` | `LEX005` | `..`는 토큰이 아니다. 범위 토큰은 `...`뿐이다. |
-| [`cp949-non-ascii`](cases/cp949-non-ascii/) | CP949로 저장한 `\node (가) at (0,0) {};` | `LEX005` | CP949 파일이 디코딩되고, 렉서가 한글 문자를 맞는 열에서 보고한다. |
 | [`control-char-nul`](cases/control-char-nul/) | 문장 안의 NUL 바이트(U+0000) | `LEX004` | NUL 문자. |
 | [`control-char-escape`](cases/control-char-escape/) | 문장 안의 ESC 바이트(U+001B) | `LEX004` | 다른 제어 문자. 탭, `\n`, `\r`은 정상이다. |
 | [`multiple-lexical-errors`](cases/multiple-lexical-errors/) | 2번째 줄의 `@`, 4번째 줄의 `#` | `LEX005` ×2 | 복구: 첫 에러만이 아니라 둘 다 보고한다. |
@@ -40,4 +39,4 @@
 ## 4. 메모
 
 - 렉싱은 되지만 문법을 어기는 입력(`\circle`, `---`, `- ` 등)은 [02-parser](../02-parser/README.md) 케이스다.
-- 디코딩은 되는 파일의 비ASCII 문자(`cp949-non-ascii` 등)는 렉서 에러다. 어떤 인코딩으로도 디코딩되지 않는 바이트는 [00-global](../00-global/README.md)의 렉싱 전 에러다.
+- UTF-8 파일에서 주석 밖의 비ASCII 문자(`non-ascii-letter` 등)는 렉서 에러다. UTF-8이 아닌 파일(CP949 포함, `cp949-non-ascii`)은 [00-global](../00-global/README.md)의 렉싱 전 에러다.

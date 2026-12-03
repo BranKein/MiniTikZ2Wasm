@@ -45,6 +45,8 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | A range with a negative start. |
 | [`foreach-descending`](cases/foreach-descending/) | `\foreach \i in {3,...,1}` | A descending range is valid. |
 | [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` with `\foreach \j` inside | Two loop variables in nested scopes. |
+| [`shadowed-loop-variable`](cases/shadowed-loop-variable/) | `\foreach \i` inside `\foreach \i`, `\i` used again after the inner loop | Shadowing is allowed, as in TikZ. The inner value hides the outer one until the inner loop ends. |
+| [`foreach-decimal-bound`](cases/foreach-decimal-bound/) | `\foreach \i in {0.5,...,3}` | Decimal bounds are allowed, as in TikZ. The step is 1: 0.5, 1.5, 2.5. |
 | [`foreach-with-node`](cases/foreach-with-node/) | `\draw (A) -- (\i, 1);` in a loop | A node declared outside the loop is visible inside it. |
 | [`one-line-program`](cases/one-line-program/) | The reference program on one line | Line breaks are not needed between statements. |
 | [`extra-whitespace`](cases/extra-whitespace/) | Tabs, blank lines, and spaces around every token | Whitespace between tokens is ignored. |
@@ -55,8 +57,6 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | [`cr-inside-statement`](cases/cr-inside-statement/) | `\draw (0,0)\r-- (1,1);` | A `\r` between tokens is whitespace. |
 | [`no-trailing-newline`](cases/no-trailing-newline/) | The last line ends without a line ending | The end of input does not need a line ending. |
 | [`utf8-bom`](cases/utf8-bom/) | The reference program in UTF-8 with a BOM (`EF BB BF`) | The BOM is dropped and is not lexed as a character. |
-| [`utf16le-bom`](cases/utf16le-bom/) | The reference program in UTF-16 LE with a BOM (`FF FE`) | UTF-16 is detected from its BOM (the Windows Notepad "Unicode" format). |
-| [`utf16be-bom`](cases/utf16be-bom/) | The reference program in UTF-16 BE with a BOM (`FE FF`) | UTF-16 BE is detected from its BOM. |
 | [`empty-picture`](cases/empty-picture/) | `\begin{tikzpicture}\end{tikzpicture}` | A picture with no statements is valid and draws nothing. |
 | [`empty-picture-multiline`](cases/empty-picture-multiline/) | `\begin{tikzpicture}`, a blank line, `\end{tikzpicture}` | Whitespace inside an empty picture is also valid. |
 
@@ -67,7 +67,10 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 | [`empty-source`](cases/empty-source/) | An empty file | `IO004` | An empty source is rejected before lexing. |
 | [`whitespace-only-source`](cases/whitespace-only-source/) | Spaces, tabs, and newlines only | `IO004` | Whitespace only is treated as empty. |
 | [`newline-only-source`](cases/newline-only-source/) | A single `\n` | `IO004` | A single line break is treated as empty. |
-| [`undecodable-bytes`](cases/undecodable-bytes/) | The reference program with a `FF` byte in a statement | `IO002` | Bytes that no supported encoding (UTF-8, UTF-16 with BOM, CP949) can decode. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | The reference program with a `FF` byte in a statement | `IO002` | Bytes that are not valid UTF-8. |
+| [`utf16le-bom`](cases/utf16le-bom/) | The reference program in UTF-16 LE with a BOM (`FF FE`) | `IO002` | Only UTF-8 is accepted; UTF-16 (the Windows Notepad "Unicode" format) is rejected. |
+| [`utf16be-bom`](cases/utf16be-bom/) | The reference program in UTF-16 BE with a BOM (`FE FF`) | `IO002` | UTF-16 BE is rejected too. |
+| [`cp949-non-ascii`](cases/cp949-non-ascii/) | `\node (가) at (0,0) {};` saved as CP949 | `IO002` | A CP949 file with Korean text is not valid UTF-8. |
 
 ## 3. Undecided / notes
 
@@ -75,6 +78,6 @@ Each valid case expects `{ "ok": true, "errors": [] }`.
 - An empty picture (the wrapper with nothing inside) is valid.
 - The `\begin{tikzpicture}` ... `\end{tikzpicture}` wrapper is required. A source without it is a parser case (`missing-begin` in [02-parser](../02-parser/README.md)).
 - There is no limit on the source size.
-- Source files are read with encoding detection: a UTF-8 or UTF-16 BOM first, then UTF-8, then CP949. Only bytes that none of them decode are an error before lexing. A file that decodes but has non-ASCII characters (for example Korean saved as CP949) is a lexer case (`cp949-non-ascii` in [01-lexer](../01-lexer/README.md)).
-- The CLI does the detection when it reads the file. The web page always sends a UTF-8 JSON string, so `web-be` only checks for an empty source. Because these checks are outside the package, the errors before lexing and the encoding cases are tested through the CLI (or `web-be`), not by calling the package directly.
-- UTF-16 without a BOM is not detected. It decodes as UTF-8 with NUL bytes, which the lexer reports as `LEX004`.
+- Source files must be UTF-8. A UTF-8 BOM at the start is dropped (`utf8-bom`). Any other encoding, such as UTF-16 or CP949, is an error before lexing (`IO002`). A UTF-8 file with non-ASCII characters outside comments is a lexer case (`non-ascii-letter` in [01-lexer](../01-lexer/README.md)).
+- The CLI checks the encoding when it reads the file. The web page always sends a UTF-8 JSON string, so `web-be` only checks for an empty source. Because these checks are outside the package, the errors before lexing and the encoding cases are tested through the CLI (or `web-be`), not by calling the package directly.
+- UTF-16 without a BOM can still be valid UTF-8 (ASCII text with NUL bytes between the letters). The lexer then reports the NUL bytes as `LEX004`.

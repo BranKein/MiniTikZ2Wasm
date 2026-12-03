@@ -45,6 +45,8 @@
 | [`foreach-negative-range`](cases/foreach-negative-range/) | `\foreach \i in {-2,...,2}` | 음수로 시작하는 범위. |
 | [`foreach-descending`](cases/foreach-descending/) | `\foreach \i in {3,...,1}` | 내림차순 범위도 정상이다. |
 | [`nested-foreach`](cases/nested-foreach/) | `\foreach \i` 안에 `\foreach \j` | 중첩 스코프의 루프 변수 둘. |
+| [`shadowed-loop-variable`](cases/shadowed-loop-variable/) | `\foreach \i` 안의 `\foreach \i`, 안쪽 루프 뒤에서 `\i`를 다시 씀 | TikZ처럼 가리기를 허용한다. 안쪽 루프가 끝날 때까지 안쪽 값이 바깥 값을 가린다. |
+| [`foreach-decimal-bound`](cases/foreach-decimal-bound/) | `\foreach \i in {0.5,...,3}` | TikZ처럼 소수 경계를 허용한다. 간격은 1: 0.5, 1.5, 2.5. |
 | [`foreach-with-node`](cases/foreach-with-node/) | 루프 안의 `\draw (A) -- (\i, 1);` | 루프 밖에서 선언한 노드가 루프 안에서 보인다. |
 | [`one-line-program`](cases/one-line-program/) | 기준 프로그램을 한 줄로 | 문장 사이에 줄바꿈이 없어도 된다. |
 | [`extra-whitespace`](cases/extra-whitespace/) | 모든 토큰 주변의 탭, 빈 줄, 공백 | 토큰 사이 공백은 무시한다. |
@@ -55,8 +57,6 @@
 | [`cr-inside-statement`](cases/cr-inside-statement/) | `\draw (0,0)\r-- (1,1);` | 토큰 사이의 `\r`은 공백이다. |
 | [`no-trailing-newline`](cases/no-trailing-newline/) | 마지막 줄이 줄끝 없이 끝남 | 입력 끝에 줄끝이 없어도 된다. |
 | [`utf8-bom`](cases/utf8-bom/) | BOM(`EF BB BF`)이 붙은 UTF-8 기준 프로그램 | BOM을 떼고, 문자로 렉싱하지 않는다. |
-| [`utf16le-bom`](cases/utf16le-bom/) | BOM(`FF FE`)이 붙은 UTF-16 LE 기준 프로그램 | BOM으로 UTF-16을 알아낸다(Windows 메모장의 "유니코드" 형식). |
-| [`utf16be-bom`](cases/utf16be-bom/) | BOM(`FE FF`)이 붙은 UTF-16 BE 기준 프로그램 | BOM으로 UTF-16 BE를 알아낸다. |
 | [`empty-picture`](cases/empty-picture/) | `\begin{tikzpicture}\end{tikzpicture}` | 문장 없는 그림이 정상이고 아무것도 그리지 않는다. |
 | [`empty-picture-multiline`](cases/empty-picture-multiline/) | `\begin{tikzpicture}`, 빈 줄, `\end{tikzpicture}` | 빈 그림 안에 공백이 있어도 정상이다. |
 
@@ -67,7 +67,10 @@
 | [`empty-source`](cases/empty-source/) | 빈 파일 | `IO004` | 빈 소스를 렉싱 전에 거부한다. |
 | [`whitespace-only-source`](cases/whitespace-only-source/) | 공백, 탭, 줄바꿈만 | `IO004` | 공백만 있으면 빈 소스로 본다. |
 | [`newline-only-source`](cases/newline-only-source/) | `\n` 하나 | `IO004` | 줄바꿈 하나만 있으면 빈 소스로 본다. |
-| [`undecodable-bytes`](cases/undecodable-bytes/) | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `IO002` | 지원하는 어떤 인코딩(UTF-8, BOM 있는 UTF-16, CP949)으로도 디코딩할 수 없는 바이트. |
+| [`undecodable-bytes`](cases/undecodable-bytes/) | 문장 안에 `FF` 바이트가 든 기준 프로그램 | `IO002` | 올바른 UTF-8이 아닌 바이트. |
+| [`utf16le-bom`](cases/utf16le-bom/) | BOM(`FF FE`)이 붙은 UTF-16 LE 기준 프로그램 | `IO002` | UTF-8만 받는다. UTF-16(Windows 메모장의 "유니코드" 형식)은 거부한다. |
+| [`utf16be-bom`](cases/utf16be-bom/) | BOM(`FE FF`)이 붙은 UTF-16 BE 기준 프로그램 | `IO002` | UTF-16 BE도 거부한다. |
+| [`cp949-non-ascii`](cases/cp949-non-ascii/) | CP949로 저장한 `\node (가) at (0,0) {};` | `IO002` | 한글이 든 CP949 파일은 올바른 UTF-8이 아니다. |
 
 ## 3. 미정 / 메모
 
@@ -75,6 +78,6 @@
 - 빈 그림(래퍼 안에 아무것도 없는 것)은 정상이다.
 - `\begin{tikzpicture}` ... `\end{tikzpicture}` 래퍼는 필수다. 래퍼 없는 소스는 파서 케이스다([02-parser](../02-parser/README.md)의 `missing-begin`).
 - 소스 크기 제한은 두지 않는다.
-- 소스 파일은 인코딩을 감지해서 읽는다: UTF-8 또는 UTF-16 BOM을 먼저 보고, 그다음 UTF-8, 그다음 CP949. 셋 다 디코딩하지 못하는 바이트만 렉싱 전 에러다. 디코딩은 되지만 비ASCII 문자가 있는 파일(CP949로 저장한 한글 등)은 렉서 케이스다([01-lexer](../01-lexer/README.md)의 `cp949-non-ascii`).
-- 감지는 CLI가 파일을 읽을 때 한다. 웹 페이지는 항상 UTF-8 JSON 문자열을 보내므로 `web-be`는 빈 소스만 검사한다. 이 검사들이 패키지 밖에 있으므로, 렉싱 전 에러와 인코딩 케이스는 패키지를 직접 부르지 않고 CLI(또는 `web-be`)를 거쳐 테스트한다.
-- BOM 없는 UTF-16은 감지하지 않는다. UTF-8로 디코딩되면서 NUL 바이트가 생기고, 렉서가 `LEX004`로 보고한다.
+- 소스 파일은 UTF-8이어야 한다. 맨 앞의 UTF-8 BOM은 떼고 읽는다(`utf8-bom`). UTF-16, CP949 같은 다른 인코딩은 렉싱 전 에러다(`IO002`). UTF-8 파일에서 주석 밖에 비ASCII 문자가 있으면 렉서 케이스다([01-lexer](../01-lexer/README.md)의 `non-ascii-letter`).
+- 인코딩 검사는 CLI가 파일을 읽을 때 한다. 웹 페이지는 항상 UTF-8 JSON 문자열을 보내므로 `web-be`는 빈 소스만 검사한다. 이 검사들이 패키지 밖에 있으므로, 렉싱 전 에러와 인코딩 케이스는 패키지를 직접 부르지 않고 CLI(또는 `web-be`)를 거쳐 테스트한다.
+- BOM 없는 UTF-16은 올바른 UTF-8일 수도 있다(글자 사이에 NUL 바이트가 낀 ASCII). 그러면 렉서가 NUL 바이트를 `LEX004`로 보고한다.

@@ -8,7 +8,7 @@
 
 ## 1. 다루는 것
 
-의미 분석이 내는 에러 케이스. 여기의 소스는 모두 렉서와 파서를 통과한다: 정의되지 않은 노드 이름과 루프 변수, 상수 0으로 나누기, 음수 상수 `sqrt` 인자, 중복 이름, `f64`를 넘치는 값, 정수가 아닌 `\foreach` 경계.
+의미 분석이 내는 에러 케이스. 여기의 소스는 모두 렉서와 파서를 통과한다: 정의되지 않은 노드 이름과 루프 변수, 상수 0으로 나누기, 음수 상수 `sqrt` 인자, 중복 노드 이름, `f64`를 넘치는 값.
 
 ## 2. 케이스
 
@@ -29,7 +29,6 @@
 | [`inner-variable-in-outer-loop`](cases/inner-variable-in-outer-loop/) | 중첩 루프, 안쪽 루프 뒤 바깥 본문에서 `\j` 사용 | `SEM002` | 안쪽 루프 변수는 바깥 본문에서 안 보인다. |
 | [`undefined-variable-in-range`](cases/undefined-variable-in-range/) | `\foreach \i in {1,...,\n}` | `SEM002` | 범위 경계의 선언하지 않은 변수. |
 | [`duplicate-node`](cases/duplicate-node/) | `\node (A) ...` 두 번 | `SEM001` | 같은 이름의 두 번째 선언. 중복은 금지한다. |
-| [`shadowed-loop-variable`](cases/shadowed-loop-variable/) | `\foreach \i` 안의 `\foreach \i` | `SEM010` | 중첩 루프에서 같은 루프 변수 이름 재사용. 가리기는 금지한다. |
 
 ### 상수 값
 
@@ -47,12 +46,6 @@
 | `huge-literal` | 400자리 리터럴 | `SEM006` | `f64` 최댓값(약 `1.8e308`)보다 큰 리터럴. |
 | [`constant-overflow`](cases/constant-overflow/) | `N`이 308자리 리터럴일 때 `{N*10}` | `SEM006` | 결과가 `f64`를 넘치는 상수식. |
 
-### 범위
-
-| 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
-|---|---|---|---|
-| [`foreach-decimal-bound`](cases/foreach-decimal-bound/) | `\foreach \i in {0.5,...,3}` | `SEM011` | 정수가 아닌 경계. 경계는 정수여야 한다. |
-
 ### 복구
 
 | 케이스 | 핵심 입력 | 기대 코드 | 확인하는 것 |
@@ -64,9 +57,10 @@
 
 - 모르는 함수 이름과 잘못된 인자 수는 파서 에러다([02-parser](../02-parser/README.md)의 `unknown-function`, `function-extra-argument`). 그래서 의미 분석에는 함수 케이스가 없다. `SEM007`은 소스로 일으킬 수 없다.
 - 내림차순 범위는 정상이다. 케이스 `foreach-descending`은 [00-global](../00-global/README.md)에 있다.
+- 루프 변수 가리기와 소수 범위 경계는 TikZ처럼 정상이다. 케이스 `shadowed-loop-variable`, `foreach-decimal-bound`는 [00-global](../00-global/README.md)에 있다.
 
 ## 4. 메모
 
-- 정해진 규칙: 노드는 쓰기 전에 선언해야 한다. 루프 본문은 스코프다(본문에서 선언한 노드는 루프 뒤에서 안 보인다). 노드 이름 중복과 루프 변수 가리기는 금지한다. `\foreach` 경계는 정수다. 모든 값은 유한한 `f64` 안에 들어야 한다. 정의되지 않은 이름은 참조마다 보고한다.
+- 정해진 규칙: 노드는 쓰기 전에 선언해야 한다. 루프 본문은 스코프다(본문에서 선언한 노드는 루프 뒤에서 안 보인다). 노드 이름 중복은 금지한다. 모든 값은 유한한 `f64` 안에 들어야 한다. 정의되지 않은 이름은 참조마다 보고한다.
 - 루프 변수에 따라 달라지는 분모나 `sqrt` 인자(`{1/(\i-2)}` 등)는 상수가 아니므로 의미 분석이 검사하지 않는다. 런타임 에러(`RUN001`, `RUN002`)이고 테스트하지 않는다. [06-browser-execution](../06-browser-execution/README.md)을 본다.
 - `cos(90)`처럼 0에 가깝지만 정확히 0이 아닌 부동소수점 결과는 0 나누기가 아니다. 0 케이스로 쓰지 않는다.

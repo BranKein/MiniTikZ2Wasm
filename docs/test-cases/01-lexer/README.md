@@ -26,7 +26,6 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | `backslash-at-end` | The source ends with `\` | `LEX003` | A backslash at end of input. |
 | [`invalid-number-two-dots`](cases/invalid-number-two-dots/) | `\draw (12.3.4, 0) -- (1,0);` | `LEX002` | A number with two decimal points. |
 | [`range-two-dots`](cases/range-two-dots/) | `\foreach \i in {1,..,3}` | `LEX005` | `..` is not a token. Only `...` is a range token. |
-| [`cp949-non-ascii`](cases/cp949-non-ascii/) | `\node (가) at (0,0) {};` saved as CP949 | `LEX005` | A CP949 file decodes, and the lexer reports the Korean letter at the right column. |
 | [`control-char-nul`](cases/control-char-nul/) | A NUL byte (U+0000) in a statement | `LEX004` | The NUL character. |
 | [`control-char-escape`](cases/control-char-escape/) | An ESC byte (U+001B) in a statement | `LEX004` | Another control character. Tab, `\n` and `\r` stay valid. |
 | [`multiple-lexical-errors`](cases/multiple-lexical-errors/) | `@` on line 2 and `#` on line 4 | `LEX005` ×2 | Recovery: the lexer reports both errors, not only the first. |
@@ -40,4 +39,4 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 ## 4. Notes
 
 - Input that lexes fine but breaks the grammar, such as `\circle`, `---` or `- `, is a [02-parser](../02-parser/README.md) case.
-- Non-ASCII characters in a file that decodes (such as `cp949-non-ascii`) are lexer errors. Bytes that no encoding decodes are an error before lexing in [00-global](../00-global/README.md).
+- Non-ASCII characters outside comments in a UTF-8 file (such as `non-ascii-letter`) are lexer errors. A file that is not UTF-8 (including CP949, `cp949-non-ascii`) is an error before lexing in [00-global](../00-global/README.md).

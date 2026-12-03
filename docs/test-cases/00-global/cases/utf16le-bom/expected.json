@@ -1,4 +1,8 @@
 {
-  "ok": true,
-  "errors": []
+  "ok": false,
+  "errors": [
+    {
+      "code": "IO002"
+    }
+  ]
 }

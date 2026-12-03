@@ -2,7 +2,7 @@
   "ok": false,
   "errors": [
     {
-      "code": "LEX005"
+      "code": "IO002"
     }
   ]
 }

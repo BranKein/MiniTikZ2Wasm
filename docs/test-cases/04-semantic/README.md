@@ -8,7 +8,7 @@
 
 ## 1. What it covers
 
-The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate names, values that overflow `f64`, and non-integer `\foreach` bounds.
+The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate node names, and values that overflow `f64`.
 
 ## 2. Cases
 
@@ -29,7 +29,6 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | [`inner-variable-in-outer-loop`](cases/inner-variable-in-outer-loop/) | Nested loops, `\j` used in the outer body after the inner loop | `SEM002` | The inner loop's variable is not visible in the outer body. |
 | [`undefined-variable-in-range`](cases/undefined-variable-in-range/) | `\foreach \i in {1,...,\n}` | `SEM002` | An undeclared variable in a range bound. |
 | [`duplicate-node`](cases/duplicate-node/) | `\node (A) ...` twice | `SEM001` | A second declaration of the same name. Duplicates are not allowed. |
-| [`shadowed-loop-variable`](cases/shadowed-loop-variable/) | `\foreach \i` inside `\foreach \i` | `SEM010` | Reusing a loop variable name in a nested loop. Shadowing is not allowed. |
 
 ### Constant values
 
@@ -47,12 +46,6 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 | `huge-literal` | A literal with 400 digits | `SEM006` | A literal larger than the `f64` maximum (about `1.8e308`). |
 | [`constant-overflow`](cases/constant-overflow/) | `{N*10}` where `N` is a 308-digit literal | `SEM006` | A constant expression whose result overflows `f64`. |
 
-### Ranges
-
-| Case | Key input | Expected code | What it checks |
-|---|---|---|---|
-| [`foreach-decimal-bound`](cases/foreach-decimal-bound/) | `\foreach \i in {0.5,...,3}` | `SEM011` | A non-integer bound. Bounds must be integers. |
-
 ### Recovery
 
 | Case | Key input | Expected code | What it checks |
@@ -64,9 +57,10 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 
 - Unknown function names and wrong argument counts are parser errors (`unknown-function`, `function-extra-argument` in [02-parser](../02-parser/README.md)), so semantic analysis has no function cases. `SEM007` is not reachable from source.
 - A descending range is valid. Its case `foreach-descending` is in [00-global](../00-global/README.md).
+- Shadowing a loop variable and decimal range bounds are valid, as in TikZ. Their cases `shadowed-loop-variable` and `foreach-decimal-bound` are in [00-global](../00-global/README.md).
 
 ## 4. Notes
 
-- Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names and shadowed loop variables are not allowed, `\foreach` bounds are integers, every value fits a finite `f64`, and every reference to an undefined name is reported.
+- Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names are not allowed, every value fits a finite `f64`, and every reference to an undefined name is reported.
 - A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error (`RUN001`, `RUN002`) and is not tested; see [06-browser-execution](../06-browser-execution/README.md).
 - Floating-point results that are close to but not exactly zero, such as `cos(90)`, are not division by zero. Do not use them as zero cases.

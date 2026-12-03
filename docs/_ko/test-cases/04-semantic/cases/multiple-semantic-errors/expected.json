@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "UNDEFINED_NODE"
+    },
+    {
+      "code": "DIVISION_BY_ZERO"
+    }
+  ]
+}

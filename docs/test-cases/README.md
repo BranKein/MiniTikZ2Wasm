@@ -48,6 +48,10 @@ Rules:
 - Error codes are uppercase snake case, such as `UNDEFINED_NODE`. The final list of codes, and adding a `code` field to the API's `errors[]` objects, are not decided yet.
 - Keep cases readable as data, so the demo's example input buttons can be built from them.
 
+## Running
+
+`./run.sh --test` runs every case; `./run.sh --test <step>` (e.g. `global`, `lexer`) runs one step folder. Details: [CLI](../cli.md#running-the-test-cases).
+
 ## Doc rules
 
 - Start a new step's cases by copying the whole [_template/](_template/) folder.

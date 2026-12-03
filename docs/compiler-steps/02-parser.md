@@ -26,7 +26,7 @@ The JSON below illustrates the data shape. Token lists and trees may be excerpts
 [
   {
     "kind": "DRAW",
-    "lexeme": "\\draw",
+    "text": "\\draw",
     "line": 1,
     "column": 1
   }
@@ -67,7 +67,7 @@ The API response has the fields `output` and `errors`. The JSON example shows on
   "children": [
     {
       "kind": "DRAW",
-      "lexeme": "\\draw",
+      "text": "\\draw",
       "line": 1,
       "column": 1
     }

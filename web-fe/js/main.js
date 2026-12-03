@@ -38,7 +38,11 @@ function showErrors(text) {
 }
 
 function formatDiagnostics(diagnostics) {
-  return diagnostics.map(({ kind, line, column, message }) => `${line == null ? "" : `${line}:${column} `}${kind ? `[${kind}] ` : ""}${message}`).join("\n");
+  return diagnostics.map(({ code, line, column, message }) => {
+    const location = line == null || column == null ? "" : `${line}:${column}: `;
+    const label = code ? `error[${code}]` : "error";
+    return `${location}${label}: ${message}`;
+  }).join("\n");
 }
 
 function resetSteps() {

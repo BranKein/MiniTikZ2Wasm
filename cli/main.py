@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from mini_tikz_2_wasm import STEPS
+from mini_tikz_2_wasm import Diagnostic, STEPS
 
 # CLI phase -> last STEPS entry to run. `sema` therefore runs lex, parse, ast and analyze.
 PHASES = {"lex": "lex", "parse": "parse", "sema": "analyze", "ir": "codegen"}
@@ -49,11 +49,6 @@ def write_output(output, path):
         Path(path).write_text(render(output) + "\n", encoding="utf-8")
 
 
-def format_error(error):
-    where = f"{error.line}:{error.column}: " if error.line is not None else ""
-    return f"{where}{error.kind}: {error.message}"
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="run.sh", description="MiniTikZ to Wasm compiler")
     parser.add_argument("--phase", required=True, choices=list(PHASES), help="last phase to run")
@@ -63,22 +58,29 @@ def main(argv=None):
 
     try:
         source = Path(args.file).read_bytes().decode("utf-8")
-    except (OSError, ValueError) as exc:  # missing, permission, directory, bad path, bad UTF-8
-        print(f"error: cannot read {args.file}: {exc}", file=sys.stderr)
+    except UnicodeDecodeError:
+        error = Diagnostic("io", "source file must be UTF-8", code="IO002")
+        print(error.format(args.file), file=sys.stderr)
+        return EXIT_INVALID
+    except (OSError, ValueError) as exc:
+        reason = exc.strerror if isinstance(exc, OSError) else str(exc)
+        error = Diagnostic("io", f"cannot read source file: {reason or 'input error'}", code="IO001")
+        print(error.format(args.file), file=sys.stderr)
         return EXIT_INVALID
 
     try:
         output, errors = run_phase(args.phase, source)
         if errors:
             for error in errors:
-                print(format_error(error), file=sys.stderr)
+                print(error.format(args.file), file=sys.stderr)
             return EXIT_INVALID
         write_output(output, args.output)
     except NotImplementedError as exc:
         print(f"internal error: not implemented: {exc}", file=sys.stderr)
         return EXIT_INTERNAL
     except OSError as exc:
-        print(f"error: cannot write {args.output}: {exc}", file=sys.stderr)
+        error = Diagnostic("io", f"cannot write output file: {exc.strerror or 'output error'}", code="IO003")
+        print(error.format(args.output), file=sys.stderr)
         return EXIT_INTERNAL
     except Exception as exc:  # the compiler broke; keep the output free of tracebacks
         print(f"internal error: {type(exc).__name__}: {exc}", file=sys.stderr)

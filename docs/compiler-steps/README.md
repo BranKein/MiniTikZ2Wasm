@@ -27,6 +27,7 @@ docs/compiler-steps/
 - Each step's output must be showable as is in the per-step result box on the page.
 - Even with syntax errors, skip only the offending part (record the error) and keep processing. Each step collects errors with line/column and returns them.
 - If there are errors, show the error log; otherwise draw the graph.
+- Each compiler diagnostic includes a `code` in the API response. [Compiler diagnostics](../errors.md)
 - We must show at least 2 kinds of errors (syntax, semantic). For the course requirements, see [../project-notes.md](../project-notes.md).
 
 ## Step list

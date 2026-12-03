@@ -1,0 +1,3 @@
+\begin{tikzpicture}
+  \draw ({sin()}, 0) -- (1,0);
+\end{tikzpicture}

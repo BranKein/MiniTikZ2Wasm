@@ -1,0 +1,3 @@
+\begin{tikzpicture}
+  \node (1) at (0,0) {};
+\end{tikzpicture}

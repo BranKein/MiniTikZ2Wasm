@@ -8,7 +8,7 @@
 
 ## 1. 다루는 것
 
-의미 분석이 내는 에러 케이스. 여기의 소스는 모두 렉서와 파서를 통과한다: 정의되지 않은 노드 이름과 루프 변수, 상수 0으로 나누기, 음수 상수 `sqrt` 인자, 중복 이름, `f64`를 넘치는 값, 정수가 아닌 `\foreach` 경계.
+의미 분석이 내는 에러 케이스. 여기의 소스는 모두 렉서와 파서를 통과한다: 정의되지 않은 노드 이름과 루프 변수, 상수 0으로 나누기, 음수 상수 `sqrt` 인자(루프 변수 때문에 어떤 반복에서 0이나 음수가 되는 것 포함), 중복 이름, `f64`를 넘치는 값, 정수가 아닌 `\foreach` 경계.
 
 ## 2. 케이스
 
@@ -42,8 +42,11 @@
 | [`divide-by-zero-in-foreach`](cases/divide-by-zero-in-foreach/) | 루프 본문 안의 `{1/(3-3)}` | `SEM004` | 루프 본문 안의 상수 0 분모. |
 | [`divide-by-zero-in-range`](cases/divide-by-zero-in-range/) | `\foreach \i in {1,...,{4/(1-1)}}` | `SEM004` | 범위 경계의 상수 0 분모. |
 | [`divide-by-zero-in-node`](cases/divide-by-zero-in-node/) | `\node (A) at ({1/0}, 0) {};` | `SEM004` | 노드 위치의 상수 0 분모. |
+| [`loop-divide-by-zero`](cases/loop-divide-by-zero/) | `\foreach \i in {1,...,3}` 안의 `{1/(\i-2)}` | `SEM004` | `\i = 2`일 때만 0이 되는 분모. |
+| [`loop-divide-by-zero-in-range`](cases/loop-divide-by-zero-in-range/) | 중첩 루프의 `\foreach \j in {1,...,{6/(\i-1)}}` | `SEM004` | `\i = 1`일 때만 0이 되는 안쪽 범위 경계의 분모. |
 | [`sqrt-negative-literal`](cases/sqrt-negative-literal/) | `{sqrt(-1)}` | `SEM005` | 음수 리터럴 인자. |
 | [`sqrt-negative-expression`](cases/sqrt-negative-expression/) | `{sqrt(1-2)}` | `SEM005` | 음수 상수식 인자. |
+| [`loop-sqrt-negative`](cases/loop-sqrt-negative/) | `\foreach \i in {1,...,3}` 안의 `{sqrt(\i-2)}` | `SEM005` | `\i = 1`일 때만 음수가 되는 `sqrt` 인자. |
 | `huge-literal` | 400자리 리터럴 | `SEM006` | `f64` 최댓값(약 `1.8e308`)보다 큰 리터럴. |
 | [`constant-overflow`](cases/constant-overflow/) | `N`이 308자리 리터럴일 때 `{N*10}` | `SEM006` | 결과가 `f64`를 넘치는 상수식. |
 
@@ -68,5 +71,5 @@
 ## 4. 메모
 
 - 정해진 규칙: 노드는 쓰기 전에 선언해야 한다. 루프 본문은 스코프다(본문에서 선언한 노드는 루프 뒤에서 안 보인다). 노드 이름 중복과 루프 변수 가리기는 금지한다. `\foreach` 경계는 정수다. 모든 값은 유한한 `f64` 안에 들어야 한다. 정의되지 않은 이름은 참조마다 보고한다.
-- 루프 변수에 따라 달라지는 분모나 `sqrt` 인자(`{1/(\i-2)}` 등)는 상수가 아니다. [06-browser-execution](../06-browser-execution/README.md)에 둔다.
+- `\foreach` 경계는 정수 상수라서 모든 값을 컴파일 시점에 알 수 있다. 의미 분석은 루프 변수에 의존하는 식(`{1/(\i-2)}` 등)을 반복마다 계산하고, `SEM004`나 `SEM005`를 반복마다가 아니라 식 하나당 한 번 보고한다. 검사만 하고 생성 코드는 바꾸지 않는다. 구현은 아직 이것을 하지 않는다([docs/errors.md](../../errors.md)의 *계획*).
 - `cos(90)`처럼 0에 가깝지만 정확히 0이 아닌 부동소수점 결과는 0 나누기가 아니다. 0 케이스로 쓰지 않는다.

@@ -37,14 +37,17 @@ def run_phase(phase, source):
 
 
 def read_source(path):
-    """Return `(source, None)`, or `(None, diagnostic)` when the file cannot be read."""
+    """Return nonblank source text or an input diagnostic."""
     try:
-        return Path(path).read_bytes().decode("utf-8"), None
+        source = Path(path).read_bytes().decode("utf-8-sig")
     except UnicodeDecodeError:
         return None, Diagnostic("io", "source file must be UTF-8", code="IO002")
     except (OSError, ValueError) as exc:
         reason = exc.strerror if isinstance(exc, OSError) else str(exc)
         return None, Diagnostic("io", f"cannot read source file: {reason or 'input error'}", code="IO001")
+    if not source.strip():
+        return None, Diagnostic("io", "source is empty or contains only whitespace", code="IO004")
+    return source, None
 
 
 def step_dirs(step):

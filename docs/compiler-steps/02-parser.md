@@ -14,6 +14,7 @@ Build a parse tree that shows how the token stream matches the CFG.
 
 - Apply the CFG to the token stream. Keep grammar-rule nodes and punctuation in the parse tree so the demo can show how the source matched the grammar.
 - Report unexpected tokens and premature end of input.
+- Require a `\begin{tikzpicture}` and `\end{tikzpicture}` wrapper around zero or more statements.
 
 ## 2. Input
 
@@ -91,7 +92,7 @@ The API response has the fields `output` and `errors`. The JSON example shows on
 | Syntax | A foreach header is missing its opening body brace. | `expected '{' to start foreach body` | The next token or end of input. |
 | Syntax | An arithmetic operator is missing an operand, or adjacent operands are missing an operator. | `expected an expression after '+'` | The next token or end of input. |
 | Syntax | A function call has misplaced punctuation or a missing argument required by the grammar. | `expected a function argument` | The unexpected token or end of input. |
-| Syntax | The picture wrapper is missing, mismatched, or followed by extra input, where the grammar requires the wrapper. | `expected end of tikzpicture` | The unexpected token or end of input. |
+| Syntax | The picture wrapper is missing, mismatched, or followed by extra input. | `expected \begin{tikzpicture}` | The unexpected token or end of input. |
 
 The final CFG determines which constructs are accepted and which tokens terminate recovery.
 

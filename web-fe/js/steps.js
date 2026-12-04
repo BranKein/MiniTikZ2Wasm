@@ -16,9 +16,9 @@ import { runWasm } from "./canvas.js";
 
 export const STEPS = [
   { name: "Lexer", url: "/api/lex", visualizer: "text" },
-  { name: "Parser", url: "/api/parse", visualizer: "text" },
+  { name: "Parser", url: "/api/parse", visualizer: "parseTree" },
   { name: "AST", url: "/api/ast", visualizer: "text" },
-  { name: "Semantic analysis", url: "/api/analyze", visualizer: "text" },
+  { name: "Semantic analysis", url: "/api/analyze", visualizer: "analysis" },
   {
     name: "Wasm codegen",
     url: "/api/codegen",

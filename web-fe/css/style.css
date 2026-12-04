@@ -25,3 +25,20 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
   .columns { flex-direction: column; }
   textarea, canvas, #error-log { min-height: 200px; }
 }
+.tree { font: 13px/1.5 monospace; }
+.tree details > :not(summary) { margin-left: 1.1rem; border-left: 1px dotted #bbb; padding-left: .5rem; }
+.tree summary { cursor: pointer; }
+.tree-leaf { padding-left: 1rem; }
+.tree .rule { font-weight: 600; color: #1a4fa0; }
+.tree .field { color: #666; }
+.tree .attr { color: #0a6b3a; }
+.tree .tok-kind { color: #7a3e9d; }
+.tree .tok-text { color: #a15c00; }
+.tree .pos { color: #999; font-size: 11px; }
+.tree-toolbar { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.tree-toolbar button { padding: .15rem .5rem; font-size: 12px; }
+.analysis-ast h3, .analysis-symbols h3 { margin: .25rem 0; font-size: .9rem; }
+.analysis-symbols { margin-top: .75rem; }
+.symbols { border-collapse: collapse; font: 13px monospace; }
+.symbols th, .symbols td { border: 1px solid #ddd; padding: .2rem .6rem; text-align: left; }
+.symbols th { background: #f2f2f2; }

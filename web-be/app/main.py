@@ -36,12 +36,16 @@ def steps():
 
 def make_step_handler(step_name, step_fn):
     def handler(request: StepRequest):
-        if step_name == "lex" and isinstance(request.input, str) and not request.input.strip():
+        request_input = request.input
+        if step_name == "lex" and isinstance(request_input, str):
+            # Same rule as the CLI: a leading UTF-8 BOM is not part of the source.
+            request_input = request_input.removeprefix("\ufeff")
+        if step_name == "lex" and isinstance(request_input, str) and not request_input.strip():
             error = Diagnostic("io", "source is empty or contains only whitespace", code="IO004")
             return StepResult(errors=[error]).to_dict()
 
         try:
-            result = step_fn(request.input)
+            result = step_fn(request_input)
         except NotImplementedError:
             return JSONResponse(
                 status_code=501,

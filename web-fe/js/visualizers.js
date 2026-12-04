@@ -189,7 +189,31 @@ function withViews(container, data, views) {
   show(Object.keys(views)[0]);
 }
 
-const rawView = (data) => () => { const holder = el("div"); text(holder, data); return holder; };
+// A titled column; every step puts its raw JSON in the rightmost one.
+function column(title, content, className = "") {
+  const box = el("div", `col ${className}`.trim());
+  box.append(el("h3", "", title), content);
+  return box;
+}
+
+function rawColumn(data) {
+  const holder = el("div", "raw-pane");
+  text(holder, data);
+  return column("Raw JSON", holder, "col-raw");
+}
+
+function layout(modifier, ...columns) {
+  const grid = el("div", `cols ${modifier}`);
+  grid.append(...columns);
+  return grid;
+}
+
+// Left column of the parser and the AST: the view tabs plus their content.
+function viewsColumn(title, data, views) {
+  const holder = el("div");
+  withViews(holder, data, views);
+  return column(title, holder);
+}
 
 // Parser output: `{ rule, children, line, column }` rule nodes with lexer-token leaves
 // `{ kind, text, line, column }`.
@@ -212,11 +236,12 @@ function parseDiagramNode(node) {
 
 function parseTree(container, data) {
   const outline = () => { const root = el("div", "tree"); root.append(parseNode(data, 0)); return outlineView(root); };
-  withViews(container, data, {
-    Outline: outline,
-    "Raw JSON": rawView(data),
-    Diagram: { modal: () => diagramView(parseDiagramNode(data), { alignTerminals: false }) },
-  });
+  container.replaceChildren(layout("cols-2",
+    viewsColumn("Parse tree", data, {
+      Outline: outline,
+      Diagram: { modal: () => diagramView(parseDiagramNode(data), { alignTerminals: false }) },
+    }),
+    rawColumn(data)));
 }
 
 // AST: `{ kind, ...fields, line, column }`. Scalar fields are shown on the row; object and
@@ -272,12 +297,11 @@ function astDiagramNode(node, fieldName) {
 function astViews(data) {
   return {
     Outline: () => astOutline(data),
-    "Raw JSON": rawView(data),
     Diagram: { modal: () => diagramView(astDiagramNode(data, null), { alignTerminals: false }) },
   };
 }
 
-// Semantic analysis output: `{ ast, symbols }` -> AST views on the left, symbol table on the right.
+// Semantic analysis output: `{ ast, symbols }` -> AST views, symbol table, raw JSON.
 function analysis(container, data) {
   const table = el("table", "symbols");
   const head = table.createTHead().insertRow();
@@ -294,37 +318,27 @@ function analysis(container, data) {
     cell.textContent = "No declarations";
   }
 
-  const astBox = el("div", "analysis-ast");
-  astBox.append(el("h3", "", "AST"));
-  const astContent = el("div");
-  astBox.append(astContent);
-  withViews(astContent, data.ast, astViews(data.ast));
-  const symbolsBox = el("div", "analysis-symbols");
-  symbolsBox.append(el("h3", "", "Symbol table"), table);
-  const layout = el("div", "analysis");
-  layout.append(astBox, symbolsBox);
-  container.replaceChildren(layout);
+  const scroll = el("div", "view-pane");
+  scroll.append(table);
+  container.replaceChildren(layout("cols-3",
+    viewsColumn("AST", data.ast, astViews(data.ast)),
+    column("Symbol table", scroll, "col-symbols"),
+    rawColumn(data)));
 }
 
-// Lexer output: a flat token list `[{ kind, text, line, column }]`.
+// Lexer output: a flat token list `[{ kind, text, line, column }]` as a table, plus raw JSON.
 function tokens(container, data) {
-  const outline = () => {
-    const root = el("div", "tree");
-    for (const t of data) root.append(row([["tok-kind", t.kind], ["tok-text", JSON.stringify(t.text)], ["pos", position(t)]], [], false));
-    return outlineView(root);
-  };
-  const table = () => {
-    const t = el("table", "symbols");
-    const head = t.createTHead().insertRow();
-    for (const name of ["Kind", "Text", "Line", "Column"]) head.append(el("th", "", name));
-    const body = t.createTBody();
-    for (const tok of data) {
-      const tr = body.insertRow();
-      for (const value of [tok.kind, JSON.stringify(tok.text), tok.line, tok.column]) tr.insertCell().textContent = value;
-    }
-    return t;
-  };
-  withViews(container, data, { Outline: outline, Table: table, "Raw JSON": rawView(data) });
+  const table = el("table", "symbols");
+  const head = table.createTHead().insertRow();
+  for (const name of ["Kind", "Text", "Line", "Column"]) head.append(el("th", "", name));
+  const body = table.createTBody();
+  for (const tok of data) {
+    const tr = body.insertRow();
+    for (const value of [tok.kind, JSON.stringify(tok.text), tok.line, tok.column]) tr.insertCell().textContent = value;
+  }
+  const scroll = el("div", "view-pane");
+  scroll.append(table);
+  container.replaceChildren(layout("cols-2", column("Tokens", scroll), rawColumn(data)));
 }
 
 export const VISUALIZERS = { text, tokens, parseTree, analysis };

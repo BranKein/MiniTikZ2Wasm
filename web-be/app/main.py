@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from mini_tikz_2_wasm import STEPS
+from mini_tikz_2_wasm import Diagnostic, STEPS, StepResult
 
 app = FastAPI(title="MiniTikZ2Wasm backend")
 
@@ -36,6 +36,10 @@ def steps():
 
 def make_step_handler(step_name, step_fn):
     def handler(request: StepRequest):
+        if step_name == "lex" and isinstance(request.input, str) and not request.input.strip():
+            error = Diagnostic("io", "source is empty or contains only whitespace", code="IO004")
+            return StepResult(errors=[error]).to_dict()
+
         try:
             result = step_fn(request.input)
         except NotImplementedError:

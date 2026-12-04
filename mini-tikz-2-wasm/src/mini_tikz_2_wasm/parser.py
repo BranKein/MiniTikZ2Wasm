@@ -59,6 +59,12 @@ class _Parser:
     def program(self):
         start = self.token
         children = []
+        if self.kind != "BEGIN":
+            self.errors.append(Diagnostic.at(
+                "syntax", r"expected \begin{tikzpicture}", start, code="SYN001",
+            ))
+            children.extend(self.statements({"BEGIN", "END", "EOF"}))
+
         wrapped = self.kind == "BEGIN"
         if wrapped:
             try:
@@ -67,8 +73,9 @@ class _Parser:
                 self.record(error)
                 self.synchronize({"EOF", "END"})
 
-        children.extend(self.statements({"EOF", "END"} if wrapped else {"EOF"}))
-        if wrapped:
+            children.extend(self.statements({"EOF", "END"}))
+
+        if wrapped or self.kind == "END":
             try:
                 if self.kind != "END":
                     self.fail("expected end of tikzpicture")

@@ -35,7 +35,9 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
 .tree .tok-kind { color: #7a3e9d; }
 .tree .tok-text { color: #a15c00; }
 .tree .pos { color: #999; font-size: 11px; }
-.tree-toolbar { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.tree-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.view-actions { display: contents; }
+.view-actions button { margin-left: 0; }
 .tree-toolbar button { padding: .15rem .5rem; font-size: 12px; }
 .analysis-ast h3, .analysis-symbols h3 { margin: .25rem 0; font-size: .9rem; }
 .analysis { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; }
@@ -57,3 +59,7 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
 .modal::backdrop { background: rgba(0, 0, 0, .5); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid #ddd; }
 .modal-body { flex: 1; min-height: 0; overflow: auto; padding: .75rem 1rem; }
+.step-body:has(.view-tabs) { max-height: none; overflow: visible; }
+.view-pane { max-height: 20rem; overflow: auto; }
+.modal .view-pane { max-height: none; }
+.view-pane .symbols th { position: sticky; top: 0; }

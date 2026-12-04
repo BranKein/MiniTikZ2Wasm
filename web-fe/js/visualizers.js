@@ -34,16 +34,17 @@ function row(labelParts, children, open) {
 
 function outlineView(root) {
   const wrapper = el("div");
-  const toolbar = el("div", "tree-toolbar");
+  wrapper.actions = [];
   for (const [name, open] of [["Expand all", true], ["Collapse all", false]]) {
     const button = el("button", "", name);
     button.type = "button";
     button.addEventListener("click", () => {
       for (const d of root.querySelectorAll("details")) d.open = open;
     });
-    toolbar.append(button);
+    wrapper.actions.push(button);
   }
-  wrapper.append(toolbar, root);
+  if (!root.querySelector("details")) wrapper.actions = [];
+  wrapper.append(root);
   return wrapper;
 }
 
@@ -161,6 +162,7 @@ function openModal(title, content) {
 // ---- View switcher: Diagram / Outline / Raw JSON ------------------------------------------
 function withViews(container, data, views) {
   const tabs = el("div", "tree-toolbar view-tabs");
+  const actions = el("span", "view-actions");
   const panes = {};
   const show = (name) => {
     for (const [key, view] of Object.entries(panes)) {
@@ -168,6 +170,7 @@ function withViews(container, data, views) {
       view.button.classList.toggle("active", active);
       if (active && !view.pane) { view.pane = view.build(); container.append(view.pane); }
       if (view.pane) view.pane.hidden = !active;
+      if (active) actions.replaceChildren(...(view.pane.firstChild.actions ?? []));
     }
   };
   for (const [name, view] of Object.entries(views)) {
@@ -181,6 +184,7 @@ function withViews(container, data, views) {
     }
     tabs.append(button);
   }
+  tabs.append(actions);
   container.replaceChildren(tabs);
   show(Object.keys(views)[0]);
 }
@@ -302,4 +306,25 @@ function analysis(container, data) {
   container.replaceChildren(layout);
 }
 
-export const VISUALIZERS = { text, parseTree, analysis };
+// Lexer output: a flat token list `[{ kind, text, line, column }]`.
+function tokens(container, data) {
+  const outline = () => {
+    const root = el("div", "tree");
+    for (const t of data) root.append(row([["tok-kind", t.kind], ["tok-text", JSON.stringify(t.text)], ["pos", position(t)]], [], false));
+    return outlineView(root);
+  };
+  const table = () => {
+    const t = el("table", "symbols");
+    const head = t.createTHead().insertRow();
+    for (const name of ["Kind", "Text", "Line", "Column"]) head.append(el("th", "", name));
+    const body = t.createTBody();
+    for (const tok of data) {
+      const tr = body.insertRow();
+      for (const value of [tok.kind, JSON.stringify(tok.text), tok.line, tok.column]) tr.insertCell().textContent = value;
+    }
+    return t;
+  };
+  withViews(container, data, { Outline: outline, Table: table, "Raw JSON": rawView(data) });
+}
+
+export const VISUALIZERS = { text, tokens, parseTree, analysis };

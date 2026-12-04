@@ -18,7 +18,7 @@ def test_health():
 def test_steps():
     response = client.get("/api/steps")
     assert response.status_code == 200
-    assert response.json() == {"steps": ["lex", "parse", "ast", "analyze", "codegen"]}
+    assert response.json() == {"steps": ["lex", "parse", "semantic", "codegen"]}
 
 
 REFERENCE = r"""\begin{tikzpicture}
@@ -33,7 +33,7 @@ REFERENCE = r"""\begin{tikzpicture}
 
 def test_every_step_runs_on_the_reference_program():
     data = REFERENCE
-    for name in ["lex", "parse", "ast", "analyze", "codegen"]:
+    for name in ["lex", "parse", "semantic", "codegen"]:
         response = client.post(f"/api/{name}", json={"input": data})
         assert response.status_code == 200, name
         body = response.json()

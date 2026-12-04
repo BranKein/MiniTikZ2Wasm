@@ -15,8 +15,8 @@ from pathlib import Path
 
 from mini_tikz_2_wasm import Diagnostic, STEPS
 
-# CLI phase -> last STEPS entry to run. `sema` therefore runs lex, parse, ast and analyze.
-PHASES = {"lex": "lex", "parse": "parse", "sema": "analyze", "ir": "codegen"}
+# CLI phase -> last STEPS entry to run. `sema` runs lex, parse and semantic (AST construction plus analysis).
+PHASES = {"lex": "lex", "parse": "parse", "sema": "semantic", "ir": "codegen"}
 
 EXIT_OK, EXIT_INTERNAL, EXIT_INVALID = 0, 1, 2
 

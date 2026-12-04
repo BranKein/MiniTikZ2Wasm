@@ -19,10 +19,10 @@ A phase runs every step up to its last step, each step taking the previous step'
 |---|---|---|
 | `lex` | `lex` | tokens (JSON) |
 | `parse` | `lex`, `parse` | parse tree (JSON) |
-| `sema` | `lex`, `parse`, `ast`, `analyze` | analyzed AST and symbols (JSON) |
+| `sema` | `lex`, `parse`, `semantic` | analyzed AST and symbols (JSON) |
 | `ir` | all, up to `codegen` | the Wasm binary |
 
-There is no separate `ast` phase; the AST is built inside `sema`.
+There is no separate `ast` phase; the `semantic` step builds the AST and then analyzes it.
 
 ## Output
 

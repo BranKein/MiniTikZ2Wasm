@@ -119,8 +119,8 @@ Conditional rows depend on the grammar and semantic rules still to be agreed. Ch
 
 ## 5. API
 
-- Endpoint: `POST /api/analyze`
-- Request body: `{ "input": ... }`, where `input` is the AST conversion's `output` (the AST).
+- Endpoint: `POST /api/semantic`. It builds the AST from the parse tree ([03-ast.md](03-ast.md)) and then analyzes it.
+- Request body: `{ "input": ... }`, where `input` is the parser's `output` (the parse tree).
 - Response body: `{ "output": ..., "errors": [...] }`, with `output` and `errors` as described in "API response keys" and "Errors". If the step is not implemented yet, the server answers HTTP 501 with `{ "error": "..." }`.
 
 ## 6. Examples and test cases

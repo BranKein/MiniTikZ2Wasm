@@ -3,6 +3,7 @@
 import math
 import operator
 
+from .ast_builder import build_ast
 from .errors import Diagnostic, StepResult
 from .symbol_table import SymbolTable
 
@@ -133,3 +134,14 @@ def analyze(ast: dict) -> StepResult:
     except RecursionError:
         analyzer.error("SEM009", "AST is nested too deeply", ast)
     return StepResult({"ast": ast, "symbols": analyzer.symbols}, analyzer.errors)
+
+
+def semantic(parse_tree: dict) -> StepResult:
+    """Build the AST from the parse tree, then analyze it; return `{ast, symbols}` and diagnostics.
+
+    AST construction errors stop the step (no output); semantic errors keep the output.
+    """
+    built = build_ast(parse_tree)
+    if built.errors or built.output is None:
+        return built
+    return analyze(built.output)

@@ -19,10 +19,10 @@ phase는 마지막 step까지 모든 step을 순서대로 실행한다. 각 step
 |---|---|---|
 | `lex` | `lex` | 토큰 (JSON) |
 | `parse` | `lex`, `parse` | 파스 트리 (JSON) |
-| `sema` | `lex`, `parse`, `ast`, `analyze` | 분석된 AST와 심볼 (JSON) |
+| `sema` | `lex`, `parse`, `semantic` | 분석된 AST와 심볼 (JSON) |
 | `ir` | `codegen`까지 전부 | Wasm 바이너리 |
 
-별도의 `ast` phase는 없다. AST는 `sema` 안에서 만들어진다.
+별도의 `ast` phase는 없다. `semantic` 단계가 AST를 만든 뒤 분석한다.
 
 ## 출력
 

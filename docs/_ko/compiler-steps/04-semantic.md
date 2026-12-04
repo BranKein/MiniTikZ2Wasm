@@ -119,8 +119,8 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
 
 ## 5. API
 
-- 엔드포인트: `POST /api/analyze`
-- 요청 본문: `{ "input": ... }`. `input`은 AST 변환의 `output`(AST)이다.
+- 엔드포인트: `POST /api/semantic`. 파스 트리에서 AST를 만들고([03-ast.md](03-ast.md)) 이어서 분석한다.
+- 요청 본문: `{ "input": ... }`. `input`은 파서의 `output`(파스 트리)이다.
 - 응답 본문: `{ "output": ..., "errors": [...] }`. `output`과 `errors`는 "API 응답 키"와 "에러" 절을 따른다. 아직 구현되지 않은 단계는 서버가 HTTP 501과 `{ "error": "..." }`로 답한다.
 
 ## 6. 예시와 테스트 케이스

@@ -52,8 +52,8 @@ web-fe  --HTTP(JSON)-->  web-be  --import-->  mini-tikz-2-wasm
 ### `mini-tikz-2-wasm/` — compiler package
 
 - Distribution name `mini-tikz-2-wasm`, import name `mini_tikz_2_wasm` (src layout).
-- One module and one function per compiler step: `lex`, `parse`, `analyze`, `codegen`.
-- `STEPS` is the ordered list `[("lex", lex), ("parse", parse), ("ast", build_ast), ...]`. The backend loops over it to create endpoints. Every step takes JSON-compatible data and returns a `StepResult(output, errors)`. **Because the steps are not final**, adding or removing a step should only need a change to this list.
+- One module and one function per compiler step: `lex`, `parse`, `semantic` (AST construction plus analysis), `codegen`.
+- `STEPS` is the ordered list `[("lex", lex), ("parse", parse), ("semantic", semantic), ("codegen", codegen)]`. The backend loops over it to create endpoints. Every step takes JSON-compatible data and returns a `StepResult(output, errors)`. **Because the steps are not final**, adding or removing a step should only need a change to this list.
 - Errors are collected as `Diagnostic(kind, message, line, column)`. Collecting several at once supports the "recover from syntax errors and keep compiling" requirement.
 - Per-step input/output/error/case docs live in [compiler-steps/](compiler-steps/README.md). Keep step names the same in code and in docs.
 - Tests live inside this package (`tests/`) and run with `pytest`. The compiler can be verified without the web.
@@ -120,4 +120,4 @@ Workspace members are installed in editable mode, so compiler changes show up im
 
 ## Open questions
 
-1. **Compiler step list.** Leaning toward 6 steps (`lex / parse / ast / analyze / codegen` plus browser execution), but this is decided together with the step discussion in [compiler-steps/proposal.md](compiler-steps/proposal.md). The package and backend currently have 5 steps (`lex / parse / ast / analyze / codegen`); browser execution is on the front end.
+1. **Compiler step list.** Leaning toward 6 steps (`lex / parse / semantic / codegen` plus browser execution), but this is decided together with the step discussion in [compiler-steps/proposal.md](compiler-steps/proposal.md). The package and backend currently have 5 steps (`lex / parse / ast / analyze / codegen`); browser execution is on the front end.

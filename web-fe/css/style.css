@@ -30,3 +30,44 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
   .columns { flex-direction: column; }
   .editor, canvas, #error-log { min-height: 200px; }
 }
+.tree { font: 13px/1.5 monospace; }
+.tree details > :not(summary) { margin-left: 1.1rem; border-left: 1px dotted #bbb; padding-left: .5rem; }
+.tree summary { cursor: pointer; }
+.tree-leaf { padding-left: 1rem; }
+.tree .rule { font-weight: 600; color: #1a4fa0; }
+.tree .field { color: #666; }
+.tree .attr { color: #0a6b3a; }
+.tree .tok-kind { color: #7a3e9d; }
+.tree .tok-text { color: #a15c00; }
+.tree .pos { color: #999; font-size: 11px; }
+.tree-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.view-actions { display: contents; }
+.view-actions button { margin-left: 0; }
+.tree-toolbar button { padding: .15rem .5rem; font-size: 12px; }
+.col h3 { margin: .25rem 0; font-size: .9rem; }
+.cols { display: grid; gap: 1.5rem; align-items: start; }
+.cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cols-3 { grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr); }
+.col { min-width: 0; }
+.raw-pane { max-height: 20rem; overflow: auto; }
+@media (max-width: 700px) { .cols-2, .cols-3 { grid-template-columns: minmax(0, 1fr); } }
+.symbols { border-collapse: collapse; font: 13px monospace; }
+.symbols th, .symbols td { border: 1px solid #ddd; padding: .2rem .6rem; text-align: left; }
+.symbols th { background: #f2f2f2; }
+.view-tabs button.active { background: #222; color: #fff; }
+.view-pane[hidden] { display: none; }
+.diagram { display: block; }
+.diagram .edge { stroke: #999; stroke-width: 1.2; }
+.diagram text { font: 11px monospace; fill: #222; }
+.diagram .dnode rect { fill: #e8f0fc; stroke: #1a4fa0; }
+.diagram .dnode.terminal rect { fill: #fff5e6; stroke: #a15c00; }
+.diagram .dnode.ast rect { fill: #eaf6ee; stroke: #0a6b3a; }
+.modal { width: 92vw; height: 88vh; max-width: none; padding: 0; border: 1px solid #888; border-radius: 8px; }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgba(0, 0, 0, .5); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid #ddd; }
+.modal-body { flex: 1; min-height: 0; overflow: auto; padding: .75rem 1rem; }
+.step-body:has(.view-tabs) { max-height: none; overflow: visible; }
+.view-pane { max-height: 20rem; overflow: auto; }
+.modal .view-pane { max-height: none; }
+.view-pane .symbols th { position: sticky; top: 0; }

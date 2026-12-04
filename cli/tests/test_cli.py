@@ -55,12 +55,17 @@ def test_errors_exit_2(monkeypatch, capsys, src):
     monkeypatch.setattr(cli, "STEPS", fake_steps(fail_at="parse"))
     assert cli.main(["--phase", "ir", src]) == 2
     captured = capsys.readouterr()
-    assert captured.out == "" and "2:5: syntax: bad" in captured.err
+    assert captured.out == "" and "2:5: error: bad" in captured.err
 
 
-def test_not_implemented_exit_1(src, capsys):
+def test_not_implemented_exit_1(monkeypatch, src, capsys):
+    def not_implemented(_data):
+        raise NotImplementedError("lex")
+
+    monkeypatch.setattr(cli, "STEPS", [("lex", not_implemented)])
     assert cli.main(["--phase", "lex", src]) == 1
-    assert "Traceback" not in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "internal error" in err and "Traceback" not in err
 
 
 def test_unreadable_input_exit_2(tmp_path, capsys):

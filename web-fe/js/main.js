@@ -1,4 +1,6 @@
+import { ERROR_CASES, VALID_CASES } from "./cases.js";
 import { EXAMPLES } from "./examples.js";
+import { createHighlighter } from "./highlight.js";
 import { runPipeline } from "./pipeline.js";
 import { STEPS } from "./steps.js";
 import { VISUALIZERS } from "./visualizers.js";
@@ -7,14 +9,23 @@ const source = document.querySelector("#source");
 const runButton = document.querySelector("#run");
 const canvas = document.querySelector("#canvas");
 const errorLog = document.querySelector("#error-log");
+const highlighter = createHighlighter(source, document.querySelector("#backdrop"));
 const boxes = [];
 
-for (const example of EXAMPLES) {
-  const button = document.createElement("button");
-  button.textContent = example.name;
-  button.addEventListener("click", () => { source.value = example.code; });
-  document.querySelector("#example-buttons").append(button);
+// Dropdowns: hand-written examples first, then cases generated from docs/test-cases.
+// Picking one fills the input box.
+function fillSelect(select, label, cases) {
+  select.append(new Option(`${label} (${cases.length})`, ""));
+  cases.forEach((c, i) => select.append(new Option(c.name, String(i))));
+  select.addEventListener("change", () => {
+    if (select.value === "") return;
+    source.value = cases[Number(select.value)].code;
+    highlighter.clear();
+  });
 }
+fillSelect(document.querySelector("#examples"), "Examples", EXAMPLES);
+fillSelect(document.querySelector("#valid-cases"), "Valid cases", VALID_CASES);
+fillSelect(document.querySelector("#error-cases"), "Error cases", ERROR_CASES);
 
 for (const step of STEPS) {
   const box = document.createElement("section");
@@ -56,6 +67,7 @@ runButton.addEventListener("click", async () => {
   runButton.disabled = true;
   resetSteps();
   showCanvas();
+  highlighter.clear();
   try {
     await runPipeline(STEPS, source.value, canvas, {
       onStart: (i) => { boxes[i].box.dataset.state = "running"; },
@@ -67,6 +79,7 @@ runButton.addEventListener("click", async () => {
         boxes[i].box.dataset.state = "failed";
         if (body.errors?.length) {
           showErrors(formatDiagnostics(body.errors));
+          highlighter.set(body.errors);
         } else {
           const message = status === 501 ? "not implemented yet" : (body.error ?? `HTTP ${status}`);
           VISUALIZERS.text(boxes[i].body, message);

@@ -14,7 +14,7 @@ for (const example of EXAMPLES) {
   const button = document.createElement("button");
   button.textContent = example.name;
   button.addEventListener("click", () => { source.value = example.code; });
-  document.querySelector("#example-buttons").append(button);
+  document.querySelector("#example-buttons-list").append(button);
 }
 
 // Test-case dropdowns (generated from docs/test-cases). Picking one fills the input box.

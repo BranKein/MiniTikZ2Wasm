@@ -21,7 +21,7 @@
 - 출처: 렉서
 - 형식: 렉서가 만든 토큰 목록과 각 토큰의 소스 위치.
 
-아래 JSON은 데이터 구조를 보여 주는 예시다. 토큰과 트리는 일부만 표시했으며 필드명은 초안이다.
+아래 JSON은 데이터 구조를 보여 주는 예시다. 토큰과 트리는 일부만 표시했다.
 
 ```json
 [
@@ -78,6 +78,23 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
 }
 ```
 
+### 출력의 모양
+
+`\node (A) at (0,0) {};`의 트리는 다음과 같다(토큰 잎은 생략).
+
+```text
+program
+ ├ begin_picture
+ ├ node
+ │  └ coordinate → expression → product → number   (x)
+ │                expression → product → number   (y)
+ └ end_picture
+```
+
+- 구두점 토큰(`(`, `,`, `;`, 중괄호)은 `children`에 토큰 잎으로 남는다.
+- 연산자 우선순위는 규칙 중첩(`expression` → `product` → `number`, `variable`, `group` 등)으로 표현한다. 그래서 숫자 하나도 여러 단계 깊이가 된다. 다음 단계가 이를 AST로 납작하게 만든다.
+- 문법 에러가 있어도 이 단계는 유효한 문장만 담은 부분 트리와 `SYN` 진단을 함께 반환한다.
+
 ## 4. 에러
 
 | 종류 | 조건 | 메시지 예시 | 위치 정보 |
@@ -115,4 +132,4 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
 
 ## 7. 미정 / 메모
 
-- CFG, 복구를 재개할 토큰, 파스 트리 스키마는 미정이다.
+- CFG는 구현되어 있고, 위 파스 트리 스키마는 구현과 일치한다.

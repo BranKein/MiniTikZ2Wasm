@@ -21,7 +21,7 @@ Build a parse tree that shows how the token stream matches the CFG.
 - Source: Lexer
 - Format: The ordered token list and token locations produced by the lexer.
 
-The JSON below illustrates the data shape. Token lists and trees may be excerpts, and field names are provisional.
+The JSON below illustrates the data shape. Token lists and trees may be excerpts, and the tree may be an excerpt.
 
 ```json
 [
@@ -78,6 +78,23 @@ The API response has the fields `output` and `errors`. The JSON example shows on
 }
 ```
 
+### Shape of the output
+
+For `\node (A) at (0,0) {};` the tree is (token leaves omitted):
+
+```text
+program
+ ├ begin_picture
+ ├ node
+ │  └ coordinate → expression → product → number   (x)
+ │                expression → product → number   (y)
+ └ end_picture
+```
+
+- Punctuation tokens (`(`, `,`, `;`, braces) stay in `children` as token leaves.
+- Operator precedence is expressed by rule nesting (`expression` → `product` → `number`, `variable`, `group`, ...), so even a single number is several nodes deep. The next step flattens this into an AST.
+- With syntax errors the stage still returns a partial tree of the valid statements, together with `SYN` diagnostics.
+
 ## 4. Errors
 
 | Kind | Condition | Example message | Position info |
@@ -115,4 +132,4 @@ The cases in [cases/](../test-cases/02-parser/cases/) are error cases of this st
 
 ## 7. Undecided / notes
 
-- The CFG, synchronization tokens, and parse-tree schema remain open.
+- The CFG is implemented. The parse-tree schema above matches the implementation.

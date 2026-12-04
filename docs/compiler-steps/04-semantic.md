@@ -20,7 +20,7 @@ Validate the AST and resolve the symbols needed by code generation.
 - Source: AST conversion
 - Format: The full or partial AST produced by AST conversion.
 
-The JSON below illustrates the data shape. Token lists and trees may be excerpts, and field names are provisional.
+The JSON below illustrates the data shape. Token lists and trees may be excerpts, and the tree may be an excerpt.
 
 ```json
 {
@@ -91,6 +91,12 @@ The API response has the fields `output` and `errors`. The JSON example shows on
 }
 ```
 
+### Notes on the output
+
+- `ast` is the input AST returned unchanged. Constant expressions such as `1/2` are not folded.
+- `symbols` entries are in declaration order. `line` and `column` point to the start of the declaring statement (`\node` or `\foreach`), not to the name.
+- With semantic errors `output` is still returned (`ast` and `symbols`) together with the diagnostics. Code generation does not run.
+
 ## 4. Errors
 
 | Kind | Condition | Example message | Position info |
@@ -128,4 +134,4 @@ The cases in [cases/](../test-cases/04-semantic/cases/) are error cases of this 
 
 ## 7. Undecided / notes
 
-- The symbol fields above are provisional. Name visibility and the handling of division by a runtime value remain open.
+- Division by, or `sqrt` of, a value that depends on a loop variable is not checked here. It is a runtime matter and is not tested.

@@ -59,12 +59,3 @@ Example inputs link to a test case's `input.txt`; the first ones listed are case
 | Step API | A compiler step is unimplemented. | HTTP 501 with an `error` message. |
 | Web editor | A step request fails or its response cannot be read as JSON. | The editor shows the HTTP status or the error message from the server or browser. |
 | Web editor | The browser cannot instantiate the generated Wasm or an exception occurs during `draw()`. | The editor shows the browser exception message in the error panel. |
-
-## Planned codes
-
-These proposed codes are for invalid values detected during browser execution.
-
-| Code | When it is reported | Cases | Status |
-|---|---|---|---|
-| `RUN001` | A denominator becomes zero while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |
-| `RUN002` | A `sqrt` argument becomes negative while the Wasm runs in the browser. | None (not tested) | A runtime error. How the generated code reports it is not designed yet. |

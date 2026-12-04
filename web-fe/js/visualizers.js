@@ -32,7 +32,8 @@ function row(labelParts, children, open) {
   return details;
 }
 
-function withToolbar(container, root) {
+function outlineView(root) {
+  const wrapper = el("div");
   const toolbar = el("div", "tree-toolbar");
   for (const [name, open] of [["Expand all", true], ["Collapse all", false]]) {
     const button = el("button", "", name);
@@ -42,8 +43,129 @@ function withToolbar(container, root) {
     });
     toolbar.append(button);
   }
-  container.replaceChildren(toolbar, root);
+  wrapper.append(toolbar, root);
+  return wrapper;
 }
+
+// ---- Node-link diagram -------------------------------------------------------------------
+// A generic tree `{ lines: [string], kind, title, terminal, children }` drawn as SVG: each node
+// owns a slot as wide as its subtree, parents are centered over their children.
+const SVG_NS = "http://www.w3.org/2000/svg";
+const CHAR_W = 7.2, PAD = 16, NODE_H = 36, GAP = 10, ROW = 64, MARGIN = 16;
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function diagramSvg(root, { alignTerminals }) {
+  const measure = (n) => {
+    n.w = Math.max(...n.lines.map((l) => l.length)) * CHAR_W + PAD;
+    n.children.forEach(measure);
+    const kids = n.children.reduce((sum, c) => sum + c.slot, 0) + GAP * Math.max(0, n.children.length - 1);
+    n.slot = Math.max(n.w, kids);
+    n.kidsWidth = kids;
+  };
+  let maxDepth = 0;
+  const place = (n, left, depth) => {
+    n.cx = left + n.slot / 2;
+    n.depth = depth;
+    maxDepth = Math.max(maxDepth, depth);
+    let x = left + (n.slot - n.kidsWidth) / 2;
+    for (const c of n.children) { place(c, x, depth + 1); x += c.slot + GAP; }
+  };
+  measure(root);
+  place(root, MARGIN, 0);
+
+  const width = root.slot + 2 * MARGIN;
+  const height = maxDepth * ROW + NODE_H + 2 * MARGIN;
+  const svg = svgEl("svg", { class: "diagram", width, height, viewBox: `0 0 ${width} ${height}` });
+  svg.dataset.width = width;
+  const edges = svgEl("g"), nodes = svgEl("g");
+  svg.append(edges, nodes);
+  const topOf = (n) => MARGIN + (alignTerminals && n.terminal ? maxDepth : n.depth) * ROW;
+  const draw = (n) => {
+    const y = topOf(n);
+    for (const c of n.children) {
+      edges.append(svgEl("line", { x1: n.cx, y1: y + NODE_H, x2: c.cx, y2: topOf(c), class: "edge" }));
+      draw(c);
+    }
+    const g = svgEl("g", { class: `dnode ${n.kind}` });
+    const title = svgEl("title");
+    title.textContent = n.title;
+    g.append(title, svgEl("rect", { x: n.cx - n.w / 2, y, width: n.w, height: NODE_H, rx: 6 }));
+    n.lines.forEach((line, i) => {
+      const t = svgEl("text", { x: n.cx, y: y + (n.lines.length === 1 ? 22 : 15 + i * 13), "text-anchor": "middle" });
+      t.textContent = line;
+      g.append(t);
+    });
+    nodes.append(g);
+  };
+  draw(root);
+  return svg;
+}
+
+function diagramView(root, options) {
+  const wrapper = el("div");
+  const toolbar = el("div", "tree-toolbar");
+  const svg = diagramSvg(root, options);
+  // Starts fitted to the panel width; zoom buttons switch to pixel sizes, Reset fits again.
+  const naturalWidth = Number(svg.dataset.width);
+  const naturalHeight = Number(svg.getAttribute("viewBox").split(" ")[3]);
+  let zoom = null;
+  const apply = () => {
+    if (zoom === null) {
+      svg.style.width = "100%";
+      svg.style.maxWidth = `${naturalWidth}px`;
+      svg.style.height = "auto";
+      svg.removeAttribute("width");
+      svg.removeAttribute("height");
+    } else {
+      svg.style.width = `${naturalWidth * zoom}px`;
+      svg.style.maxWidth = "none";
+      svg.style.height = `${naturalHeight * zoom}px`;
+    }
+  };
+  const currentScale = () => svg.getBoundingClientRect().width / naturalWidth || 1;
+  for (const [name, factor] of [["Zoom out", 0.8], ["Zoom in", 1.25], ["Fit", 0]]) {
+    const button = el("button", "", name);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      zoom = factor ? Math.min(4, Math.max(0.05, (zoom ?? currentScale()) * factor)) : null;
+      apply();
+    });
+    toolbar.append(button);
+  }
+  apply();
+  wrapper.append(toolbar, svg);
+  return wrapper;
+}
+
+// ---- View switcher: Diagram / Outline / Raw JSON ------------------------------------------
+function withViews(container, data, views) {
+  const tabs = el("div", "tree-toolbar view-tabs");
+  const panes = {};
+  const show = (name) => {
+    for (const [key, view] of Object.entries(panes)) {
+      const active = key === name;
+      view.button.classList.toggle("active", active);
+      if (active && !view.pane) { view.pane = view.build(); container.append(view.pane); }
+      if (view.pane) view.pane.hidden = !active;
+    }
+  };
+  for (const [name, build] of Object.entries(views)) {
+    const button = el("button", "", name);
+    button.type = "button";
+    button.addEventListener("click", () => show(name));
+    tabs.append(button);
+    panes[name] = { button, build: () => { const pane = el("div", "view-pane"); pane.append(build()); return pane; } };
+  }
+  container.replaceChildren(tabs);
+  show(Object.keys(views)[0]);
+}
+
+const rawView = (data) => () => { const holder = el("div"); text(holder, data); return holder; };
 
 // Parser output: `{ rule, children, line, column }` rule nodes with lexer-token leaves
 // `{ kind, text, line, column }`.
@@ -57,10 +179,20 @@ function parseNode(node, depth) {
   return row([["rule", node.rule], ["pos", position(node)]], children, depth < OPEN_DEPTH);
 }
 
+function parseDiagramNode(node) {
+  if (node.rule === undefined) {
+    return { lines: [node.kind, JSON.stringify(node.text)], kind: "terminal", terminal: true, title: `${node.kind} ${position(node)}`, children: [] };
+  }
+  return { lines: [node.rule], kind: "rule", title: `${node.rule} ${position(node)}`, children: node.children.map(parseDiagramNode) };
+}
+
 function parseTree(container, data) {
-  const root = el("div", "tree");
-  root.append(parseNode(data, 0));
-  withToolbar(container, root);
+  const outline = () => { const root = el("div", "tree"); root.append(parseNode(data, 0)); return outlineView(root); };
+  withViews(container, data, {
+    Diagram: () => diagramView(parseDiagramNode(data), { alignTerminals: false }),
+    Outline: outline,
+    "Raw JSON": rawView(data),
+  });
 }
 
 // AST: `{ kind, ...fields, line, column }`. Scalar fields are shown on the row; object and
@@ -88,18 +220,41 @@ function astNode(node, fieldName, depth) {
   return row(parts, children, depth < OPEN_DEPTH + 1);
 }
 
-function astTree(container, data) {
+function astOutline(data) {
   const root = el("div", "tree");
   root.append(astNode(data, null, 0));
-  withToolbar(container, root);
-  return root;
+  return outlineView(root);
 }
 
-// Semantic analysis output: `{ ast, symbols }` -> AST tree plus a symbol table.
-function analysis(container, data) {
-  const treeBox = el("div");
-  astTree(treeBox, data.ast);
+// AST as a diagram: scalar fields go on a second line, node and array fields become children.
+function astDiagramNode(node, fieldName) {
+  const attrs = [];
+  const children = [];
+  for (const [key, value] of Object.entries(node)) {
+    if (HIDDEN.has(key)) continue;
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => { if (isNode(item)) children.push(astDiagramNode(item, `${key}[${i}]`)); });
+    } else if (isNode(value)) {
+      children.push(astDiagramNode(value, key));
+    } else {
+      attrs.push(`${key}=${JSON.stringify(value)}`);
+    }
+  }
+  const lines = [fieldName ? `${fieldName}: ${node.kind}` : node.kind];
+  if (attrs.length) lines.push(attrs.join(" "));
+  return { lines, kind: "ast", title: `${node.kind} ${position(node)}`, children };
+}
 
+function astViews(data) {
+  return {
+    Diagram: () => diagramView(astDiagramNode(data, null), { alignTerminals: false }),
+    Outline: () => astOutline(data),
+    "Raw JSON": rawView(data),
+  };
+}
+
+// Semantic analysis output: `{ ast, symbols }` -> AST views on the left, symbol table on the right.
+function analysis(container, data) {
   const table = el("table", "symbols");
   const head = table.createTHead().insertRow();
   for (const name of ["Kind", "Name", "Declared at"]) head.append(el("th", "", name));
@@ -115,11 +270,16 @@ function analysis(container, data) {
     cell.textContent = "No declarations";
   }
 
+  const astBox = el("div", "analysis-ast");
+  astBox.append(el("h3", "", "AST"));
+  const astContent = el("div");
+  astBox.append(astContent);
+  withViews(astContent, data.ast, astViews(data.ast));
   const symbolsBox = el("div", "analysis-symbols");
   symbolsBox.append(el("h3", "", "Symbol table"), table);
-  const astBox = el("div", "analysis-ast");
-  astBox.append(el("h3", "", "AST"), treeBox);
-  container.replaceChildren(astBox, symbolsBox);
+  const layout = el("div", "analysis");
+  layout.append(astBox, symbolsBox);
+  container.replaceChildren(layout);
 }
 
 export const VISUALIZERS = { text, parseTree, analysis };

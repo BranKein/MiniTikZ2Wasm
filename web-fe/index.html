@@ -16,10 +16,17 @@
       </a>
     </header>
     <main>
-      <div id="example-buttons"></div>
+      <div id="example-buttons">
+        <select id="examples" aria-label="Examples"></select>
+        <select id="valid-cases" aria-label="Valid test cases"></select>
+        <select id="error-cases" aria-label="Error test cases"></select>
+      </div>
       <div class="columns">
         <section class="panel">
-          <textarea id="source" spellcheck="false"></textarea>
+          <div class="editor">
+            <pre id="backdrop" aria-hidden="true"></pre>
+            <textarea id="source" spellcheck="false" wrap="off"></textarea>
+          </div>
           <button id="run">Submit</button>
         </section>
         <section class="panel">

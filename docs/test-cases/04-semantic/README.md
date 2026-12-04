@@ -62,5 +62,5 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 ## 4. Notes
 
 - Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names are not allowed, every value fits a finite `f64`, and every reference to an undefined name is reported.
-- A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error (`RUN001`, `RUN002`) and is not tested; see [06-browser-execution](../06-browser-execution/README.md).
+- A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error and is not tested; see [06-browser-execution](../06-browser-execution/README.md).
 - Floating-point results that are close to but not exactly zero, such as `cos(90)`, are not division by zero. Do not use them as zero cases.

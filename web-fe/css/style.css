@@ -12,7 +12,11 @@ button:disabled { cursor: default; }
 #example-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .columns { display: flex; gap: 1.5rem; align-items: stretch; min-height: max(33vh, 240px); }
 .panel { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
-textarea { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 auto; resize: vertical; font: 14px/1.45 monospace; }
+.editor { position: relative; box-sizing: border-box; width: 100%; flex: 1 1 auto; min-height: 0; background: #fff; }
+.editor textarea, .editor #backdrop { box-sizing: border-box; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: .5rem; border: 1px solid #999; font: 14px/1.45 monospace; white-space: pre; tab-size: 4; }
+.editor #backdrop { overflow: hidden; color: transparent; border-color: transparent; pointer-events: none; }
+.editor textarea { background: transparent; resize: none; overflow: auto; }
+.editor mark { color: transparent; background: rgba(220, 50, 50, .12); text-decoration: underline wavy #d33; text-decoration-skip-ink: none; }
 canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspect-ratio: auto; object-fit: contain; border: 1px solid #999; }
 #error-log { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; margin: 0; padding: .75rem; border: 1px solid #c33; color: #a00; overflow: auto; white-space: pre-wrap; }
 #steps { margin-top: 1.5rem; }
@@ -24,5 +28,5 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
 .step-body pre { margin: 0; font: 13px/1.4 monospace; white-space: pre-wrap; word-break: break-all; }
 @media (max-width: 700px) {
   .columns { flex-direction: column; }
-  textarea, canvas, #error-log { min-height: 200px; }
+  .editor, canvas, #error-log { min-height: 200px; }
 }

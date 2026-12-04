@@ -13,9 +13,20 @@ export const EXAMPLES = [
   },
   {
     name: "Complex (Petersen graph + cube graph)",
-    code: `% Left: the Petersen graph (outer pentagon, inner pentagram, 5 spokes), built with \\foreach and trig.
+    code: `% Left: the Petersen graph (10 vertex nodes; edges built with \\foreach and trig).
 % Right: the cube graph Q3 (two squares joined at the corners), built with named nodes.
 \\begin{tikzpicture}
+  % Petersen: the 10 vertices (outer ring O0..O4, inner ring I0..I4), so each gets a dot
+  \\node (O0) at ({3*cos(90)}, {3*sin(90)}) {};
+  \\node (O1) at ({3*cos(162)}, {3*sin(162)}) {};
+  \\node (O2) at ({3*cos(234)}, {3*sin(234)}) {};
+  \\node (O3) at ({3*cos(306)}, {3*sin(306)}) {};
+  \\node (O4) at ({3*cos(378)}, {3*sin(378)}) {};
+  \\node (I0) at ({1.5*cos(90)}, {1.5*sin(90)}) {};
+  \\node (I1) at ({1.5*cos(162)}, {1.5*sin(162)}) {};
+  \\node (I2) at ({1.5*cos(234)}, {1.5*sin(234)}) {};
+  \\node (I3) at ({1.5*cos(306)}, {1.5*sin(306)}) {};
+  \\node (I4) at ({1.5*cos(378)}, {1.5*sin(378)}) {};
   % Petersen: outer cycle, radius 3
   \\foreach \\i in {0,...,4} {
     \\draw ({3*cos(90 + 72*\\i)}, {3*sin(90 + 72*\\i)}) -- ({3*cos(90 + 72*(\\i+1))}, {3*sin(90 + 72*(\\i+1))});
@@ -66,6 +77,33 @@ export const EXAMPLES = [
     code: `\\begin{tikzpicture}
   \\node (A) at (0,0) {};
   \\draw (A) -- (B);
+\\end{tikzpicture}`,
+  },
+  {
+    name: "Lexer errors (several, recovered)",
+    code: `\\begin{tikzpicture}
+  \\draw (0,0) -- (1,1) @;
+  \\draw (0,0) -- (1.2.3,1) #;
+  \\draw (0,0) -- (1,1) \\;
+\\end{tikzpicture}`,
+  },
+  {
+    name: "Parser errors (several, recovered)",
+    code: `\\begin{tikzpicture}
+  \\draw (0,0) (1,1);
+  \\draw (0,0) -- ;
+  \\draw (1,1) -- (2,2)
+  \\draw (0,0) -- (3,3);
+\\end{tikzpicture}`,
+  },
+  {
+    name: "Semantic errors (several)",
+    code: `\\begin{tikzpicture}
+  \\node (A) at (0,0) {};
+  \\node (A) at (1,1) {};
+  \\draw (A) -- (B);
+  \\draw (C) -- (\\k, 1);
+  \\draw (0,0) -- ({1/0}, 1);
 \\end{tikzpicture}`,
   },
 ];

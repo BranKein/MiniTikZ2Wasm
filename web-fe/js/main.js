@@ -1,3 +1,4 @@
+import { ERROR_CASES, VALID_CASES } from "./cases.js";
 import { EXAMPLES } from "./examples.js";
 import { runPipeline } from "./pipeline.js";
 import { STEPS } from "./steps.js";
@@ -15,6 +16,17 @@ for (const example of EXAMPLES) {
   button.addEventListener("click", () => { source.value = example.code; });
   document.querySelector("#example-buttons").append(button);
 }
+
+// Test-case dropdowns (generated from docs/test-cases). Picking one fills the input box.
+function fillSelect(select, label, cases) {
+  select.append(new Option(`${label} (${cases.length})`, ""));
+  cases.forEach((c, i) => select.append(new Option(c.name, String(i))));
+  select.addEventListener("change", () => {
+    if (select.value !== "") source.value = cases[Number(select.value)].code;
+  });
+}
+fillSelect(document.querySelector("#valid-cases"), "Valid cases", VALID_CASES);
+fillSelect(document.querySelector("#error-cases"), "Error cases", ERROR_CASES);
 
 for (const step of STEPS) {
   const box = document.createElement("section");

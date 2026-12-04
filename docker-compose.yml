@@ -11,5 +11,5 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-    # volumes:
-    #   - ./web-fe:/app/web-fe:ro
+    volumes:
+      - ./web-fe:/app/web-fe:ro

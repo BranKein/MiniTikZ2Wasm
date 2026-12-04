@@ -113,7 +113,7 @@ function diagramView(root, options) {
   // Starts fitted to the panel width; zoom buttons switch to pixel sizes, Reset fits again.
   const naturalWidth = Number(svg.dataset.width);
   const naturalHeight = Number(svg.getAttribute("viewBox").split(" ")[3]);
-  let zoom = null;
+  let zoom = options.fit ? null : 1;
   const apply = () => {
     if (zoom === null) {
       svg.style.width = "100%";
@@ -142,6 +142,22 @@ function diagramView(root, options) {
   return wrapper;
 }
 
+function openModal(title, content) {
+  const dialog = el("dialog", "modal");
+  const header = el("div", "modal-header");
+  const close = el("button", "", "Close");
+  close.type = "button";
+  close.addEventListener("click", () => dialog.close());
+  header.append(el("strong", "", title), close);
+  const body = el("div", "modal-body");
+  body.append(content);
+  dialog.append(header, body);
+  dialog.addEventListener("close", () => dialog.remove());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 // ---- View switcher: Diagram / Outline / Raw JSON ------------------------------------------
 function withViews(container, data, views) {
   const tabs = el("div", "tree-toolbar view-tabs");
@@ -154,12 +170,16 @@ function withViews(container, data, views) {
       if (view.pane) view.pane.hidden = !active;
     }
   };
-  for (const [name, build] of Object.entries(views)) {
-    const button = el("button", "", name);
+  for (const [name, view] of Object.entries(views)) {
+    const button = el("button", "", view.modal ? `${name} \u2197` : name);
     button.type = "button";
-    button.addEventListener("click", () => show(name));
+    if (view.modal) {
+      button.addEventListener("click", () => openModal(name, view.modal()));
+    } else {
+      button.addEventListener("click", () => show(name));
+      panes[name] = { button, build: () => { const pane = el("div", "view-pane"); pane.append(view()); return pane; } };
+    }
     tabs.append(button);
-    panes[name] = { button, build: () => { const pane = el("div", "view-pane"); pane.append(build()); return pane; } };
   }
   container.replaceChildren(tabs);
   show(Object.keys(views)[0]);
@@ -189,9 +209,9 @@ function parseDiagramNode(node) {
 function parseTree(container, data) {
   const outline = () => { const root = el("div", "tree"); root.append(parseNode(data, 0)); return outlineView(root); };
   withViews(container, data, {
-    Diagram: () => diagramView(parseDiagramNode(data), { alignTerminals: false }),
     Outline: outline,
     "Raw JSON": rawView(data),
+    Diagram: { modal: () => diagramView(parseDiagramNode(data), { alignTerminals: false }) },
   });
 }
 
@@ -247,9 +267,9 @@ function astDiagramNode(node, fieldName) {
 
 function astViews(data) {
   return {
-    Diagram: () => diagramView(astDiagramNode(data, null), { alignTerminals: false }),
     Outline: () => astOutline(data),
     "Raw JSON": rawView(data),
+    Diagram: { modal: () => diagramView(astDiagramNode(data, null), { alignTerminals: false }) },
   };
 }
 

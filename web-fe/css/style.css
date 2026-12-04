@@ -52,4 +52,8 @@ canvas { box-sizing: border-box; width: 100%; min-height: 0; flex: 1 1 0px; aspe
 .diagram .dnode rect { fill: #e8f0fc; stroke: #1a4fa0; }
 .diagram .dnode.terminal rect { fill: #fff5e6; stroke: #a15c00; }
 .diagram .dnode.ast rect { fill: #eaf6ee; stroke: #0a6b3a; }
-.step-body:has(.diagram) { max-height: 36rem; }
+.modal { width: 92vw; height: 88vh; max-width: none; padding: 0; border: 1px solid #888; border-radius: 8px; }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgba(0, 0, 0, .5); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid #ddd; }
+.modal-body { flex: 1; min-height: 0; overflow: auto; padding: .75rem 1rem; }

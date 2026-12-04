@@ -1,6 +1,6 @@
-# 4. AST 변환과 의미 분석
+# 3. AST 변환과 의미 분석
 
-> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/04-semantic.md](../../compiler-steps/04-semantic.md)에 있다.
+> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/03-semantic.md](../../compiler-steps/03-semantic.md)에 있다.
 
 - 상태: 초안
 - 이전 단계: 파서
@@ -64,6 +64,6 @@
 ## 4. 메모
 
 - 정해진 규칙: 노드는 쓰기 전에 선언해야 한다. 루프 본문은 스코프다(본문에서 선언한 노드는 루프 뒤에서 안 보인다). 노드 이름 중복은 금지한다. 모든 값은 유한한 `f64` 안에 들어야 한다. 정의되지 않은 이름은 참조마다 보고한다.
-- 루프 변수에 따라 달라지는 분모나 `sqrt` 인자(`{1/(\i-2)}` 등)는 상수가 아니므로 의미 분석이 검사하지 않는다. 런타임 에러이고 테스트하지 않는다. [06-browser-execution](../06-browser-execution/README.md)을 본다.
+- 루프 변수에 따라 달라지는 분모나 `sqrt` 인자(`{1/(\i-2)}` 등)는 상수가 아니므로 의미 분석이 검사하지 않는다. 런타임 에러이고 테스트하지 않는다. [05-browser-execution](../05-browser-execution/README.md)을 본다.
 - `cos(90)`처럼 0에 가깝지만 정확히 0이 아닌 부동소수점 결과는 0 나누기가 아니다. 0 케이스로 쓰지 않는다.
 - AST 생성에는 자체 케이스가 없다. 이 단계의 에러는 내부 에러(AST 매핑이 없는 파스 트리나 잘못된 노드)라 파서를 통과한 소스로는 일으킬 수 없다. [00-global](../00-global/README.md)의 정상 케이스가 모든 AST 노드 종류(`Node`, `Draw`, `Foreach`, `NodeRef`, `Variable`, `Unary`, `Binary`, `Call`)를 쓰므로 매핑이 빠지면 그중 하나가 실패한다. 파서는 받아들이지만 AST 생성에서만 거부할 수 있는 구문이 생기면 그 케이스를 이 폴더에 더한다.

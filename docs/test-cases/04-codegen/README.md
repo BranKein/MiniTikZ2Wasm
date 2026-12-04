@@ -1,6 +1,6 @@
-# 5. Wasm code generation
+# 4. Wasm code generation
 
-> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/05-codegen.md](../../compiler-steps/05-codegen.md).
+> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/04-codegen.md](../../compiler-steps/04-codegen.md).
 
 - Status: Draft
 - Previous step: Semantic analysis

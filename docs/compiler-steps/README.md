@@ -36,6 +36,6 @@ docs/compiler-steps/
 |---|---|---|---|---|
 | 1 | Lexer | [`01-lexer.md`](01-lexer.md) | [`01-lexer/`](../test-cases/01-lexer/cases/) | Draft |
 | 2 | Parser | [`02-parser.md`](02-parser.md) | [`02-parser/`](../test-cases/02-parser/cases/) | Draft |
-| 3 | AST conversion + semantic analysis (one `semantic` step) | [`03-ast.md`](03-ast.md), [`04-semantic.md`](04-semantic.md) | [`04-semantic/`](../test-cases/04-semantic/cases/) | Draft |
-| 4 | Wasm code generation | [`05-codegen.md`](05-codegen.md) | [`05-codegen/`](../test-cases/05-codegen/cases/) | Draft |
-| 5 | Browser execution | [`06-browser-execution.md`](06-browser-execution.md) | [`06-browser-execution/`](../test-cases/06-browser-execution/cases/) | Draft |
+| 3 | AST conversion + semantic analysis (one `semantic` step) | [`03-ast.md`](03-ast.md), [`03-semantic.md`](03-semantic.md) | [`03-semantic/`](../test-cases/03-semantic/cases/) | Draft |
+| 4 | Wasm code generation | [`04-codegen.md`](04-codegen.md) | [`04-codegen/`](../test-cases/04-codegen/cases/) | Draft |
+| 5 | Browser execution | [`05-browser-execution.md`](05-browser-execution.md) | [`05-browser-execution/`](../test-cases/05-browser-execution/cases/) | Draft |

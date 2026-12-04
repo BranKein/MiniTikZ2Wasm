@@ -111,7 +111,7 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
 
 ## 5. API
 
-- 이 단계는 자체 엔드포인트가 없다. `semantic` 단계(`POST /api/semantic`, [04-semantic.md](04-semantic.md#5-api))의 앞부분으로 실행된다. AST 생성이 실패하면 `semantic` 은 `output` 을 null로, 이 오류들을 돌려주고 분석은 실행하지 않는다.
+- 이 단계는 자체 엔드포인트가 없다. `semantic` 단계(`POST /api/semantic`, [03-semantic.md](03-semantic.md#5-api))의 앞부분으로 실행된다. AST 생성이 실패하면 `semantic` 은 `output` 을 null로, 이 오류들을 돌려주고 분석은 실행하지 않는다.
 - 응답 본문: `{ "output": ..., "errors": [...] }`. `output`과 `errors`는 "API 응답 키"와 "에러" 절을 따른다. 아직 구현되지 않은 단계는 서버가 HTTP 501과 `{ "error": "..." }`로 답한다.
 
 ## 6. 예시와 테스트 케이스

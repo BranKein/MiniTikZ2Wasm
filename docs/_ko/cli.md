@@ -45,7 +45,7 @@ phase는 마지막 step까지 모든 step을 순서대로 실행한다. 각 step
 ```sh
 ./run.sh --test            # 모든 단계 폴더
 ./run.sh --test global     # 한 단계 폴더: 00-global
-./run.sh --test 04-semantic
+./run.sh --test 03-semantic
 ```
 
 `--test`는 [docs/test-cases/](test-cases/README.md) 아래의 케이스를 실행한다. 단계 폴더 이름을 번호와 함께 또는 번호 없이 받는다(`global` 또는 `00-global`, `lexer`, `semantic`, ...). 이름이 없으면 모든 단계 폴더를 실행한다. 이름이 `_`로 시작하는 폴더와 케이스(`_template` 등)는 건너뛴다.

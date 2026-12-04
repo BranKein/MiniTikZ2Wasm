@@ -1,6 +1,6 @@
-# 5. Wasm 코드 생성
+# 4. Wasm 코드 생성
 
-> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/05-codegen.md](../../compiler-steps/05-codegen.md)에 있다.
+> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/04-codegen.md](../../compiler-steps/04-codegen.md)에 있다.
 
 - 상태: 초안
 - 이전 단계: 의미 분석

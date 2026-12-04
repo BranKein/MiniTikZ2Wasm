@@ -1,4 +1,4 @@
-# 4. Semantic analysis
+# 3. Semantic analysis
 
 > For common rules see [README.md](README.md).
 
@@ -125,12 +125,12 @@ Conditional rows depend on the grammar and semantic rules still to be agreed. Ch
 
 ## 6. Examples and test cases
 
-The cases in [cases/](../test-cases/04-semantic/cases/) are error cases of this step: the raw MiniTikZ source as input, and the error codes this step is expected to report. Valid cases and errors before lexing are in [00-global](../test-cases/00-global/README.md). See "Case structure" in [../test-cases/README.md](../test-cases/README.md).
+The cases in [cases/](../test-cases/03-semantic/cases/) are error cases of this step: the raw MiniTikZ source as input, and the error codes this step is expected to report. Valid cases and errors before lexing are in [00-global](../test-cases/00-global/README.md). See "Case structure" in [../test-cases/README.md](../test-cases/README.md).
 
 | Case | Kind | Description |
 |---|---|---|
-| [`cases/_example/`](../test-cases/04-semantic/cases/_example/) | Semantic error | A reference to an undeclared node. |
-| [`cases/divide-by-zero/`](../test-cases/04-semantic/cases/divide-by-zero/) | Semantic error | Division by the constant expression `(2-2)`. |
+| [`cases/_example/`](../test-cases/03-semantic/cases/_example/) | Semantic error | A reference to an undeclared node. |
+| [`cases/divide-by-zero/`](../test-cases/03-semantic/cases/divide-by-zero/) | Semantic error | Division by the constant expression `(2-2)`. |
 
 ## 7. Undecided / notes
 

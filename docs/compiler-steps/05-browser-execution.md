@@ -1,4 +1,4 @@
-# 6. Browser execution
+# 5. Browser execution
 
 > For common rules see [README.md](README.md).
 

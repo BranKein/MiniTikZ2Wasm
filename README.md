@@ -79,14 +79,14 @@ uv run --package web-be pytest
 
 ## Test cases
 
-Example and test cases live in [docs/test-cases/](docs/test-cases/README.md), one folder per step (`00-global`, `01-lexer`, `02-parser`, `04-semantic`, ...). A case is a folder with `input.txt` (raw MiniTikZ source), `expected.json` (`ok` plus the expected error codes) and `case.md` (what it checks). Valid cases and errors before lexing are in `00-global`; each step folder holds only the errors that step reports.
+Example and test cases live in [docs/test-cases/](docs/test-cases/README.md), one folder per step (`00-global`, `01-lexer`, `02-parser`, `03-semantic`, ...). A case is a folder with `input.txt` (raw MiniTikZ source), `expected.json` (`ok` plus the expected error codes) and `case.md` (what it checks). Valid cases and errors before lexing are in `00-global`; each step folder holds only the errors that step reports.
 
 Run them with the test case runner:
 
 ```sh
 ./run.sh --test               # every step folder
 ./run.sh --test global        # one step folder: 00-global
-./run.sh --test 04-semantic   # the number is optional: `semantic` works too
+./run.sh --test 03-semantic   # the number is optional: `semantic` works too
 ```
 
 - Each case runs the whole pipeline up to `codegen` (stopping at the first step with errors) and compares `ok` and the error codes with `expected.json`, ignoring order. Messages, positions and the Wasm output are not compared.

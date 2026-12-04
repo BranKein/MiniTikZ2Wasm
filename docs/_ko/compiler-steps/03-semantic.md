@@ -1,4 +1,4 @@
-# 4. 의미 분석
+# 3. 의미 분석
 
 > 공통 규칙은 [README.md](README.md)를 본다.
 
@@ -125,12 +125,12 @@ API 응답은 `output`과 `errors` 필드를 가진다. JSON 예시는 `output`�
 
 ## 6. 예시와 테스트 케이스
 
-[cases/](../test-cases/04-semantic/cases/)의 케이스는 이 단계의 에러 케이스다. MiniTikZ 원본 소스를 입력으로 받고, 이 단계가 내야 하는 에러 코드를 기대 결과로 둔다. 정상 케이스와 렉싱 전 에러는 [00-global](../test-cases/00-global/README.md)에 있다. [../test-cases/README.md](../test-cases/README.md)의 "케이스 구조"를 따른다.
+[cases/](../test-cases/03-semantic/cases/)의 케이스는 이 단계의 에러 케이스다. MiniTikZ 원본 소스를 입력으로 받고, 이 단계가 내야 하는 에러 코드를 기대 결과로 둔다. 정상 케이스와 렉싱 전 에러는 [00-global](../test-cases/00-global/README.md)에 있다. [../test-cases/README.md](../test-cases/README.md)의 "케이스 구조"를 따른다.
 
 | 케이스 | 종류 | 설명 |
 |---|---|---|
-| [`cases/_example/`](../test-cases/04-semantic/cases/_example/) | 의미 에러 | 선언하지 않은 노드 참조. |
-| [`cases/divide-by-zero/`](../test-cases/04-semantic/cases/divide-by-zero/) | 의미 에러 | 상수식 `(2-2)`로 나누기. |
+| [`cases/_example/`](../test-cases/03-semantic/cases/_example/) | 의미 에러 | 선언하지 않은 노드 참조. |
+| [`cases/divide-by-zero/`](../test-cases/03-semantic/cases/divide-by-zero/) | 의미 에러 | 상수식 `(2-2)`로 나누기. |
 
 ## 7. 미정 / 메모
 

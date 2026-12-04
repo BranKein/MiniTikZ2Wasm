@@ -1,4 +1,4 @@
-# 5. Wasm 코드 생성
+# 4. Wasm 코드 생성
 
 > 공통 규칙은 [README.md](README.md)를 본다.
 

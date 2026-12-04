@@ -10,14 +10,8 @@ const canvas = document.querySelector("#canvas");
 const errorLog = document.querySelector("#error-log");
 const boxes = [];
 
-for (const example of EXAMPLES) {
-  const button = document.createElement("button");
-  button.textContent = example.name;
-  button.addEventListener("click", () => { source.value = example.code; });
-  document.querySelector("#example-buttons-list").append(button);
-}
-
-// Test-case dropdowns (generated from docs/test-cases). Picking one fills the input box.
+// Dropdowns: hand-written examples first, then cases generated from docs/test-cases.
+// Picking one fills the input box.
 function fillSelect(select, label, cases) {
   select.append(new Option(`${label} (${cases.length})`, ""));
   cases.forEach((c, i) => select.append(new Option(c.name, String(i))));
@@ -25,6 +19,7 @@ function fillSelect(select, label, cases) {
     if (select.value !== "") source.value = cases[Number(select.value)].code;
   });
 }
+fillSelect(document.querySelector("#examples"), "Examples", EXAMPLES);
 fillSelect(document.querySelector("#valid-cases"), "Valid cases", VALID_CASES);
 fillSelect(document.querySelector("#error-cases"), "Error cases", ERROR_CASES);
 

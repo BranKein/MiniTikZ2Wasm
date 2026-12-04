@@ -1,4 +1,4 @@
-// Example buttons. Add `{ name, code }` and a button appears; clicking fills the input box.
+// Examples dropdown. Add `{ name, code }` and an entry appears; picking it fills the input box.
 export const EXAMPLES = [
   {
     name: "Reference",

@@ -4,7 +4,7 @@ A compiler-course project. It compiles **MiniTikZ** (a small subset and modified
 
 Korean version: [README.ko.md](README.ko.md)
 
-> Status: early scaffolding stage. The folder structure is decided; the compiler steps are still under discussion.
+> Status: the four compiler steps (lex → parse → semantic → codegen), the web demo and the CLI work.
 
 ## Example
 
@@ -20,6 +20,10 @@ Korean version: [README.ko.md](README.ko.md)
 ```
 
 Expected render: four vertical lines at x = 0, 1, 2, 3, with black dots at both endpoints of the line at x = 0.
+
+![The example running in the demo: source on the left, canvas render on the right](docs/images/example-render.png)
+
+**Live demo:** <http://minitikz.yeonhyuk.me>
 
 ## How it works
 
@@ -53,14 +57,6 @@ uv run --package web-be uvicorn app.main:app --reload --port 8000 --app-dir web-
 docker compose up --build
 ```
 
-Run the tests:
-
-```sh
-uv run --package mini-tikz-2-wasm pytest
-uv run --package mini-tikz-2-wasm pytest cli/tests
-uv run --package web-be pytest
-```
-
 ## Command line (`run.sh`)
 
 `./run.sh` runs the compiler from a shell through uv. Run it from the repository root (or a folder inside it). Details: [docs/cli.md](docs/cli.md).
@@ -75,7 +71,7 @@ uv run --package web-be pytest
 
 - A phase runs every step up to it and prints the last step's result to stdout, or to the file given with `--output` (`-o`).
 - Errors go to stderr, one line each: `myfile.src:7:13: error[SEM003]: undefined node 'b'`. The run stops at the first step that reports errors. Codes: [docs/errors.md](docs/errors.md).
-- Exit codes: `0` valid program, `2` the program has errors or the input or arguments are bad, `1` internal compiler failure or the output file could not be written.
+- Exit codes: `0` valid program, `2` the program has errors, the input or arguments are bad, or the output file could not be written, `1` internal compiler failure.
 
 ## Test cases
 
@@ -93,6 +89,14 @@ Run them with the test case runner:
 - It prints `PASS` or `FAIL` per case (a failure shows expected and actual codes plus the diagnostics), then a summary.
 - Exit code: `0` all pass, `1` some case fails, `2` unknown step name.
 - Folders starting with `_` (such as `_template`) are skipped. New cases start from a copy of `docs/test-cases/_template/`.
+
+### Unit tests
+
+```sh
+uv run --package mini-tikz-2-wasm pytest
+uv run --package mini-tikz-2-wasm pytest cli/tests
+uv run --package web-be pytest
+```
 
 ## Docs
 

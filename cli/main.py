@@ -153,7 +153,7 @@ def main(argv=None):
     except OSError as exc:
         error = Diagnostic("io", f"cannot write output file: {exc.strerror or 'output error'}", code="IO003")
         print(error.format(args.output), file=sys.stderr)
-        return EXIT_INTERNAL
+        return EXIT_INVALID
     except Exception as exc:  # the compiler broke; keep the output free of tracebacks
         print(f"internal error: {type(exc).__name__}: {exc}", file=sys.stderr)
         return EXIT_INTERNAL

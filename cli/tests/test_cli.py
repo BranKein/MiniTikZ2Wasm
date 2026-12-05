@@ -128,3 +128,10 @@ def test_test_mismatch_exit_1(cases, capsys):
 def test_test_unknown_step_exit_2(cases, capsys):
     assert cli.main(["--test", "nope"]) == 2
     assert "global" in capsys.readouterr().err
+
+
+def test_unwritable_output_exit_2(src, tmp_path, capsys):
+    out = tmp_path / "missing-dir" / "out.json"
+    assert cli.main(["--phase", "lex", src, "-o", str(out)]) == 2
+    err = capsys.readouterr().err
+    assert "error[IO003]" in err and "Traceback" not in err

@@ -35,8 +35,8 @@ There is no separate `ast` phase; the `semantic` step builds the AST and then an
 | Exit code | Meaning | Output |
 |---|---|---|
 | `0` | The program is valid | the result |
-| `2` | A step reported errors, the source file could not be read, or the command was used incorrectly. | Compiler and input-file errors go to stderr. Invalid arguments show usage. |
-| `1` | The compiler failed internally or the output file could not be written. | An internal or file error goes to stderr. |
+| `2` | A step reported errors, the source file could not be read, the output file could not be written, or the command was used incorrectly. | Compiler and file errors go to stderr. Invalid arguments show usage. |
+| `1` | The compiler failed internally. | An internal error goes to stderr. |
 
 The first step that reports errors stops the run. The CLI prints one line per diagnostic in the form `myfile.src:7:13: error[SEM003]: undefined node 'b'`. File errors omit the source position. [Compiler diagnostics](errors.md)
 

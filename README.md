@@ -71,7 +71,7 @@ docker compose up --build
 
 - A phase runs every step up to it and prints the last step's result to stdout, or to the file given with `--output` (`-o`).
 - Errors go to stderr, one line each: `myfile.src:7:13: error[SEM003]: undefined node 'b'`. The run stops at the first step that reports errors. Codes: [docs/errors.md](docs/errors.md).
-- Exit codes: `0` valid program, `2` the program has errors or the input or arguments are bad, `1` internal compiler failure or the output file could not be written.
+- Exit codes: `0` valid program, `2` the program has errors, the input or arguments are bad, or the output file could not be written, `1` internal compiler failure.
 
 ## Test cases
 

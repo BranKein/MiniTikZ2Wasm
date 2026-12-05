@@ -25,17 +25,15 @@ AI가 테스트 케이스를 다양하고 꼼꼼하게 준비해 줬다. [`docs/
 
 ### 4. 테스트 방법
 
-- 직접 작성: [`docs/test-cases/`](test-cases/README.md)의 테스트 케이스(`input.txt`, `expected.json`, `case.md`)와 웹 페이지에서 각 단계를 손으로 확인한 것. `TODO`: 직접 쓴 케이스와 AI가 초안을 쓴 케이스를 구분해서 적기.
-- 생성: `web-fe/js/cases.js`는 `web-fe/scripts/build_cases.py`가 테스트 케이스 폴더에서 생성한다. `TODO`: AI가 생성한 테스트가 있으면 적기.
+- 케이스 선별: AI가 단계마다 후보 케이스를 길게 나열했다. 그중 실제로 고려해야 하는 케이스와 아닌 케이스를 내가 골랐고, 정해지지 않은 규칙(`\begin{tikzpicture}` 래퍼 필수, UTF-8만 허용, 소수 `\foreach` 경계와 루프 변수 섀도잉 허용 등)도 내가 결정했다. 케이스는 [`docs/test-cases/`](test-cases/README.md)에 있다(`input.txt`, `expected.json`, `case.md`).
+- 직접 실행과 걸러내기: `./run.sh --test`로 모든 케이스를 직접 돌려서 실패를 true positive(구현이 틀렸으니 코드를 고친다)와 false positive(케이스가 다른 규칙을 가정했으니 케이스를 고친다)로 나눴다. 예를 들어 `foreach-decimal-bound`와 `shadowed-loop-variable`은 에러를 기대했지만 TikZ도 둘 다 허용하고 구현도 이미 처리하고 있어서 케이스를 고쳤다. false negative(실패해야 하는데 통과하는 케이스)는 러너가 `ok`와 에러 코드만 비교하기 때문에, 정상 케이스는 컴파일만 되면 그림이 틀려도 통과한다. 그래서 정상 케이스를 렌더링해서 그림을 손으로 확인할 계획이다(`TODO.md`에 기록).
+- 생성: `web-fe/js/cases.js`는 `web-fe/scripts/build_cases.py`가 테스트 케이스 폴더에서 생성한다.
 - 러너: `./run.sh --test`는 모든 케이스를 파이프라인에 돌려 `ok`와 에러 코드를 비교한다. `pytest`는 컴파일러 패키지, CLI, 백엔드 API를 검사한다.
 
 ### 5. 한 줄씩 설명할 수 있는 파일
 
-`TODO`: 두 개를 고른다. 내 담당 영역의 후보:
-
-- `web-fe/js/visualizers.js`
-- `web-be/app/main.py`
 - `cli/main.py`
+- `mini-tikz-2-wasm/src/mini_tikz_2_wasm/errors.py`
 
 ## 팀원 (컴파일러 로직, 에러코드 초안)
 

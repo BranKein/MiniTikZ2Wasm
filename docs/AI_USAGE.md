@@ -25,17 +25,15 @@ When renumbering the step docs after the merge, the AI ran one `sed` command tha
 
 ### 4. How I tested
 
-- By hand: the test cases in [`docs/test-cases/`](test-cases/README.md) (`input.txt`, `expected.json`, `case.md`) and manual checks of every step in the web page. `TODO`: say which cases you wrote yourself and which the AI drafted.
-- Generated: `web-fe/js/cases.js` is generated from the test-case folders by `web-fe/scripts/build_cases.py`. `TODO`: list any AI-generated tests.
+- Choosing cases: the AI listed a long set of candidate cases for each step. I picked which ones really need to be considered and which do not, and made the decisions on the open rules (for example, the `\begin{tikzpicture}` wrapper is required, only UTF-8 is accepted, decimal `\foreach` bounds and loop-variable shadowing are allowed). The cases are in [`docs/test-cases/`](test-cases/README.md) (`input.txt`, `expected.json`, `case.md`).
+- Running and filtering: I ran every case myself with `./run.sh --test` and sorted each failure into a true positive (the implementation is wrong, so fix the code) or a false positive (the case assumed a different rule, so fix the case). For example, `foreach-decimal-bound` and `shadowed-loop-variable` expected errors, but TikZ allows both and the implementation already handled them, so I changed the cases. For false negatives (a case that should fail but passes), the runner only compares `ok` and the error codes, so a valid case passes whenever it compiles, even if the drawing is wrong. I plan to render the valid cases and check the pictures by hand (tracked in `TODO.md`).
+- Generated: `web-fe/js/cases.js` is generated from the test-case folders by `web-fe/scripts/build_cases.py`.
 - Runners: `./run.sh --test` runs every case through the pipeline and compares `ok` and the error codes. `pytest` covers the compiler package, the CLI and the backend API.
 
 ### 5. Files I can explain line by line
 
-`TODO`: pick two. Candidates from my area:
-
-- `web-fe/js/visualizers.js`
-- `web-be/app/main.py`
 - `cli/main.py`
+- `mini-tikz-2-wasm/src/mini_tikz_2_wasm/errors.py`
 
 ## Teammate (compiler logic, error code draft)
 

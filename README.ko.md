@@ -4,7 +4,7 @@
 
 English: [README.md](README.md)
 
-> 상태: 초기 스캐폴딩 단계. 폴더 구조는 결정됐고, 컴파일러 단계는 아직 논의 중이다.
+> 상태: 컴파일러 4단계(lex → parse → semantic → codegen)와 웹 데모, CLI가 동작한다.
 
 ## 예제
 
@@ -20,6 +20,10 @@ English: [README.md](README.md)
 ```
 
 기대 렌더: x = 0, 1, 2, 3 위치의 세로선 네 개, 그리고 x = 0 선의 양 끝점에 검은 점.
+
+![예제를 실행한 화면: 왼쪽에 소스, 오른쪽에 캔버스 렌더](docs/images/example-render.png)
+
+**라이브 데모:** <http://minitikz.yeonhyuk.me>
 
 ## 동작 방식
 
@@ -51,14 +55,6 @@ uv run --package web-be uvicorn app.main:app --reload --port 8000 --app-dir web-
 
 # 또는 Docker
 docker compose up --build
-```
-
-테스트 실행:
-
-```sh
-uv run --package mini-tikz-2-wasm pytest
-uv run --package mini-tikz-2-wasm pytest cli/tests
-uv run --package web-be pytest
 ```
 
 ## 커맨드라인 (`run.sh`)
@@ -93,6 +89,14 @@ uv run --package web-be pytest
 - 케이스마다 `PASS` 또는 `FAIL`을 출력하고(실패하면 기대 코드와 실제 코드, 진단 메시지도), 마지막에 요약을 출력한다.
 - 종료 코드: `0` 모두 통과, `1` 실패한 케이스가 있음, `2` 알 수 없는 단계 이름.
 - `_`로 시작하는 폴더(`_template` 등)는 건너뛴다. 새 케이스는 `docs/test-cases/_template/`을 복사해서 시작한다.
+
+### 단위 테스트
+
+```sh
+uv run --package mini-tikz-2-wasm pytest
+uv run --package mini-tikz-2-wasm pytest cli/tests
+uv run --package web-be pytest
+```
 
 ## 문서
 

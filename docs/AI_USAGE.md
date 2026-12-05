@@ -2,8 +2,6 @@
 
 Korean version: [_ko/AI_USAGE.md](_ko/AI_USAGE.md)
 
-Each member writes their own part. Items marked `TODO` need the author's input.
-
 ## Yeonhyuk Kim (web, backend, tests)
 
 ### 1. AI tools and phases

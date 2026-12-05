@@ -7,7 +7,7 @@ def test_package_imports():
 
 
 def test_step_names():
-    assert [name for name, _ in STEPS] == ["lex", "parse", "ast", "analyze", "codegen"]
+    assert [name for name, _ in STEPS] == ["lex", "parse", "semantic", "codegen"]
 
 
 REFERENCE = r"""\begin{tikzpicture}

@@ -88,7 +88,7 @@ Canvas 2D 경로의 동작에서 나오는 것들이고, 코드 생성기에 중
 2. **경로는 항상 `moveTo` 로 시작한다.** `fillCircle` 뒤에는 현재 점이 원의 가장자리이고, 현재 점이 없을 때 `lineTo` 는 `moveTo` 처럼 동작하므로, `moveTo` 가 빠지면 엉뚱한 곳에서 그려진다.
 3. **`fillCircle` 은 현재 경로를 초기화한다.** 호스트가 점마다 `beginPath()` + `arc` + `fill` 을 하므로, 추가만 하고 아직 `stroke` 하지 않은 구간은 **사라진다.** 대기 중인 경로는 `fillCircle` **전에** `stroke()` 로 그린다.
 4. **경로 `A -- B -- C`** 는 `moveTo(A)`, `lineTo(B)`, `lineTo(C)`, `stroke()` 이다. 서로 다른 `\draw` 는 별도의 `moveTo … stroke` 묶음이다.
-5. **잘못된 숫자.** Canvas 는 `NaN` 이나 ±∞ 가 들어간 `moveTo`/`lineTo` 를 무시한다(그 구간만 건너뛰고 오류는 없다). `fillCircle` 의 `r` 이 **음수**면 호스트에서 예외(`IndexSizeError`)가 나고, 그리기/런타임 오류로 드러난다. Wasm `f64` 0 나눗셈은 조용히 ±∞ 나 NaN 이 된다. [compiler-steps/04-semantic](compiler-steps/README.md)과 06 브라우저 실행 문서의 "0 나눗셈"을 본다.
+5. **잘못된 숫자.** Canvas 는 `NaN` 이나 ±∞ 가 들어간 `moveTo`/`lineTo` 를 무시한다(그 구간만 건너뛰고 오류는 없다). `fillCircle` 의 `r` 이 **음수**면 호스트에서 예외(`IndexSizeError`)가 나고, 그리기/런타임 오류로 드러난다. Wasm `f64` 0 나눗셈은 조용히 ±∞ 나 NaN 이 된다. [compiler-steps/03-semantic](compiler-steps/README.md)과 06 브라우저 실행 문서의 "0 나눗셈"을 본다.
 6. **반올림 오차.** `sin`/`cos` 는 각도를 라디안으로 바꿔 `Math.sin/cos` 를 부르므로 정확한 값이 보장되지 않는다. `cos(90)` 은 `0` 이 아니라 약 `6e-17` 이다. 그릴 때는 보이지 않지만 결과를 `==` 로 비교하지 않는다.
 7. **그리는 순서 = 호출 순서.** 나중 호출이 앞의 것 위에 칠해진다.
 
@@ -158,4 +158,4 @@ import 를 추가하거나 바꾸면 세 곳이 같이 바뀐다. 함께 고친�
 1. **`sin`/`cos` 확정.** 제안 단계다: 도 단위(기준 프로그램의 `1 + cos(60) = 1.5` 가 도를 요구한다)이고 호스트가 제공한다. 대안은 Wasm 안에서 근사를 생성하는 것으로, import 두 개는 없어지지만 코드 생성 작업이 늘어난다. 라디안으로 하려면 `canvas.js` 의 `DEG` 와 위 표를 같이 바꾼다.
 2. **스타일 (범위 밖).** MiniTikZ 에 스타일 옵션이 없으므로 색, 선 굵기, 점 반지름 import 는 없고 호스트는 Canvas 기본값을 쓴다. 언어에 스타일을 넣으면 이 계약을 바꿔야 한다. 점 반지름은 호스트 기본값이 아니라 생성기가 `fillCircle` 인자로 넘기는 값이므로 코드 생성 담당과 상수를 합의한다(예시는 3 px).
 3. **노드 텍스트.** 노드 라벨(`{text}`)은 언어에 없고 글자를 그리는 import 도 없다. 라벨을 추가하면 `fillText` 류 import 가 필요하다.
-4. **런타임 검사.** 루프 변수에 의존하는 값의 0 나눗셈이나 음수 `sqrt` 를 생성 코드가 실행 시간에 검사할지는 열려 있다. [06 브라우저 실행](compiler-steps/06-browser-execution.md) 문서를 본다.
+4. **런타임 검사.** 루프 변수에 의존하는 값의 0 나눗셈이나 음수 `sqrt` 를 생성 코드가 실행 시간에 검사할지는 열려 있다. [06 브라우저 실행](compiler-steps/05-browser-execution.md) 문서를 본다.

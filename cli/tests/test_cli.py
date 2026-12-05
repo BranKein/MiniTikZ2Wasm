@@ -21,7 +21,7 @@ def fake_steps(fail_at=None):
                 return StepResult(b"\x00asm")
             return StepResult({"step": name, "input": data})
         return step
-    return [(n, make(n)) for n in ("lex", "parse", "ast", "analyze", "codegen")]
+    return [(n, make(n)) for n in ("lex", "parse", "semantic", "codegen")]
 
 
 @pytest.fixture
@@ -31,10 +31,10 @@ def src(tmp_path):
     return str(path)
 
 
-def test_sema_runs_through_analyze(monkeypatch, capsys, src):
+def test_sema_runs_through_semantic(monkeypatch, capsys, src):
     monkeypatch.setattr(cli, "STEPS", fake_steps())
     assert cli.main(["--phase", "sema", src]) == 0
-    assert json.loads(capsys.readouterr().out)["step"] == "analyze"
+    assert json.loads(capsys.readouterr().out)["step"] == "semantic"
 
 
 def test_ir_prints_base64(monkeypatch, capsys, src):

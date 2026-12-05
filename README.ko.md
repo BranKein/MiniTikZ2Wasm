@@ -79,14 +79,14 @@ uv run --package web-be pytest
 
 ## 테스트 케이스
 
-예제이자 테스트 케이스는 [docs/test-cases/](docs/_ko/test-cases/README.md)에 단계별 폴더로 있다(`00-global`, `01-lexer`, `02-parser`, `04-semantic` 등). 케이스 하나는 `input.txt`(MiniTikZ 원본 소스), `expected.json`(`ok`와 기대 에러 코드), `case.md`(확인하려는 것)를 담은 폴더다. 정상 케이스와 렉싱 전 에러는 `00-global`에 있고, 단계 폴더에는 그 단계가 내는 에러만 있다. 한국어 `case.md`는 `docs/_ko/test-cases/`에 있다.
+예제이자 테스트 케이스는 [docs/test-cases/](docs/_ko/test-cases/README.md)에 단계별 폴더로 있다(`00-global`, `01-lexer`, `02-parser`, `03-semantic` 등). 케이스 하나는 `input.txt`(MiniTikZ 원본 소스), `expected.json`(`ok`와 기대 에러 코드), `case.md`(확인하려는 것)를 담은 폴더다. 정상 케이스와 렉싱 전 에러는 `00-global`에 있고, 단계 폴더에는 그 단계가 내는 에러만 있다. 한국어 `case.md`는 `docs/_ko/test-cases/`에 있다.
 
 테스트 케이스 러너로 돌린다:
 
 ```sh
 ./run.sh --test               # 모든 단계 폴더
 ./run.sh --test global        # 단계 폴더 하나: 00-global
-./run.sh --test 04-semantic   # 번호는 생략 가능: `semantic`도 된다
+./run.sh --test 03-semantic   # 번호는 생략 가능: `semantic`도 된다
 ```
 
 - 케이스마다 전체 파이프라인을 `codegen`까지 돌리고(에러를 낸 첫 단계에서 멈춤), `ok`와 에러 코드를 `expected.json`과 순서 무시하고 비교한다. 메시지, 위치, Wasm 출력은 비교하지 않는다.

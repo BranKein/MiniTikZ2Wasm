@@ -1,6 +1,6 @@
-# 6. 브라우저 실행
+# 5. 브라우저 실행
 
-> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/06-browser-execution.md](../../compiler-steps/06-browser-execution.md)에 있다.
+> 공통 규칙은 [../README.md](../README.md)를 본다. 단계 설명은 [../../compiler-steps/05-browser-execution.md](../../compiler-steps/05-browser-execution.md)에 있다.
 
 - 상태: 초안
 - 이전 단계: Wasm 코드 생성

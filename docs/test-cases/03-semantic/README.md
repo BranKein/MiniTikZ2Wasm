@@ -1,14 +1,14 @@
-# 4. Semantic analysis
+# 3. AST conversion and semantic analysis
 
-> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/04-semantic.md](../../compiler-steps/04-semantic.md).
+> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/03-semantic.md](../../compiler-steps/03-semantic.md).
 
 - Status: Draft
-- Previous step: AST conversion
+- Previous step: Parser
 - Next step: Wasm code generation
 
 ## 1. What it covers
 
-The error cases semantic analysis reports. Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate node names, and values that overflow `f64`.
+The error cases the `semantic` step reports. That step builds the AST from the parse tree and then analyzes it, so this one folder covers both (there is no separate AST folder). Every source here passes the lexer and the parser: undefined node names and loop variables, division by a constant zero, a negative constant `sqrt` argument, duplicate node names, and values that overflow `f64`.
 
 ## 2. Cases
 
@@ -62,5 +62,6 @@ Cases follow "Case structure" in [../README.md](../README.md). A linked case nam
 ## 4. Notes
 
 - Decided rules: a node must be declared before use, a loop body is a scope (its nodes are not visible after the loop), duplicate node names are not allowed, every value fits a finite `f64`, and every reference to an undefined name is reported.
-- A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error and is not tested; see [06-browser-execution](../06-browser-execution/README.md).
+- A denominator or `sqrt` argument that depends on a loop variable (such as `{1/(\i-2)}`) is not constant, so semantic analysis does not check it. It is a runtime error and is not tested; see [05-browser-execution](../05-browser-execution/README.md).
 - Floating-point results that are close to but not exactly zero, such as `cos(90)`, are not division by zero. Do not use them as zero cases.
+- AST construction has no case of its own. Its errors are internal (a parse tree with no AST mapping or a malformed node), which a source that passes the parser cannot cause. The valid cases in [00-global](../00-global/README.md) use every AST node kind (`Node`, `Draw`, `Foreach`, `NodeRef`, `Variable`, `Unary`, `Binary`, `Call`), so a missing mapping fails one of them. If the parser accepts a construct that only AST construction can reject, add its case here.

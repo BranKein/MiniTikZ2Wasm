@@ -400,95 +400,95 @@ export const ERROR_CASES = [
     "code": "\\begin{tikzpicture}\n  \\draw ({tan(30)}, 0) -- (1,0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM006 · 04-semantic/constant-overflow",
+    "name": "SEM006 · 03-semantic/constant-overflow",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999*10}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-decimal-zero",
+    "name": "SEM004 · 03-semantic/divide-by-decimal-zero",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({1/(0.5-0.5)}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-function-zero",
+    "name": "SEM004 · 03-semantic/divide-by-function-zero",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({1/sin(0)}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-literal-zero",
+    "name": "SEM004 · 03-semantic/divide-by-literal-zero",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({1/0}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-zero",
+    "name": "SEM004 · 03-semantic/divide-by-zero",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- (1/(2-2), 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-zero-in-foreach",
+    "name": "SEM004 · 03-semantic/divide-by-zero-in-foreach",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\draw (\\i,0) -- (\\i,{1/(3-3)});\n  }\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-zero-in-node",
+    "name": "SEM004 · 03-semantic/divide-by-zero-in-node",
     "code": "\\begin{tikzpicture}\n  \\node (A) at ({1/0}, 0) {};\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM004 · 04-semantic/divide-by-zero-in-range",
+    "name": "SEM004 · 03-semantic/divide-by-zero-in-range",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,{4/(1-1)}} {\n    \\draw (\\i,0) -- (\\i,1);\n  }\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM001 · 04-semantic/duplicate-node",
+    "name": "SEM001 · 03-semantic/duplicate-node",
     "code": "\\begin{tikzpicture}\n  \\node (A) at (0,0) {};\n  \\node (A) at (0,1) {};\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM002 · 04-semantic/inner-variable-in-outer-loop",
+    "name": "SEM002 · 03-semantic/inner-variable-in-outer-loop",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\foreach \\j in {1,...,3} {\n      \\draw (\\i,\\j) -- (\\i,0);\n    }\n    \\draw (\\j,0) -- (1,0);\n  }\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM002 · 04-semantic/loop-variable-after-loop",
+    "name": "SEM002 · 03-semantic/loop-variable-after-loop",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\draw (\\i,0) -- (\\i,1);\n  }\n  \\draw (\\i,0) -- (1,0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003, SEM004 · 04-semantic/multiple-semantic-errors",
+    "name": "SEM003, SEM004 · 03-semantic/multiple-semantic-errors",
     "code": "\\begin{tikzpicture}\n  \\draw (A) -- (0,1);\n  \\draw (0,0) -- ({1/0}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003 · 04-semantic/node-declared-in-foreach",
+    "name": "SEM003 · 03-semantic/node-declared-in-foreach",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\node (P) at (0,0) {};\n  }\n  \\draw (P) -- (0,1);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003 · 04-semantic/node-name-case",
+    "name": "SEM003 · 03-semantic/node-name-case",
     "code": "\\begin{tikzpicture}\n  \\node (a) at (0,0) {};\n  \\draw (A) -- (0,1);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003 · 04-semantic/node-used-before-declaration",
+    "name": "SEM003 · 03-semantic/node-used-before-declaration",
     "code": "\\begin{tikzpicture}\n  \\draw (A) -- (0,1);\n  \\node (A) at (0,0) {};\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003, SEM003 · 04-semantic/repeated-undefined-node",
+    "name": "SEM003, SEM003 · 03-semantic/repeated-undefined-node",
     "code": "\\begin{tikzpicture}\n  \\draw (A) -- (0,1);\n  \\draw (A) -- (1,0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM005 · 04-semantic/sqrt-negative-expression",
+    "name": "SEM005 · 03-semantic/sqrt-negative-expression",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({sqrt(1-2)}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM005 · 04-semantic/sqrt-negative-literal",
+    "name": "SEM005 · 03-semantic/sqrt-negative-literal",
     "code": "\\begin{tikzpicture}\n  \\draw (0,0) -- ({sqrt(-1)}, 0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM002 · 04-semantic/undefined-loop-variable",
+    "name": "SEM002 · 03-semantic/undefined-loop-variable",
     "code": "\\begin{tikzpicture}\n  \\draw (\\i,0) -- (1,0);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003 · 04-semantic/undefined-node",
+    "name": "SEM003 · 03-semantic/undefined-node",
     "code": "\\begin{tikzpicture}\n  \\draw (A) -- (0,1);\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM003 · 04-semantic/undefined-node-in-foreach",
+    "name": "SEM003 · 03-semantic/undefined-node-in-foreach",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\draw (B) -- (\\i,1);\n  }\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM002 · 04-semantic/undefined-variable-in-range",
+    "name": "SEM002 · 03-semantic/undefined-variable-in-range",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,\\n} {\n    \\draw (\\i,0) -- (\\i,1);\n  }\n\\end{tikzpicture}\n"
   },
   {
-    "name": "SEM002, SEM002 · 04-semantic/wrong-loop-variable",
+    "name": "SEM002, SEM002 · 03-semantic/wrong-loop-variable",
     "code": "\\begin{tikzpicture}\n  \\foreach \\i in {1,...,3} {\n    \\draw (\\j,0) -- (\\j,1);\n  }\n\\end{tikzpicture}\n"
   }
 ];

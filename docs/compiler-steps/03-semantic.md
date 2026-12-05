@@ -1,4 +1,4 @@
-# 4. Semantic analysis
+# 3. Semantic analysis
 
 > For common rules see [README.md](README.md).
 
@@ -119,18 +119,18 @@ Conditional rows depend on the grammar and semantic rules still to be agreed. Ch
 
 ## 5. API
 
-- Endpoint: `POST /api/analyze`
-- Request body: `{ "input": ... }`, where `input` is the AST conversion's `output` (the AST).
+- Endpoint: `POST /api/semantic`. It builds the AST from the parse tree ([03-ast.md](03-ast.md)) and then analyzes it.
+- Request body: `{ "input": ... }`, where `input` is the parser's `output` (the parse tree).
 - Response body: `{ "output": ..., "errors": [...] }`, with `output` and `errors` as described in "API response keys" and "Errors". If the step is not implemented yet, the server answers HTTP 501 with `{ "error": "..." }`.
 
 ## 6. Examples and test cases
 
-The cases in [cases/](../test-cases/04-semantic/cases/) are error cases of this step: the raw MiniTikZ source as input, and the error codes this step is expected to report. Valid cases and errors before lexing are in [00-global](../test-cases/00-global/README.md). See "Case structure" in [../test-cases/README.md](../test-cases/README.md).
+The cases in [cases/](../test-cases/03-semantic/cases/) are error cases of this step: the raw MiniTikZ source as input, and the error codes this step is expected to report. Valid cases and errors before lexing are in [00-global](../test-cases/00-global/README.md). See "Case structure" in [../test-cases/README.md](../test-cases/README.md).
 
 | Case | Kind | Description |
 |---|---|---|
-| [`cases/_example/`](../test-cases/04-semantic/cases/_example/) | Semantic error | A reference to an undeclared node. |
-| [`cases/divide-by-zero/`](../test-cases/04-semantic/cases/divide-by-zero/) | Semantic error | Division by the constant expression `(2-2)`. |
+| [`cases/_example/`](../test-cases/03-semantic/cases/_example/) | Semantic error | A reference to an undeclared node. |
+| [`cases/divide-by-zero/`](../test-cases/03-semantic/cases/divide-by-zero/) | Semantic error | Division by the constant expression `(2-2)`. |
 
 ## 7. Undecided / notes
 

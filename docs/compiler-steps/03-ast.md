@@ -111,8 +111,7 @@ The syntax row refers to an existing parser diagnostic. Internal conversion erro
 
 ## 5. API
 
-- Endpoint: `POST /api/ast`
-- Request body: `{ "input": ... }`, where `input` is the parser's `output` (the parse tree).
+- This stage has no endpoint of its own: it runs as the first half of the `semantic` step (`POST /api/semantic`, see [03-semantic.md](03-semantic.md#5-api)). If AST construction fails, `semantic` returns a null `output` and these errors, and analysis does not run.
 - Response body: `{ "output": ..., "errors": [...] }`, with `output` and `errors` as described in "API response keys" and "Errors". If the step is not implemented yet, the server answers HTTP 501 with `{ "error": "..." }`.
 
 ## 6. Examples and test cases

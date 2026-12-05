@@ -10,7 +10,7 @@ This folder is not a compiler step. It has no API of its own. It holds the cases
 
 ## 1. What it covers
 
-- **Valid cases.** Programs that pass the whole pipeline and draw on the Canvas. `ok: true` here means every step passes and the Wasm runs. The cases of a step folder (`01-lexer/` to `06-browser-execution/`) are error cases only.
+- **Valid cases.** Programs that pass the whole pipeline and draw on the Canvas. `ok: true` here means every step passes and the Wasm runs. The cases of a step folder (`01-lexer/` to `05-browser-execution/`) are error cases only.
 - **Errors before lexing.** Problems with the source as a whole that are caught before the lexer runs, such as an empty source.
 
 ## 2. Cases

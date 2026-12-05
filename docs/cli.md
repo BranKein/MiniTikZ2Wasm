@@ -19,10 +19,10 @@ A phase runs every step up to its last step, each step taking the previous step'
 |---|---|---|
 | `lex` | `lex` | tokens (JSON) |
 | `parse` | `lex`, `parse` | parse tree (JSON) |
-| `sema` | `lex`, `parse`, `ast`, `analyze` | analyzed AST and symbols (JSON) |
+| `sema` | `lex`, `parse`, `semantic` | analyzed AST and symbols (JSON) |
 | `ir` | all, up to `codegen` | the Wasm binary |
 
-There is no separate `ast` phase; the AST is built inside `sema`.
+There is no separate `ast` phase; the `semantic` step builds the AST and then analyzes it.
 
 ## Output
 
@@ -45,7 +45,7 @@ The first step that reports errors stops the run. The CLI prints one line per di
 ```sh
 ./run.sh --test            # every step folder
 ./run.sh --test global     # one step folder: 00-global
-./run.sh --test 04-semantic
+./run.sh --test 03-semantic
 ```
 
 `--test` runs the cases under [docs/test-cases/](test-cases/README.md). It takes a step folder name, with or without its number (`global` or `00-global`, `lexer`, `semantic`, ...); without a name it runs every step folder. Folders and cases whose name starts with `_` (such as `_template`) are skipped.

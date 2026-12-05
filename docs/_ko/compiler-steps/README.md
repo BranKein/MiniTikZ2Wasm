@@ -36,7 +36,6 @@ docs/compiler-steps/
 |---|---|---|---|---|
 | 1 | 렉서 | [`01-lexer.md`](01-lexer.md) | [`01-lexer/`](../test-cases/01-lexer/cases/) | 초안 |
 | 2 | 파서 | [`02-parser.md`](02-parser.md) | [`02-parser/`](../test-cases/02-parser/cases/) | 초안 |
-| 3 | AST 변환 | [`03-ast.md`](03-ast.md) | [`03-ast/`](../test-cases/03-ast/cases/) | 초안 |
-| 4 | 의미 분석 | [`04-semantic.md`](04-semantic.md) | [`04-semantic/`](../test-cases/04-semantic/cases/) | 초안 |
-| 5 | Wasm 코드 생성 | [`05-codegen.md`](05-codegen.md) | [`05-codegen/`](../test-cases/05-codegen/cases/) | 초안 |
-| 6 | 브라우저 실행 | [`06-browser-execution.md`](06-browser-execution.md) | [`06-browser-execution/`](../test-cases/06-browser-execution/cases/) | 초안 |
+| 3 | AST 변환 + 의미 분석 (`semantic` 한 단계) | [`03-ast.md`](03-ast.md), [`03-semantic.md`](03-semantic.md) | [`03-semantic/`](../test-cases/03-semantic/cases/) | 초안 |
+| 4 | Wasm 코드 생성 | [`04-codegen.md`](04-codegen.md) | [`04-codegen/`](../test-cases/04-codegen/cases/) | 초안 |
+| 5 | 브라우저 실행 | [`05-browser-execution.md`](05-browser-execution.md) | [`05-browser-execution/`](../test-cases/05-browser-execution/cases/) | 초안 |

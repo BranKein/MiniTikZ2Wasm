@@ -1,6 +1,6 @@
-# 6. Browser execution
+# 5. Browser execution
 
-> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/06-browser-execution.md](../../compiler-steps/06-browser-execution.md).
+> For common rules see [../README.md](../README.md). The step itself is described in [../../compiler-steps/05-browser-execution.md](../../compiler-steps/05-browser-execution.md).
 
 - Status: Draft
 - Previous step: Wasm code generation

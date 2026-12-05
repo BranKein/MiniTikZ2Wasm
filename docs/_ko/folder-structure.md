@@ -52,8 +52,8 @@ web-fe  --HTTP(JSON)-->  web-be  --import-->  mini-tikz-2-wasm
 ### `mini-tikz-2-wasm/` — 컴파일러 패키지
 
 - 배포 이름 `mini-tikz-2-wasm`, import 이름 `mini_tikz_2_wasm` (src 레이아웃).
-- 컴파일러 단계마다 모듈 하나, 함수 하나: `lex`, `parse`, `analyze`, `codegen`.
-- `STEPS` 는 `[("lex", lex), ("parse", parse), ("ast", build_ast), ...]` 순서 목록이다. 백엔드는 이 목록을 돌며 엔드포인트를 만든다. 모든 단계는 JSON 호환 데이터를 받아 `StepResult(output, errors)` 를 돌려준다. **단계가 아직 확정되지 않았으므로** 단계를 추가·삭제할 때는 이 목록만 고치면 되게 했다.
+- 컴파일러 단계마다 모듈 하나, 함수 하나: `lex`, `parse`, `semantic`(AST 생성 + 분석), `codegen`.
+- `STEPS` 는 `[("lex", lex), ("parse", parse), ("semantic", semantic), ("codegen", codegen)]` 순서 목록이다. 백엔드는 이 목록을 돌며 엔드포인트를 만든다. 모든 단계는 JSON 호환 데이터를 받아 `StepResult(output, errors)` 를 돌려준다. **단계가 아직 확정되지 않았으므로** 단계를 추가·삭제할 때는 이 목록만 고치면 되게 했다.
 - 오류는 `Diagnostic(kind, message, line, column)` 로 모은다. 한 번에 여러 개를 모으는 것은 "구문 오류에서 복구하고 계속 컴파일" 요구사항을 위한 것이다.
 - 단계의 입력·출력·오류·케이스 문서는 [compiler-steps/](compiler-steps/README.md)에 둔다. 코드 구조와 문서 구조의 단계 이름을 맞춘다.
 - 테스트는 이 패키지 안(`tests/`)에서 `pytest` 로 돌린다. 웹 없이 컴파일러만 검증할 수 있다.
@@ -120,4 +120,4 @@ docker compose up --build
 
 ## 열린 질문
 
-1. **컴파일러 단계 목록.** 6단계(`lex / parse / ast / analyze / codegen` + 브라우저 실행)로 가는 쪽으로 기울어 있지만, [compiler-steps/proposal.md](compiler-steps/proposal.md) 의 단계 논의에서 함께 결정한다. 지금 패키지와 백엔드는 5단계(`lex / parse / ast / analyze / codegen`)이고, 브라우저 실행은 프런트에 있다.
+1. **컴파일러 단계 목록.** 6단계(`lex / parse / semantic / codegen` + 브라우저 실행)로 가는 쪽으로 기울어 있지만, [compiler-steps/proposal.md](compiler-steps/proposal.md) 의 단계 논의에서 함께 결정한다. 지금 패키지와 백엔드는 5단계(`lex / parse / semantic / codegen`)이고, 브라우저 실행은 프런트에 있다.

@@ -1,4 +1,4 @@
-# 5. Wasm code generation
+# 4. Wasm code generation
 
 > For common rules see [README.md](README.md).
 

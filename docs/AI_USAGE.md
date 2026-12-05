@@ -37,24 +37,32 @@ When renumbering the step docs after the merge, the AI ran one `sed` command tha
 - `web-be/app/main.py`
 - `cli/main.py`
 
-## Teammate (compiler logic, error code draft)
+## Kunho Kim (compiler logic, error code draft)
 
 ### 1. AI tools and phases
 
-`TODO`
+| Tool | Phase |
+|---|---|
+| Codex | Drafted documentation for each compiler stage's inputs, outputs, and error handling, generated the initial implementation, and fixed and verified failing test cases |
+| Google Gemini | Wrote GitHub pull request descriptions |
 
 ### 2. Where the AI helped
 
-`TODO`
+I gave Codex the assignment requirements and used it to draft Markdown documentation for each compiler stage during the initial design. Writing out details such as input and output formats and API response keys involved a lot of repetition. Using AI reduced that repetitive work and saved me a significant amount of time. AI also helped me identify several possible errors I had overlooked.
 
 ### 3. Where the AI was wrong
 
-`TODO`
+Some grammar rules were underspecified, so the AI missed some error cases. For example, when Codex filled in an open grammar rule, the initial parser accepted statements without a `tikzpicture` wrapper. I specified that the wrapper was required and could contain zero statements. I asked Codex to update the parser to report `SYN001` for input without the wrapper and to report `IO004` before lexing when the input was empty or contained only whitespace.
 
 ### 4. How I tested
 
-`TODO`
+I used the reference example included in the initial web page as test input. I ran the same source through both the web app, with its front end connected to the back end, and the CLI. I wrote down the expected input and output for each compiler stage by hand and compared the actual results from the web app and the CLI with those expectations.
+
+I also used Codex-generated test inputs and temporary scripts to check operator precedence and verify the diagnostic codes, line and column positions, and output format for semantic errors.
 
 ### 5. Files I can explain line by line
 
-`TODO`: pick two, for example from `mini-tikz-2-wasm/src/mini_tikz_2_wasm/`.
+In `mini-tikz-2-wasm/src/mini_tikz_2_wasm/`.
+
+- `parser.py`
+- `semantic.py`
